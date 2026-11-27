@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { FizzSays } from "@/components/Fizz";
 import { StoryPlayer, VideoPlayer } from "@/components/know/Know";
 import { See } from "@/components/See";
@@ -11,6 +11,7 @@ import { Accent, Button, Headline, Label, Screen, StepDots, TopBar } from "@/com
 import { getDay, TOTAL_DAYS, type TaskType } from "@/lib/course";
 import { canOpen, load, recordResult } from "@/lib/progress";
 import { grade } from "@/lib/stats";
+import { useT } from "@/lib/i18n";
 
 type Step = "know" | "do" | "followup" | "see";
 
@@ -24,12 +25,23 @@ const DO_LINES: Record<TaskType, string> = {
   reflect: "Type one line, then hit Share. Grammar not graded.",
   quiz: "Tap an answer. You'll know instantly.",
 };
+const DO_LINES_HI: Record<TaskType, string> = {
+  sort: "हर कार्ड को बाएँ या दाएँ स्वाइप कीजिए. बटन भी काम करते हैं.",
+  spot_error: "जो लाइन झूठ बोल रही है उस पर टैप कीजिए 👆 फिर पक्का कीजिए.",
+  pick_prompt: "जो आप भेजेंगे उस पर टैप कीजिए, फिर पक्का कीजिए.",
+  try_it: "कॉपी कीजिए, किसी भी AI app में ट्राई कीजिए, फिर रेटिंग दीजिए.",
+  poll: "जो आप पर सबसे ज़्यादा फ़िट बैठे, उस पर टैप कीजिए. कोई ग़लत जवाब नहीं.",
+  reflect: "एक लाइन लिखिए, फिर शेयर दबाइए. ग्रामर के नंबर नहीं कटेंगे.",
+  quiz: "एक जवाब पर टैप कीजिए. तुरंत पता चल जाएगा.",
+};
 
 export default function DayPage() {
   const router = useRouter();
   const params = useParams<{ n: string }>();
   const n = Number(params.n);
-  const day = getDay(n);
+  const t = useT();
+  const base = getDay(n); // English, stable: drives the page logic and the audio check
+  const day = useMemo(() => (base ? getDay(n, t.lang) : undefined), [base, n, t.lang]); // what's on screen
 
   const [step, setStep] = useState<Step | null>(null);
   const [answer, setAnswer] = useState<unknown>(null);
@@ -44,7 +56,7 @@ export default function DayPage() {
   useEffect(() => {
     // ?preview=1 works only after the admin passcode was accepted in this tab
     if (new URLSearchParams(window.location.search).has("preview") && sessionStorage.getItem("us:admin")) {
-      if (!day) {
+      if (!base) {
         router.replace("/admin");
         return;
       }
@@ -63,7 +75,7 @@ export default function DayPage() {
       router.replace("/");
       return;
     }
-    if (!day || !canOpen(n, s)) {
+    if (!base || !canOpen(n, s)) {
       router.replace("/today");
       return;
     }
@@ -76,7 +88,7 @@ export default function DayPage() {
       setSaved({ answer: prev.answer, correct: prev.correct });
       setStep("see");
     } else setStep("know");
-  }, [n, day, router]);
+  }, [n, base, router]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -84,7 +96,8 @@ export default function DayPage() {
 
   const onStoryEnd = useCallback(() => setStoryDone(true), []);
 
-  if (!day || !step) return <Screen>{null}</Screen>;
+  if (!day || !base || !step) return <Screen>{null}</Screen>;
+  const doLine = (t.hi ? DO_LINES_HI : DO_LINES)[day.task.type];
 
   const finish = (a: unknown, followup?: unknown) => {
     const c = grade(day, a);
@@ -126,11 +139,11 @@ export default function DayPage() {
   // laptop stage follows the three steps: learn (chat bubble) → do (target) → see (coin)
   const stage =
     step === "know" ? (
-      <Stage model="bubble" kicker={`Day ${day.day} · 1 idea`} title={day.title} note={day.tech ? `Tech word today: ${day.tech.term}` : undefined} extras={["chip"]} />
+      <Stage model="bubble" kicker={t(`Day ${day.day} · 1 idea`, `दिन ${day.day} · 1 आइडिया`)} title={day.title} note={day.tech ? t(`Word of the day: ${day.tech.term}`, `आज का शब्द: ${day.tech.term}`) : undefined} extras={["chip"]} />
     ) : step === "see" ? (
-      <Stage model="coin" kicker={`Day ${day.day} · done`} title={<>Another one on the <Accent>street.</Accent></>} note={day.target ? `Mission: ${day.target.title}` : undefined} extras={["target", "rocket"]} />
+      <Stage model="coin" kicker={t(`Day ${day.day} · done`, `दिन ${day.day} · पूरा`)} title={t.hi ? <>स्ट्रीट पर एक <Accent>और दिन.</Accent></> : <>Another one on the <Accent>street.</Accent></>} note={day.target ? t(`Mission: ${day.target.title}`, `मिशन: ${day.target.title}`) : undefined} extras={["target", "rocket"]} />
     ) : (
-      <Stage model="target" kicker={`Day ${day.day} · your turn`} title="One quick task." note="No wrong way to try. Fizz has your back." extras={["bubble"]} />
+      <Stage model="target" kicker={t(`Day ${day.day} · your turn`, `दिन ${day.day} · आपकी बारी`)} title={t("One quick task.", "एक छोटा सा टास्क.")} note={t("No wrong way to try. Fizz has your back.", "ट्राई करने का कोई ग़लत तरीक़ा नहीं. फ़िज़ आपके साथ है.")} extras={["bubble"]} />
     );
 
   return (
@@ -138,7 +151,7 @@ export default function DayPage() {
       <TopBar right={<StepDots step={stepIndex} />} />
       {step !== "know" && (
         <Label className="shrink-0">
-          Day {day.day} of {TOTAL_DAYS}
+          {t(`Day ${day.day} of ${TOTAL_DAYS}`, `दिन ${day.day} / ${TOTAL_DAYS}`)}
         </Label>
       )}
 
@@ -147,35 +160,35 @@ export default function DayPage() {
           {hasVideo ? (
             <>
               <Label className="shrink-0">
-                Day {day.day} of {TOTAL_DAYS}
+                {t(`Day ${day.day} of ${TOTAL_DAYS}`, `दिन ${day.day} / ${TOTAL_DAYS}`)}
               </Label>
               <Headline size="md" className="mt-1 mb-3 shrink-0">
                 {day.title}
               </Headline>
               <VideoPlayer url={day.video_url!} title={day.title} />
               <FizzSays className="mt-auto" width={72}>
-                About a minute. Less than a chai cooling down.
+                {t("About a minute. Less than a chai cooling down.", "बस एक मिनट. चाय ठंडी होने से भी कम.")}
               </FizzSays>
             </>
           ) : (
-            <StoryPlayer key={day.day} day={day.day} title={day.title} cards={day.cards} tech={day.tech} onEnd={onStoryEnd} />
+            <StoryPlayer key={day.day} day={day.day} title={base.title} cards={base.cards} tech={base.tech} shown={{ title: day.title, cards: day.cards, tech: day.tech }} onEnd={onStoryEnd} />
           )}
           {revisit ? (
             <div className="mt-3 flex shrink-0 gap-2">
               <Button variant="ghost" className="flex-1 !px-3" onClick={backToResult}>
-                My result
+                {t("My result", "मेरा नतीजा")}
               </Button>
               <Button className={`flex-1 !px-3 ${storyDone ? "cta-nudge" : ""}`} onClick={() => setStep("do")}>
-                ↻ Try again
+                ↻ {t("Try again", "फिर से करें")}
               </Button>
             </div>
           ) : hasVideo || storyDone ? (
             <Button className="cta-nudge mt-3 shrink-0" onClick={() => setStep("do")}>
-              Start the task →
+              {t("Start the task →", "टास्क शुरू करें →")}
             </Button>
           ) : (
             <Button variant="ghost" className="mt-3 shrink-0" onClick={() => setStep("do")}>
-              Skip to the task
+              {t("Skip to the task", "सीधे टास्क पर जाएँ")}
             </Button>
           )}
         </div>
@@ -188,7 +201,7 @@ export default function DayPage() {
           </Headline>
           {/* Fizz up top so the controls stay in the thumb zone at the bottom */}
           <FizzSays className="-mt-10 mb-3" width={68}>
-            {step === "do" ? (preview ? `Admin preview, nothing is saved. ${DO_LINES[day.task.type]}` : practice ? `Practice round, nothing is saved. ${DO_LINES[day.task.type]}` : DO_LINES[day.task.type]) : "Last one. Tap what fits, no wrong answers."}
+            {step === "do" ? (preview ? `${t("Admin preview, nothing is saved.", "एडमिन प्रीव्यू, कुछ सेव नहीं होगा.")} ${doLine}` : practice ? `${t("Practice round, nothing is saved.", "प्रैक्टिस राउंड, कुछ सेव नहीं होगा.")} ${doLine}` : doLine) : t("Last one. Tap what fits, no wrong answers.", "बस आख़िरी. जो सही लगे उस पर टैप कीजिए, कोई ग़लत जवाब नहीं.")}
           </FizzSays>
           <div className="flex min-h-0 flex-1 flex-col">
             {step === "do" ? <TaskView task={day.task} onDone={onTaskDone} /> : <TaskView task={day.followup!} onDone={(f) => finish(answer, f)} />}

@@ -1,4 +1,5 @@
 import course from "../../content/course.json";
+import courseHi from "../../content/course.hi.json";
 
 export type Card = { heading: string; body: string; /** one big emoji shown on the story card */ emoji?: string };
 
@@ -95,8 +96,29 @@ export type Course = {
 export const COURSE = course as Course;
 export const TOTAL_DAYS = COURSE.total_days ?? COURSE.days.length;
 
-export function getDay(n: number): Day | undefined {
-  return COURSE.days.find((d) => d.day === n);
+/**
+ * A day in the learner's language. Hindi text comes from content/course.hi.json, laid over the English:
+ * strings are swapped, arrays line up by position (so answers, which are positions, never change),
+ * and anything not translated stays English.
+ */
+export function getDay(n: number, lang: "en" | "hi" = "en"): Day | undefined {
+  const d = COURSE.days.find((x) => x.day === n);
+  if (!d || lang !== "hi") return d;
+  const hi = (courseHi.days as Record<string, unknown>)[String(n)];
+  return hi ? (overlay(d, hi) as Day) : d;
+}
+
+function overlay(base: unknown, over: unknown): unknown {
+  if (typeof over === "string") return typeof base === "string" || base === undefined ? over : base;
+  if (Array.isArray(base)) return base.map((b, i) => (Array.isArray(over) && over[i] !== undefined ? overlay(b, over[i]) : b));
+  if (base && typeof base === "object") {
+    const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+    if (over && typeof over === "object")
+      for (const [k, v] of Object.entries(over as Record<string, unknown>)) out[k] = overlay(out[k], v);
+    return out;
+  }
+  if (base === undefined && over && typeof over === "object" && !Array.isArray(over)) return overlay({}, over);
+  return base;
 }
 
 /** Graded task types have a right answer; the rest are opinion or practice. */

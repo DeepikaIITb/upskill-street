@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Fizz } from "@/components/Fizz";
 import { Cube, Sphere } from "@/components/Depth";
 import type { Card, Tech } from "@/lib/course";
+import { useT } from "@/lib/i18n";
 import { captionsPref, clipUrl, joinSentences, loadVoice, mouthAt, setCaptionsPref, setSoundPref, soundPref, techScript, useVoiceLang, type Clip, type VoiceManifest } from "@/lib/voice";
 
 // fixed colours (not theme-driven) so the story looks the same in light and dark
@@ -42,7 +43,27 @@ const AFTER_LINE = 700; // short beat after Fizz finishes before the next slide
  * Tap the picture to pause, or use the ‹ ❚❚ › controls underneath.
  * Starts paused when the phone asks for reduced motion.
  */
-export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; title: string; cards: Card[]; tech?: Tech; onEnd: () => void }) {
+export function StoryPlayer({
+  day,
+  title,
+  cards,
+  tech,
+  shown,
+  onEnd,
+}: {
+  day: number;
+  /** English: what the recordings were made from (used to check a clip still matches) */
+  title: string;
+  cards: Card[];
+  tech?: Tech;
+  /** what to show on screen, in the learner's language (defaults to the English) */
+  shown?: { title: string; cards: Card[]; tech?: Tech };
+  onEnd: () => void;
+}) {
+  const tx = useT();
+  const showTitle = shown?.title ?? title;
+  const showCard = (n: number) => shown?.cards[n] ?? cards[n];
+  const showTech = shown?.tech ?? tech;
   const slides: Slide[] = [
     { kind: "cover" },
     ...cards.map((card, n) => ({ kind: "card" as const, card, n })),
@@ -311,13 +332,13 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
           {s.kind === "cover" && (
             <>
               <span className="label pop-in self-start rounded-full border-2 px-3 py-1 text-[0.7rem]" style={{ borderColor: st.ink }}>
-                Day {day} · {cardCount} ideas{tech ? " + word of the day" : ""}
+                {tx(`Day ${day} · ${cardCount} ideas${tech ? " + word of the day" : ""}`, `दिन ${day} · ${cardCount} आइडिया${tech ? " + आज का शब्द" : ""}`)}
               </span>
               <h2 className="headline mt-4 text-[2.3rem] leading-[1.02]">
-                <Words text={title} />
+                <Words text={showTitle} />
               </h2>
               <div className="mt-auto flex items-end justify-between">
-                <p className="label fade-late mb-2 text-[0.7rem]">About a minute ▶</p>
+                <p className="label fade-late mb-2 text-[0.7rem]">{tx("About a minute ▶", "बस एक मिनट ▶")}</p>
                 <Fizz width={120} mood="happy" talking={speaking} />
               </div>
             </>
@@ -338,11 +359,11 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
                 </span>
               </div>
               <h2 className="headline mt-auto text-[2.15rem] leading-[1.05]">
-                <Words text={s.card.heading} />
+                <Words text={showCard(s.n).heading} />
               </h2>
-              <p className="fade-late mt-3 mb-2 text-[1.15rem] leading-snug font-medium">{s.card.body}</p>
+              <p className="fade-late mt-3 mb-2 text-[1.15rem] leading-snug font-medium">{showCard(s.n).body}</p>
               <span className="sr-only">
-                Idea {s.n + 1} of {cardCount}
+                {tx(`Idea ${s.n + 1} of ${cardCount}`, `आइडिया ${s.n + 1} / ${cardCount}`)}
               </span>
             </>
           )}
@@ -351,18 +372,18 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
             <>
               <div className="flex items-center justify-between">
                 <span className="label pop-in rounded-full px-3 py-1 text-[0.66rem]" style={{ background: st.accent, color: "#1B232C" }}>
-                  ⚙ Word of the day
+                  ⚙ {tx("Word of the day", "आज का शब्द")}
                 </span>
                 <span className="pop-in" style={{ animationDelay: "0.15s" }}>
                   <Fizz width={70} talking={speaking} />
                 </span>
               </div>
-              <p className="label mt-3 text-[0.62rem] opacity-70">Tech word · in simple words</p>
+              <p className="label mt-3 text-[0.62rem] opacity-70">{tx("Tech word · in simple words", "टेक शब्द · आसान भाषा में")}</p>
               <h2 className="mt-1 font-mono text-[1.85rem] leading-[1.05] font-bold" style={{ color: st.accent }}>
                 <span className="caret">{s.tech.term}</span>
               </h2>
-              <p className="fade-late font-serif text-[1.05rem] italic opacity-85">= {s.tech.full}</p>
-              <p className="fade-late mt-3 text-[1rem] leading-snug font-medium">{s.tech.body}</p>
+              <p className="fade-late font-serif text-[1.05rem] italic opacity-85">= {showTech?.full ?? s.tech.full}</p>
+              <p className="fade-late mt-3 text-[1rem] leading-snug font-medium">{showTech?.body ?? s.tech.body}</p>
               {s.tech.example && (
                 <pre
                   className="fade-late mt-auto mb-1 overflow-x-auto rounded-xl border px-3 py-2.5 font-mono text-[0.78rem] leading-[1.45] whitespace-pre"
@@ -378,9 +399,9 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
             <div className="flex flex-1 flex-col items-center justify-center text-center">
               <Fizz width={130} mood="happy" talking={speaking} />
               <h2 className="headline mt-4 text-[2rem] leading-tight">
-                <Words text="That's the idea." />
+                <Words text={tx("That's the idea.", "बस, यही था आइडिया.")} />
               </h2>
-              <p className="fade-late mt-2 text-[1.05rem] font-medium">Your turn. Hit the button below 👇</p>
+              <p className="fade-late mt-2 text-[1.05rem] font-medium">{tx("Your turn. Hit the button below 👇", "अब आपकी बारी. नीचे वाला बटन दबाइए 👇")}</p>
             </div>
           )}
         </div>
@@ -391,7 +412,7 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
               <PlayIcon size={34} />
             </span>
             <span className="rounded-full border-2 border-slate bg-paper px-4 py-1.5 text-[0.95rem] font-bold text-slate shadow-stamp">
-              {needsTap ? "🔊 Tap to play with sound" : "Tap to play"}
+              {needsTap ? tx("🔊 Tap to play with sound", "🔊 आवाज़ के साथ चलाने के लिए टैप करें") : tx("Tap to play", "चलाने के लिए टैप करें")}
             </span>
           </span>
         )}
@@ -405,23 +426,23 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
       {/* visible controls, like a video player */}
       <div className="mt-2 flex shrink-0 items-center justify-center gap-3">
         {voice ? (
-          <CtrlButton label={cc ? "Hide the transcript" : "Show the transcript"} onClick={toggleCc} pressed={cc}>
+          <CtrlButton label={cc ? tx("Hide the transcript", "ट्रांसक्रिप्ट छुपाएँ") : tx("Show the transcript", "ट्रांसक्रिप्ट दिखाएँ")} onClick={toggleCc} pressed={cc}>
             <span className={`rounded-[5px] border-2 border-current px-[3px] font-mono text-[0.62rem] leading-[1.15] font-bold ${cc ? "" : "opacity-40"}`}>CC</span>
           </CtrlButton>
         ) : (
           <span className="w-11" aria-hidden />
         )}
-        <CtrlButton label="Previous" onClick={() => go(i - 1)} disabled={i === 0}>
+        <CtrlButton label={tx("Previous", "पिछला")} onClick={() => go(i - 1)} disabled={i === 0}>
           ‹
         </CtrlButton>
-        <CtrlButton label={paused ? "Play" : "Pause"} onClick={togglePlay} big>
+        <CtrlButton label={paused ? tx("Play", "चलाएँ") : tx("Pause", "रोकें")} onClick={togglePlay} big>
           {isLast ? "↺" : paused ? <PlayIcon size={20} /> : "❚❚"}
         </CtrlButton>
-        <CtrlButton label="Next" onClick={() => go(i + 1)} disabled={isLast}>
+        <CtrlButton label={tx("Next", "अगला")} onClick={() => go(i + 1)} disabled={isLast}>
           ›
         </CtrlButton>
         {voice ? (
-          <CtrlButton label={sound ? "Mute Fizz's voice" : "Turn on Fizz's voice"} onClick={toggleSound} pressed={sound}>
+          <CtrlButton label={sound ? tx("Mute Fizz's voice", "फ़िज़ की आवाज़ बंद करें") : tx("Turn on Fizz's voice", "फ़िज़ की आवाज़ चालू करें")} onClick={toggleSound} pressed={sound}>
             <span className="text-[1.15rem]">{sound ? "🔊" : "🔇"}</span>
           </CtrlButton>
         ) : (

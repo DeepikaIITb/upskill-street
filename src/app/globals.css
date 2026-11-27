@@ -431,6 +431,10 @@ body {
 @keyframes caret { 50% { opacity: 0; } }
 .caret::after { content: "▍"; margin-left: 2px; animation: caret 1s steps(1) infinite; }
 
+/* Hindi mode: Devanagari breaks up with wide letter-spacing, and has no capitals */
+:root:lang(hi) .label:not(.brand) { letter-spacing: 0.03em; text-transform: none; }
+:root:lang(hi) body { font-family: var(--font-sans, sans-serif), "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif; }
+
 /* ---------- Blender models (components/Model.tsx) ---------- */
 /* stills: light/dark renders, picked by theme with no flash */
 .still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }

@@ -72,7 +72,9 @@ python scripts/make-voice.py
 
 The first run downloads the voice model (about 120 MB, kept out of GitHub). After that it only re-records slides whose text changed. Then commit the new files in `public/audio/`. Slides containing `TODO` are skipped.
 
-**Hindi.** Fizz can narrate in English or Hindi. People choose one when they join. Anyone who joined before this existed is asked once, on the Today screen. The round **EN / हिं** button in the top bar switches the language on every screen. The card text stays English.
+**Hindi.** The app works in English or Hindi. People choose one when they join. Anyone who joined before this existed is asked once, on the Today screen. The round **EN / हिं** button in the top bar switches the language everywhere: Fizz's voice, the transcript, the lesson text and most buttons and labels.
+
+The Hindi screen text for lessons is in `content/course.hi.json`. It mirrors `course.json` day by day, so cards, list items, lines and options must stay in the same order. Anything left out falls back to English. Short screen labels are written next to the English in the code, using `t("English", "हिंदी")`.
 
 **Transcript.** While Fizz talks, a caption bar under the story shows the words in the chosen language, and they light up as they're spoken. The **CC** button turns it on or off, and the app remembers that choice.
 

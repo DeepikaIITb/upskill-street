@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { SortTask } from "@/lib/course";
 import { buzz } from "@/lib/haptic";
+import { useT } from "@/lib/i18n";
 
 type Tag = "good" | "bad";
 const THRESHOLD = 90;
@@ -17,7 +18,8 @@ export function Sort({ task, onDone }: { task: SortTask; onDone: (answer: Tag[])
   const [flying, setFlying] = useState<Tag | null>(null);
   const [touched, setTouched] = useState(false); // stop the swipe demo once they've interacted
   const start = useRef<number | null>(null);
-  const labels = task.labels ?? { good: "Good fit for AI", bad: "Bad fit" };
+  const t = useT();
+  const labels = task.labels ?? { good: t("Good fit for AI", "AI के लिए सही"), bad: t("Bad fit", "AI के लिए नहीं") };
   const i = tags.length;
   const total = task.items.length;
 
@@ -48,7 +50,7 @@ export function Sort({ task, onDone }: { task: SortTask; onDone: (answer: Tag[])
           {i + 1} / {total}
         </span>
         <button onClick={() => setTags(tags.slice(0, -1))} disabled={i === 0} className="label min-h-11 px-1 text-muted underline underline-offset-4 disabled:invisible">
-          ↶ Undo
+          ↶ {t("Undo", "वापस")}
         </button>
       </div>
 
@@ -60,7 +62,7 @@ export function Sort({ task, onDone }: { task: SortTask; onDone: (answer: Tag[])
         <div
           key={i}
           role="group"
-          aria-label={`Item ${i + 1} of ${total}`}
+          aria-label={t(`Item ${i + 1} of ${total}`, `${total} में से ${i + 1}`)}
           className={`absolute inset-0 flex touch-pan-y select-none flex-col items-center justify-center rounded-3xl border-2 border-slate bg-paper px-6 text-center shadow-sticker ${start.current === null ? "transition-transform duration-200" : ""} ${dx === 0 && !flying ? (demo ? "swipe-demo" : "rise-in") : ""}`}
           style={{ transform: `translateX(${dx}px) rotate(${dx / 18}deg)` }}
           onPointerDown={(e) => {

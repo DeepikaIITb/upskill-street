@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Day } from "@/lib/course";
+import { getDay, type Day } from "@/lib/course";
+import { useT } from "@/lib/i18n";
 import { clipUrl, loadVoice, techKey, techScript, useVoiceLang, type Clip } from "@/lib/voice";
 
 /**
  * Word of the day, explained in full: the word, what it means in simple words, the longer
- * explanation and the little example. In Hindi mode the Hindi explanation comes first.
+ * explanation and the little example, in the learner's language.
  * ▶ Listen plays Fizz explaining it, in the chosen language.
  */
 export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
-  const t = day.tech!;
+  const t = day.tech!; // shown (may be Hindi)
+  const en = getDay(day.day)?.tech; // English: what the recording was made from
+  const tx = useT();
   const [lang] = useVoiceLang();
   const l = lang ?? "en";
   const key = techKey(day.day, day.cards.length);
@@ -23,12 +26,12 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
     setClip(null);
     loadVoice(l).then((m) => {
       const c = m?.clips[key];
-      if (live) setClip(c && c.text === techScript(t) ? c : null); // stale recording: no Listen button
+      if (live) setClip(c && en && c.text === techScript(en) ? c : null); // stale recording: no Listen button
     });
     return () => {
       live = false;
     };
-  }, [l, key, t]);
+  }, [l, key, en]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -52,26 +55,20 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
     a.play().catch(() => setPlaying(false));
   };
 
-  // the Hindi narration, minus its spoken intro ("आज का शब्द है <word>."), reads as the explanation
-  const hindi = l === "hi" && clip?.said ? clip.said.split(". ").slice(1).join(". ") : null;
-
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="word-title">
       <button aria-label="Close" className="fade-in absolute inset-0 bg-navy/45" onClick={onClose} />
       <div className="sheet relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border-t-2 border-slate bg-[#1B232C] px-6 pt-3 pb-7 text-[#F1E6D0]">
         <div aria-hidden className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[#F1E6D0]/25" />
-        <p className="label text-[0.62rem] text-[#F1E6D0]/70">⚙ Word of the day · Day {day.day}</p>
+        <p className="label text-[0.62rem] text-[#F1E6D0]/70">⚙ {tx(`Word of the day · Day ${day.day}`, `आज का शब्द · दिन ${day.day}`)}</p>
         <h2 id="word-title" className="mt-1 font-mono text-[2rem] leading-tight font-bold text-[#F08A6B]">
           {t.term}
         </h2>
         <p className="font-serif text-[1.1rem] italic opacity-90">= {t.full}</p>
 
-        {hindi && (
-          <p lang="hi" className="mt-4 rounded-2xl bg-[#F1E6D0]/[0.08] px-4 py-3 text-[1.05rem] leading-relaxed">
-            {hindi}
-          </p>
-        )}
-        <p className={`mt-4 leading-snug ${hindi ? "text-[0.9rem] opacity-75" : "text-[1.02rem]"}`}>{t.body}</p>
+        <p lang={l} className="mt-4 text-[1.05rem] leading-relaxed">
+          {t.body}
+        </p>
         {t.example && (
           <pre className="mt-4 overflow-x-auto rounded-xl border border-[#F1E6D0]/25 bg-black/30 px-3 py-2.5 font-mono text-[0.78rem] leading-[1.45] whitespace-pre">{t.example}</pre>
         )}
@@ -87,7 +84,7 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
             </button>
           )}
           <button type="button" onClick={onClose} className="squish min-h-12 flex-1 rounded-full border-2 border-[#F1E6D0]/60 font-bold">
-            Got it
+            {tx("Got it", "समझ गया")}
           </button>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui";
+import { useT } from "@/lib/i18n";
 
 const LETTERS = "ABCDEFGH";
 
@@ -58,14 +59,15 @@ export function Choice({
  * The commit button at the bottom of every task, in the thumb zone.
  * Until it's ready it says what's missing ("Tap a line first") instead of just looking faded.
  */
-export function LockIn({ ready, onClick, hint, children = "Lock it in ✓" }: { ready: boolean; onClick: () => void; hint: string; children?: ReactNode }) {
+export function LockIn({ ready, onClick, hint, children }: { ready: boolean; onClick: () => void; hint: string; children?: ReactNode }) {
+  const t = useT();
   return (
     <Button
       className={`mt-auto shrink-0 ${ready ? "cta-nudge" : "!bg-transparent !bg-none border-2 border-dashed border-slate/60 !text-[1.1rem] !text-muted !opacity-100 !shadow-none"}`}
       disabled={!ready}
       onClick={onClick}
     >
-      {ready ? children : hint}
+      {ready ? (children ?? t("Lock it in ✓", "पक्का करें ✓")) : hint}
     </Button>
   );
 }

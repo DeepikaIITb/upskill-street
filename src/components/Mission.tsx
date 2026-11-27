@@ -6,6 +6,7 @@ import type { Day } from "@/lib/course";
 import { buzz } from "@/lib/haptic";
 import { load, setMission } from "@/lib/progress";
 import { Still } from "./Model";
+import { useT } from "@/lib/i18n";
 
 function useMissionDone(day: number) {
   const [done, setDone] = useState(false);
@@ -25,6 +26,7 @@ function useMissionDone(day: number) {
  */
 export function Mission({ day, compact = false, readOnly = false, className = "" }: { day: Day; compact?: boolean; readOnly?: boolean; className?: string }) {
   const done = useMissionDone(day.day);
+  const tr = useT();
   const [open, setOpen] = useState(!compact);
   const [cheer, setCheer] = useState(false);
   const t = day.target;
@@ -42,7 +44,7 @@ export function Mission({ day, compact = false, readOnly = false, className = ""
 
   return (
     <section
-      aria-label={`Today's mission: ${t.title}`}
+      aria-label={`${tr("Today's mission", "आज का मिशन")}: ${t.title}`}
       className={`relative shrink-0 overflow-hidden rounded-3xl border-2 border-slate shadow-sticker transition-colors ${done ? "bg-band text-navy" : "bg-paper text-slate"} ${className}`}
     >
       {cheer && <Confetti />}
@@ -64,7 +66,7 @@ export function Mission({ day, compact = false, readOnly = false, className = ""
         )}
         <span className="min-w-0 flex-1">
           <span className={`label block text-[0.6rem] ${done ? "text-navy/80" : "text-coral-deep"}`}>
-            {done ? "Mission done" : "Today's mission"} · {t.minutes} min
+            {done ? tr("Mission done", "मिशन पूरा") : tr("Today's mission", "आज का मिशन")} · {t.minutes} {tr("min", "मिनट")}
           </span>
           <span className={`block font-serif text-[1.15rem] leading-tight font-bold italic ${done ? "line-through decoration-2 decoration-coral" : ""}`}>{t.title}</span>
         </span>
@@ -86,7 +88,7 @@ export function Mission({ day, compact = false, readOnly = false, className = ""
             ))}
           </ol>
           <p className={`mt-3 text-[0.85rem] ${done ? "text-navy/80" : "text-muted"}`}>
-            <span className="label text-[0.58rem]">Done when: </span>
+            <span className="label text-[0.58rem]">{tr("Done when: ", "पूरा तब: ")}</span>
             {t.done_when}
           </p>
           {!readOnly && (
@@ -96,7 +98,7 @@ export function Mission({ day, compact = false, readOnly = false, className = ""
               aria-pressed={done}
               className={`squish mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-slate text-[1.05rem] font-bold ${done ? "bg-paper text-slate" : "btn-3d bg-coral text-white"}`}
             >
-              {done ? "Undo" : "I did it ✓"}
+              {done ? tr("Undo", "वापस लें") : tr("I did it ✓", "मैंने कर लिया ✓")}
             </button>
           )}
         </div>

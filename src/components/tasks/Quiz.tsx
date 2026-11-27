@@ -4,11 +4,13 @@ import { useState } from "react";
 import type { QuizTask } from "@/lib/course";
 import { buzz } from "@/lib/haptic";
 import { Choice } from "./parts";
+import { useT } from "@/lib/i18n";
 
 const REVEAL_MS = 1100;
 
 /** One question at a time. Tap an answer, see right/wrong instantly, then the next one slides in. */
 export function Quiz({ task, onDone }: { task: QuizTask; onDone: (answers: number[]) => void }) {
+  const t = useT();
   const [answers, setAnswers] = useState<number[]>([]);
   const [picked, setPicked] = useState<number | null>(null);
   const i = answers.length;
@@ -41,7 +43,7 @@ export function Quiz({ task, onDone }: { task: QuizTask; onDone: (answers: numbe
 
       <div key={i} className="rise-in mt-4 flex min-h-0 flex-1 flex-col">
         <p className="label text-[0.65rem] text-muted">
-          Question {i + 1} of {total}
+          {t(`Question ${i + 1} of ${total}`, `सवाल ${i + 1} / ${total}`)}
         </p>
         <h2 className="headline mt-1 text-[1.45rem] text-slate">{q.q}</h2>
         <div className="mt-4 flex flex-col gap-2.5" aria-live="polite">
@@ -60,7 +62,7 @@ export function Quiz({ task, onDone }: { task: QuizTask; onDone: (answers: numbe
         </div>
         {picked !== null && (
           <p className="stamp-in label mt-4 self-center text-[0.75rem] text-coral-deep" role="status">
-            {picked === q.answer ? "Yes! ✓" : "Not quite. That one ✓"}
+            {picked === q.answer ? t("Yes! ✓", "बिल्कुल सही! ✓") : t("Not quite. That one ✓", "नहीं. सही वाला ये है ✓")}
           </p>
         )}
       </div>

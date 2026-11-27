@@ -27,7 +27,7 @@ export function Screen({ children, className = "", stage }: { children: ReactNod
 
 export function Logo({ href = "/today" }: { href?: string }) {
   return (
-    <Link href={href} className="label inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-slate max-[420px]:gap-1.5 max-[420px]:tracking-[0.1em]!">
+    <Link href={href} className="label brand inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-slate max-[420px]:gap-1.5 max-[420px]:tracking-[0.1em]!">
       <span aria-hidden className="text-coral text-base leading-none">◆</span>
       Upskill Street
     </Link>

@@ -4,15 +4,17 @@ import { useState } from "react";
 import type { SpotErrorTask } from "@/lib/course";
 import { buzz } from "@/lib/haptic";
 import { LockIn } from "./parts";
+import { useT } from "@/lib/i18n";
 
 /** An AI answer shown as a chat bubble, one line per row. Tap the line that's wrong. */
 export function SpotError({ task, onDone }: { task: SpotErrorTask; onDone: (answer: number) => void }) {
+  const t = useT();
   const [pick, setPick] = useState<number | null>(null);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {task.question && <p className="mb-2 shrink-0 self-end rounded-2xl rounded-br-sm bg-slate px-3.5 py-2 text-[0.9rem] text-beige">{task.question}</p>}
       <div className="min-h-0 overflow-y-auto rounded-3xl rounded-tl-sm border-2 border-slate bg-paper p-2 shadow-sticker">
-        <p className="label px-2 pt-1 pb-1 text-[0.6rem] text-muted">AI says</p>
+        <p className="label px-2 pt-1 pb-1 text-[0.6rem] text-muted">{t("AI says", "AI कहता है")}</p>
         <ol>
           {task.lines.map((l, i) => {
             const on = pick === i;
@@ -38,7 +40,7 @@ export function SpotError({ task, onDone }: { task: SpotErrorTask; onDone: (answ
         </ol>
       </div>
       <div className="h-3 shrink-0" />
-      <LockIn ready={pick !== null} hint="👆 Tap a line first" onClick={() => pick !== null && onDone(pick)} />
+      <LockIn ready={pick !== null} hint={t("👆 Tap a line first", "👆 पहले एक लाइन चुनिए")} onClick={() => pick !== null && onDone(pick)} />
     </div>
   );
 }

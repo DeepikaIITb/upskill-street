@@ -62,9 +62,14 @@ export function useVoiceLang(): [VoiceLang | null, boolean] {
   const [lang, setLang] = useState<VoiceLang | null>(null);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    setLang(getVoiceLang());
+    const sync = () => {
+      const l = getVoiceLang();
+      setLang(l);
+      document.documentElement.lang = l === "hi" ? "hi" : "en"; // right fonts + screen-reader voice for Hindi
+    };
+    sync();
     setReady(true);
-    const on = () => setLang(getVoiceLang());
+    const on = sync;
     window.addEventListener(LANG_EVENT, on);
     window.addEventListener("storage", on);
     return () => {

@@ -6,6 +6,7 @@ import { Confetti } from "@/components/Confetti";
 import { FizzSays } from "@/components/Fizz";
 import { Still } from "@/components/Model";
 import { WordSheet } from "@/components/WordSheet";
+import { useT } from "@/lib/i18n";
 import { Mission } from "@/components/Mission";
 import { Accent, Badge, Button, ButtonLink, Headline, Label } from "@/components/ui";
 import { TOTAL_DAYS, type Day } from "@/lib/course";
@@ -42,64 +43,66 @@ type Street = { text: string; bar?: { pct: number; label: string } };
 
 const quote = (t: string) => `“${t}”`;
 
+type Tr = (en: string, hi: string) => string;
+
 /** About the street. Real counts only; otherwise say why there are none. */
-function street(day: Day, answer: unknown, followup: unknown, s: StatsState): Street {
-  if (s.state === "loading") return { text: "Checking what the street said…" };
-  if (s.state === "offline") return { text: "Offline right now. Your answer is saved and will sync." };
-  if (!s.data.configured) return { text: "Neighbour counts appear once the app is connected." };
+function street(day: Day, answer: unknown, followup: unknown, s: StatsState, tr: Tr): Street {
+  if (s.state === "loading") return { text: tr("Checking what the street said…", "देख रहे हैं कि स्ट्रीट ने क्या कहा…") };
+  if (s.state === "offline") return { text: tr("Offline right now. Your answer is saved and will sync.", "अभी इंटरनेट नहीं है. आपका जवाब सेव है, बाद में सिंक हो जाएगा.") };
+  if (!s.data.configured) return { text: tr("Neighbour counts appear once the app is connected.", "ऐप कनेक्ट होते ही पड़ोसियों के नंबर दिखेंगे.") };
   const { total, correct = 0 } = s.data;
-  if (total <= 1) return { text: "You're one of the first today. Check back later." };
+  if (total <= 1) return { text: tr("You're one of the first today. Check back later.", "आज आप सबसे पहले वालों में हैं. थोड़ी देर बाद देखिए.") };
   const t = day.task;
   const counts = s.data.counts as number[];
-  const played = `${total} neighbours played.`;
+  const played = tr(`${total} neighbours played.`, `${total} पड़ोसियों ने खेला.`);
 
   // Day 7 style: show how the street answered the follow-up poll
   if (day.followup?.type === "poll" && typeof followup === "number" && s.data.followup) {
     const f = s.data.followup;
-    return { text: played, bar: { pct: pct(f[followup] ?? 0, total), label: `also picked ${quote(day.followup.options[followup])}` } };
+    return { text: played, bar: { pct: pct(f[followup] ?? 0, total), label: tr(`also picked ${quote(day.followup.options[followup])}`, `लोगों ने भी ${quote(day.followup.options[followup])} चुना`) } };
   }
 
   switch (t.type) {
     case "sort":
-      return { text: played, bar: { pct: pct(correct, total), label: `got all ${t.items.length} right` } };
+      return { text: played, bar: { pct: pct(correct, total), label: tr(`got all ${t.items.length} right`, `लोगों के सारे ${t.items.length} सही`) } };
     case "quiz":
-      return { text: played, bar: { pct: pct(correct, total), label: `got all ${t.questions.length} right` } };
+      return { text: played, bar: { pct: pct(correct, total), label: tr(`got all ${t.questions.length} right`, `लोगों के सारे ${t.questions.length} सही`) } };
     case "spot_error":
-      return { text: played, bar: { pct: pct(correct, total), label: "spotted it" } };
+      return { text: played, bar: { pct: pct(correct, total), label: tr("spotted it", "लोगों ने ढूँढ लिया") } };
     case "pick_prompt":
-      return { text: played, bar: { pct: pct(correct, total), label: "picked the stronger one" } };
+      return { text: played, bar: { pct: pct(correct, total), label: tr("picked the stronger one", "लोगों ने बेहतर वाला चुना") } };
     case "poll": {
       if (typeof answer !== "number") return { text: played };
       const top = counts.indexOf(Math.max(...counts));
-      const tail = top !== answer ? `Most picked ${quote(t.options[top])}.` : "You're with the crowd.";
-      return { text: `${played} ${tail}`, bar: { pct: pct(counts[answer] ?? 0, total), label: "picked the same as you" } };
+      const tail = top !== answer ? tr(`Most picked ${quote(t.options[top])}.`, `ज़्यादातर ने ${quote(t.options[top])} चुना.`) : tr("You're with the crowd.", "आप भी ज़्यादातर लोगों के साथ हैं.");
+      return { text: `${played} ${tail}`, bar: { pct: pct(counts[answer] ?? 0, total), label: tr("picked the same as you", "लोगों ने आप जैसा ही चुना") } };
     }
     case "try_it": {
       const n = counts.reduce((x, y) => x + y, 0);
       if (!n) return { text: played };
       const avg = counts.reduce((sum, c, k) => sum + c * (k + 1), 0) / n;
-      return { text: `${n} ratings.`, bar: { pct: Math.round((avg / 5) * 100), label: `street average ${avg.toFixed(1)} / 5` } };
+      return { text: tr(`${n} ratings.`, `${n} रेटिंग.`), bar: { pct: Math.round((avg / 5) * 100), label: tr(`street average ${avg.toFixed(1)} / 5`, `स्ट्रीट का औसत ${avg.toFixed(1)} / 5`) } };
     }
     case "reflect":
-      return { text: `${total} neighbours shared theirs.` };
+      return { text: tr(`${total} neighbours shared theirs.`, `${total} पड़ोसियों ने अपनी बात शेयर की.`) };
   }
 }
 
-function score(day: Day, answer: unknown, correct: boolean | null): { value: string; label: string } {
+function score(day: Day, answer: unknown, correct: boolean | null, tr: Tr): { value: string; label: string } {
   const t = day.task;
   if (t.type === "sort") {
     const right = day.answer as ("good" | "bad")[];
     const mine = (answer as ("good" | "bad")[]) ?? [];
-    return { value: `${t.items.filter((_, i) => mine[i] === right[i]).length}/${t.items.length}`, label: "Correct" };
+    return { value: `${t.items.filter((_, i) => mine[i] === right[i]).length}/${t.items.length}`, label: tr("Correct", "सही") };
   }
   if (t.type === "quiz") {
     const mine = (answer as number[]) ?? [];
-    return { value: `${t.questions.filter((q, i) => mine[i] === q.answer).length}/${t.questions.length}`, label: "Correct" };
+    return { value: `${t.questions.filter((q, i) => mine[i] === q.answer).length}/${t.questions.length}`, label: tr("Correct", "सही") };
   }
-  if (t.type === "try_it" && typeof answer === "number") return { value: `${answer}/5`, label: "Your rating" };
-  if (correct === true) return { value: "✓", label: "Spot on" };
-  if (correct === false) return { value: "✕", label: "Next time" };
-  return { value: "✓", label: "Done" };
+  if (t.type === "try_it" && typeof answer === "number") return { value: `${answer}/5`, label: tr("Your rating", "आपकी रेटिंग") };
+  if (correct === true) return { value: "✓", label: tr("Spot on", "बिल्कुल सही") };
+  if (correct === false) return { value: "✕", label: tr("Next time", "अगली बार") };
+  return { value: "✓", label: tr("Done", "हो गया") };
 }
 
 function Callout({ children }: { children: React.ReactNode }) {
@@ -120,20 +123,21 @@ function Dots({ marks }: { marks: boolean[] }) {
 
 /** What you did vs the right answer, per task type. */
 function Result({ day, answer }: { day: Day; answer: unknown }) {
+  const tr = useT();
   const t = day.task;
   switch (t.type) {
     case "sort": {
       const right = day.answer as ("good" | "bad")[];
       const mine = (answer as ("good" | "bad")[]) ?? [];
       const missed = t.items.findIndex((_, i) => mine[i] !== right[i]);
-      const labels = t.labels ?? { good: "Good fit for AI", bad: "Bad fit" };
+      const labels = t.labels ?? { good: tr("Good fit for AI", "AI के लिए सही"), bad: tr("Bad fit", "AI के लिए नहीं") };
       return (
         <div className="flex flex-col gap-3">
           <Dots marks={t.items.map((_, i) => mine[i] === right[i])} />
           {missed >= 0 && (
             <Callout>
               {/* works with any bucket names ("Skip AI", "Keep it out"…), not just good/bad fit */}
-              <span className="label block text-[0.6rem] text-coral-deep">Answer: {right[missed] === "good" ? labels.good : labels.bad}</span>
+              <span className="label block text-[0.6rem] text-coral-deep">{tr("Answer", "सही जवाब")}: {right[missed] === "good" ? labels.good : labels.bad}</span>
               <span className="font-semibold">{quote(t.items[missed])}</span>
             </Callout>
           )}
@@ -157,14 +161,14 @@ function Result({ day, answer }: { day: Day; answer: unknown }) {
     case "spot_error":
       return (
         <Callout>
-          <span className="label block text-[0.6rem] text-coral-deep">The wrong line</span>
+          <span className="label block text-[0.6rem] text-coral-deep">{tr("The wrong line", "ग़लत लाइन")}</span>
           <span className="font-semibold">{quote(t.lines[day.answer as number])}</span>
         </Callout>
       );
     case "pick_prompt":
       return (
         <Callout>
-          <span className="label block text-[0.6rem] text-coral-deep">Prompt {"AB"[day.answer as number]} wins</span>
+          <span className="label block text-[0.6rem] text-coral-deep">{tr(`Prompt ${"AB"[day.answer as number]} wins`, `प्रॉम्प्ट ${"AB"[day.answer as number]} बेहतर है`)}</span>
           <span className="line-clamp-2 font-mono text-[0.85rem]">{t.options[day.answer as number]}</span>
         </Callout>
       );
@@ -173,12 +177,12 @@ function Result({ day, answer }: { day: Day; answer: unknown }) {
       return (
         <div className="flex flex-col gap-2">
           <div className="-rotate-1 rounded-2xl border-2 border-slate bg-paper px-4 py-3 shadow-sticker">
-            <span className="label block text-[0.6rem] text-muted">You wrote</span>
+            <span className="label block text-[0.6rem] text-muted">{tr("You wrote", "आपने लिखा")}</span>
             <span className="line-clamp-2 text-[0.95rem] leading-snug text-slate">{answer}</span>
           </div>
           {t.example && (
             <p className="line-clamp-2 px-1 text-[0.85rem] leading-snug text-muted [@media(max-height:780px)]:hidden">
-              <span className="label text-[0.6rem]">Another way: </span>
+              <span className="label text-[0.6rem]">{tr("Another way: ", "दूसरा तरीक़ा: ")}</span>
               {t.example}
             </p>
           )}
@@ -215,15 +219,21 @@ export function See({
   onPreviewAgain?: () => void;
 }) {
   const s = useDayStats(day.day);
+  const tr = useT();
   const [word, setWord] = useState(false);
   const mood = correct === false ? "oops" : "happy";
   const status = getStatus();
   const canDoMore = !revisit && status.next && !status.restingThisVisit;
-  const sc = score(day, answer, correct);
-  const st = street(day, answer, followup, s);
+  const sc = score(day, answer, correct, tr);
+  const st = street(day, answer, followup, s, tr);
 
   let title: React.ReactNode;
-  if (correct === true) title = <>Nailed <Accent>it.</Accent></>;
+  if (tr.hi) {
+    if (correct === true) title = <>बिल्कुल <Accent>सही!</Accent></>;
+    else if (correct === false) title = <>बस <Accent>थोड़ा सा चूके.</Accent></>;
+    else if (day.task.type === "try_it") title = <>बहुत <Accent>बढ़िया.</Accent></>;
+    else title = <>शेयर करने के लिए <Accent>शुक्रिया.</Accent></>;
+  } else if (correct === true) title = <>Nailed <Accent>it.</Accent></>;
   else if (correct === false) title = <>So <Accent>close.</Accent></>;
   else if (day.task.type === "try_it") title = <>Nice <Accent>one.</Accent></>;
   else title = <>Thanks for <Accent>sharing.</Accent></>;
@@ -238,14 +248,14 @@ export function See({
           <div className="flex min-w-0 flex-col items-start gap-2">
             <Headline className="!text-[2.1rem] leading-[1.05]">{title}</Headline>
             {preview ? (
-              <span className="label rounded-full border-2 border-dashed border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate">Admin preview · not saved</span>
+              <span className="label rounded-full border-2 border-dashed border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate">{tr("Admin preview · not saved", "एडमिन प्रीव्यू · सेव नहीं")}</span>
             ) : practice ? (
-              <span className="label rounded-full border-2 border-dashed border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate">Practice · not saved</span>
+              <span className="label rounded-full border-2 border-dashed border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate">{tr("Practice · not saved", "प्रैक्टिस · सेव नहीं")}</span>
             ) : revisit ? (
-              <span className="label rounded-full border-2 border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate">Your answer</span>
+              <span className="label rounded-full border-2 border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate">{tr("Your answer", "आपका जवाब")}</span>
             ) : status.streak.count > 0 ? (
               <span className="pop-in label rounded-full border-2 border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate shadow-stamp" style={{ animationDelay: "0.5s" }}>
-                🔥 {status.streak.count}-day streak
+                🔥 {tr(`${status.streak.count}-day streak`, `${status.streak.count} दिन की स्ट्रीक`)}
               </span>
             ) : null}
           </div>
@@ -254,12 +264,12 @@ export function See({
         <Result day={day} answer={answer} />
 
         <div>
-          <Label>Why</Label>
+          <Label>{tr("Why", "क्यों")}</Label>
           <p className="mt-1 text-[0.95rem] leading-snug text-slate">{day.explanation}</p>
         </div>
 
         <div>
-          <Label>The street</Label>
+          <Label>{tr("The street", "स्ट्रीट")}</Label>
           {st.bar ? (
             <div className="mt-2">
               <div className="h-4 overflow-hidden rounded-full border-2 border-slate bg-paper">
@@ -282,10 +292,10 @@ export function See({
           >
             <Still name="chip" size={44} tone="dark" className="-my-1.5" />
             <span className="min-w-0 flex-1 text-[0.9rem] leading-tight">
-              <span className="label block text-[0.56rem] opacity-70">Word of the day unlocked</span>
+              <span className="label block text-[0.56rem] opacity-70">{tr("Word of the day unlocked", "आज का शब्द अनलॉक हुआ")}</span>
               <span className="font-mono font-bold text-[#F08A6B]">{day.tech.term}</span> <span className="opacity-85">· {day.tech.full}</span>
             </span>
-            <span className="label shrink-0 rounded-full bg-[#F08A6B] px-2.5 py-1 text-[0.56rem] text-[#1B232C]">Explain ›</span>
+            <span className="label shrink-0 rounded-full bg-[#F08A6B] px-2.5 py-1 text-[0.56rem] text-[#1B232C]">{tr("Explain ›", "समझाइए ›")}</span>
           </button>
         )}
 
@@ -294,22 +304,22 @@ export function See({
       </div>
 
       <FizzSays className="mt-auto pt-1" width={64} mood={mood}>
-        {correct === false ? "Close. Here's the trick: it's in the why." : day.fizz_line}
+        {correct === false ? tr("Close. Here's the trick: it's in the why.", "क़रीब थे. असली बात ऊपर 'क्यों' में है.") : day.fizz_line}
       </FizzSays>
 
       {preview ? (
         <>
           <div className="mt-4 flex shrink-0 gap-2">
             <Button variant="ghost" className="flex-1 !px-3" onClick={onPreviewAgain}>
-              ↺ Start over
+              ↺ {tr("Start over", "फिर से शुरू")}
             </Button>
             {day.day < TOTAL_DAYS ? (
               <ButtonLink href={`/day/${day.day + 1}?preview=1`} className="flex-1 !px-3">
-                Day {day.day + 1} →
+                {tr(`Day ${day.day + 1} →`, `दिन ${day.day + 1} →`)}
               </ButtonLink>
             ) : (
               <ButtonLink href="/admin" className="flex-1 !px-3">
-                Done
+                {tr("Done", "हो गया")}
               </ButtonLink>
             )}
           </div>
@@ -322,23 +332,23 @@ export function See({
           {/* reviewing a finished day: replay the story or practise the task */}
           <div className="mt-4 flex shrink-0 gap-2">
             <Button variant="ghost" className="flex-1 !px-3" onClick={onWatchAgain}>
-              ▶ Replay
+              ▶ {tr("Replay", "फिर से देखें")}
             </Button>
             <Button className="flex-1 !px-3" onClick={onTryAgain}>
-              ↻ Try again
+              ↻ {tr("Try again", "फिर से करें")}
             </Button>
           </div>
           <Link href="/today" className="label mx-auto inline-flex min-h-11 shrink-0 items-center text-muted underline decoration-coral underline-offset-4">
-            Back to today
+            {tr("Back to today", "आज पर वापस")}
           </Link>
         </>
       ) : (
         <>
           <ButtonLink href="/today" className="mt-4 shrink-0">
-            {canDoMore ? `Next: Day ${status.next}` : "See you tomorrow"}
+            {canDoMore ? tr(`Next: Day ${status.next}`, `अगला: दिन ${status.next}`) : tr("See you tomorrow", "कल मिलते हैं")}
           </ButtonLink>
           <Link href="/progress" className="label mx-auto inline-flex min-h-11 shrink-0 items-center text-muted underline decoration-coral underline-offset-4">
-            My street
+            {tr("My street", "मेरी स्ट्रीट")}
           </Link>
         </>
       )}
