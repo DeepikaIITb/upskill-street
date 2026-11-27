@@ -90,7 +90,7 @@ export function Mission({ day, compact = false, readOnly = false, className = ""
         )}
         <span className="min-w-0 flex-1">
           <span className={`label block text-[0.6rem] ${done ? "text-navy/80" : "text-coral-deep"}`}>
-            {done ? tr("Mission done", "मिशन पूरा") : tr("Today's mission", "आज का मिशन")} · {t.minutes} {tr("min", "मिनट")}
+            {done ? tr("Mission done", "मिशन पूरा") : tr("Today's mission", "आज का मिशन")}
           </span>
           <span className={`block font-serif text-[1.2rem] leading-tight font-bold italic ${done ? "line-through decoration-coral decoration-2" : ""}`}>{t.title}</span>
         </span>

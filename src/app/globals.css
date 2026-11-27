@@ -58,7 +58,6 @@
 
 html {
   background-color: var(--bg);
-  background-image: var(--dot); /* faint dot grid, like the poster */
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
   overflow-x: clip;

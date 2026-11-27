@@ -11,7 +11,6 @@ import { ThemeToggle } from "./ThemeToggle";
 export function Screen({ children, className = "", stage }: { children: ReactNode; className?: string; stage?: ReactNode }) {
   const column = (
     <div className="relative z-[1] mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-x-clip lg:mx-0 lg:shrink-0">
-      <div aria-hidden className="pointer-events-none absolute inset-2 border border-line" />
       <main className={`relative flex flex-1 flex-col px-6 pt-4 pb-5 ${className}`}>{children}</main>
     </div>
   );

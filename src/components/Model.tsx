@@ -101,29 +101,17 @@ export function Model({ name, size = 240, className = "", label, spin = 0.35, sh
 }
 
 /**
- * Laptop / desktop only (see <Screen stage>): a big live model beside the phone column,
- * with a line about what this screen is for and a couple of small floating stills.
+ * Laptop / desktop only (see <Screen stage>): one big live model beside the phone column,
+ * with a short line about what this screen is for.
  */
-export function Stage({ model, kicker, title, note, extras = [] }: { model: ModelName; kicker: string; title: ReactNode; note?: ReactNode; extras?: ModelName[] }) {
-  const spots = ["top-[4%] left-[2%]", "bottom-[10%] right-[0%]", "top-[8%] right-[4%]"];
-  const delays = [-1.5, -3.5, -0.5];
+export function Stage({ model, kicker, title, note }: { model: ModelName; kicker: string; title: ReactNode; note?: ReactNode; extras?: ModelName[] }) {
   return (
     <div className="relative flex w-full flex-col items-center">
-      <div className="relative">
-        <Model name={model} size="min(34vw, 58vh, 460px)" shadow />
-        {extras.slice(0, 3).map((n, i) => (
-          <span key={n} className={`float-y pointer-events-none absolute ${spots[i]}`} style={{ animationDelay: `${delays[i]}s` }}>
-            <Still name={n} size={i === 1 ? 92 : 70} />
-          </span>
-        ))}
-      </div>
+      <Model name={model} size="min(30vw, 52vh, 400px)" shadow />
       <div className="stage-caption mt-2 max-w-sm text-center">
-        <p className="label text-coral-deep">{kicker}</p>
-        <p className="headline mt-1 text-[2.1rem] leading-tight text-slate">{title}</p>
+        <p className="label text-muted">{kicker}</p>
+        <p className="headline mt-1 text-[1.9rem] leading-tight text-slate">{title}</p>
         {note && <p className="mt-2 text-[0.95rem] text-muted">{note}</p>}
-        <p className="label mt-4 text-[0.62rem] text-muted" aria-hidden>
-          ⟷ drag to spin
-        </p>
       </div>
     </div>
   );

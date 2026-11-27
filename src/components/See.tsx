@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Confetti } from "@/components/Confetti";
-import { FizzSays } from "@/components/Fizz";
 import { Still } from "@/components/Model";
 import { WordSheet } from "@/components/WordSheet";
 import { useT } from "@/lib/i18n";
@@ -221,7 +220,6 @@ export function See({
   const s = useDayStats(day.day);
   const tr = useT();
   const [word, setWord] = useState(false);
-  const mood = correct === false ? "oops" : "happy";
   const status = getStatus();
   const canDoMore = !revisit && status.next && !status.restingThisVisit;
   const sc = score(day, answer, correct, tr);
@@ -271,21 +269,19 @@ export function See({
           <p className="mt-1 text-[0.95rem] leading-snug text-slate">{day.explanation}</p>
         </div>
 
-        <div>
-          <Label>{tr("The street", "स्ट्रीट")}</Label>
-          {st.bar ? (
+        {st.bar && (
+          <div>
+            <Label>{tr("The street", "स्ट्रीट")}</Label>
             <div className="mt-2">
-              <div className="h-4 overflow-hidden rounded-full border-2 border-slate bg-paper">
-                <div className="h-full bg-coral" style={{ width: `${st.bar.pct}%` }} />
+              <div className="h-3 overflow-hidden rounded-full bg-slate/15">
+                <div className="h-full rounded-full bg-coral" style={{ width: `${st.bar.pct}%` }} />
               </div>
               <p className="mt-1.5 text-sm text-slate">
                 <span className="font-mono font-bold">{st.bar.pct}%</span> {st.bar.label} · {st.text}
               </p>
             </div>
-          ) : (
-            <p className="mt-1 pr-20 text-[0.95rem] text-muted">{st.text}</p>
-          )}
-        </div>
+          </div>
+        )}
 
         {day.tech && (
           <button
@@ -305,9 +301,7 @@ export function See({
         {word && day.tech && <WordSheet day={day} onClose={() => setWord(false)} />}
       </div>
 
-      <FizzSays className="mt-auto pt-1" width={64} mood={mood}>
-        {correct === false ? tr("Close. Here's the trick: it's in the why.", "क़रीब थे. असली बात ऊपर 'क्यों' में है.") : day.fizz_line}
-      </FizzSays>
+      <div className="mt-auto" />
 
       {preview ? (
         <>

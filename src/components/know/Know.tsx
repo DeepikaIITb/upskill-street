@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Fizz } from "@/components/Fizz";
-import { Cube, Sphere } from "@/components/Depth";
 import type { Card, Tech } from "@/lib/course";
 import { useT } from "@/lib/i18n";
 import { captionsPref, clipUrl, joinSentences, loadVoice, mouthAt, setCaptionsPref, setSoundPref, soundPref, techScript, useVoiceLang, type Clip, type VoiceManifest } from "@/lib/voice";
@@ -316,18 +315,6 @@ export function StoryPlayer({
           else if (!isLast) togglePlay();
         }}
       >
-        {/* decorative shapes: a soft disc plus floating 3D bits */}
-        <span aria-hidden className="drift absolute -top-10 -right-12 h-40 w-40 rounded-full" style={{ background: st.shape }} />
-        <span aria-hidden className="pointer-events-none absolute top-[38%] right-4 opacity-90">
-          <Sphere size={18} color={s.kind === "tech" ? "coral" : "steel"} delay={-1} />
-        </span>
-        {s.kind !== "card" && (
-          <span aria-hidden className="pointer-events-none absolute bottom-24 left-5 opacity-80">
-            <Cube size={26} delay={-3} />
-          </span>
-        )}
-        <span aria-hidden className="drift absolute -right-12 -bottom-12 h-28 w-28 rotate-12 rounded-[2rem] border-[3px] border-dashed opacity-25" style={{ borderColor: st.ink, animationDelay: "-3s" }} />
-
         <div key={i} className="card-in relative flex w-full flex-col p-5" aria-live="polite">
           {s.kind === "cover" && (
             <>

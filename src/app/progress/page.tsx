@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FizzSays } from "@/components/Fizz";
-import { Model, Stage } from "@/components/Model";
-import { Accent, Badge, Headline, Label, Screen, TopBar } from "@/components/ui";
+import { Stage } from "@/components/Model";
+import { Accent, Headline, Label, Screen, TopBar } from "@/components/ui";
 import { BADGES, COURSE, getDay, isGraded, TOTAL_DAYS, type Day } from "@/lib/course";
 import { shareBadge } from "@/lib/badgeImage";
 import { useStore } from "@/lib/useStore";
@@ -134,22 +133,12 @@ export default function Progress() {
     return n === status.next ? "next" : "missed";
   };
 
-  const fizzLine =
-    doneCount >= TOTAL_DAYS
-      ? t("All fourteen. I'd high-five you but I'm a can.", "पूरे चौदह. हाई फ़ाइव देता, पर मैं तो एक कैन हूँ.")
-      : status.streak.count >= 3
-        ? t(`${status.streak.count} in a row. Lowkey impressive.`, `लगातार ${status.streak.count}. कमाल है.`)
-        : doneCount === 0
-          ? t("Every streak starts at zero. Even mine did.", "हर सिलसिला ज़ीरो से शुरू होता है. मेरा भी हुआ था.")
-          : t("Small sips, every day. That's the trick.", "रोज़ थोड़ा थोड़ा. यही तरीक़ा है.");
-
   const stage = (
     <Stage
       model="rocket"
       kicker={t("Your street", "आपकी स्ट्रीट")}
       title={doneCount >= TOTAL_DAYS ? t("Lift-off. All 14 done.", "उड़ान भर ली. सारे 14 पूरे.") : t(`${doneCount} of ${TOTAL_DAYS} days done.`, `${TOTAL_DAYS} में से ${doneCount} दिन पूरे.`)}
       note={t(`${missions} ${missions === 1 ? "mission" : "missions"} ticked · ${words.filter((d) => store.done[d.day]).length} tech words learned`, `${missions} मिशन पूरे · ${words.filter((d) => store.done[d.day]).length} टेक शब्द सीखे`)}
-      extras={["coin", "chip"]}
     />
   );
 
@@ -169,10 +158,6 @@ export default function Progress() {
           <p className="mt-1 flex items-end gap-2" aria-label={t(`${doneCount} of ${TOTAL_DAYS} days done`, `${TOTAL_DAYS} में से ${doneCount} दिन पूरे`)}>
             <span className="headline text-[5rem] leading-[0.8] text-coral-ink">{doneCount}</span>
             <span className="headline mb-1 text-2xl text-muted">/ {TOTAL_DAYS}</span>
-            {/* phones get the rocket here, live (laptops see it big on the stage instead) */}
-            <span className="-my-4 lg:hidden">
-              <Model name="rocket" size={104} spin={0.5} />
-            </span>
           </p>
           <Headline size="md" className="mt-3">
             {doneCount >= TOTAL_DAYS ? (
@@ -191,11 +176,11 @@ export default function Progress() {
             {right}/{graded.length} {t("spot on", "सही")} · 🎯 {missions} {t(missions === 1 ? "mission" : "missions", "मिशन")}
           </p>
         </div>
-        <Badge value={status.streak.count} label={t("Streak", "लगातार")} size={80} tilt={6} />
+        {status.streak.count > 0 && <p className="label mt-1 shrink-0 text-[0.65rem] text-muted">🔥 {t(`${status.streak.count} in a row`, `लगातार ${status.streak.count}`)}</p>}
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col justify-center">
-      <section className="street-3d shrink-0" aria-label={t("14 day map", "14 दिन का नक्शा")}>
+      <section className="shrink-0" aria-label={t("14 day map", "14 दिन का नक्शा")}>
         {[0, 1].map((w) => (
           <ol key={w} aria-label={t(`Week ${w + 1}`, `हफ़्ता ${w + 1}`)} className={`-mx-3 grid grid-cols-7 gap-1 ${w ? "mt-1" : ""}`}>
             {Array.from({ length: 7 }, (_, i) => w * 7 + i + 1)
@@ -217,10 +202,13 @@ export default function Progress() {
           </span>
         </div>
         <ul className="mt-2 grid grid-cols-3 gap-2">
-          {words.map((d) => (
-            <WordCard key={d.day} day={d} unlocked={!!store.done[d.day]} onOpen={() => setOpenWord(d.day)} />
-          ))}
+          {words
+            .filter((d) => store.done[d.day])
+            .map((d) => (
+              <WordCard key={d.day} day={d} unlocked onOpen={() => setOpenWord(d.day)} />
+            ))}
         </ul>
+        {words.every((d) => !store.done[d.day]) && <p className="mt-1 text-[0.92rem] text-muted">{t("Finish Day 1 to learn your first word.", "पहला शब्द सीखने के लिए दिन 1 पूरा कीजिए.")}</p>}
       </section>
 
       <section className="mt-6 flex shrink-0 flex-col gap-2.5" aria-label={t("Badges", "बैज")}>
@@ -230,9 +218,6 @@ export default function Progress() {
       </section>
       </div>
 
-      <FizzSays className="pt-2" width={120} mood={status.streak.count >= 3 ? "happy" : "idle"}>
-        {fizzLine}
-      </FizzSays>
       {openWord && getDay(openWord)?.tech && <WordSheet day={getDay(openWord, t.lang)!} onClose={() => setOpenWord(null)} />}
     </Screen>
   );

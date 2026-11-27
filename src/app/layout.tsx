@@ -6,7 +6,6 @@ import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
 import { RegisterSW } from "@/components/RegisterSW";
-import { Ambient } from "@/components/Depth";
 
 export const metadata: Metadata = {
   title: "Upskill Street",
@@ -37,7 +36,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Ambient />
         {children}
         <RegisterSW />
       </body>

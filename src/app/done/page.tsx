@@ -70,7 +70,6 @@ export default function Done() {
       kicker={t("What you got out of it", "आपको क्या मिला")}
       title={t(`${unlocked} of ${skills.length} skills unlocked.`, `${skills.length} में से ${unlocked} स्किल खुलीं.`)}
       note={t(`${missionDays.length} real-life missions done · ${words.length} AI words`, `${missionDays.length} असली मिशन पूरे · ${words.length} AI शब्द`)}
-      extras={["chip", "target"]}
     />
   );
 

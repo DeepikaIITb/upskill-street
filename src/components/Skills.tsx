@@ -8,13 +8,13 @@ import { SKILLS, skillProgress } from "@/lib/skills";
 export function SkillPromise({ className = "" }: { className?: string }) {
   const t = useT();
   return (
-    <section className={`rounded-3xl border-2 border-slate bg-paper px-3.5 py-3 shadow-sticker ${className}`} aria-labelledby="promise-title">
-      <h2 id="promise-title" className="label text-[0.62rem] text-coral-deep">
+    <section className={className} aria-labelledby="promise-title">
+      <h2 id="promise-title" className="label text-[0.62rem] text-muted">
         {t("In 14 days you'll be able to", "14 दिन में आप ये कर पाएँगे")}
       </h2>
-      <ul className="stagger mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
+      <ul className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2">
         {SKILLS.map((s) => (
-          <li key={s.id} className="flex items-start gap-1.5 text-[0.84rem] leading-tight font-semibold text-slate">
+          <li key={s.id} className="flex items-start gap-2 text-[0.88rem] leading-tight text-slate">
             <span aria-hidden className="text-[1.05rem] leading-none">
               {s.icon}
             </span>

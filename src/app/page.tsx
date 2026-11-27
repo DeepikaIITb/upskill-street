@@ -2,13 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Chip, Orbit } from "@/components/Depth";
 import { Fizz } from "@/components/Fizz";
-import { Stage, Still } from "@/components/Model";
+import { Stage } from "@/components/Model";
 import { SkillPromise } from "@/components/Skills";
 import { LangChoice, LangToggle } from "@/components/Lang";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { Accent, Badge, Button, Headline, Logo, QuoteBand, Screen } from "@/components/ui";
+import { Accent, Button, Headline, Logo, QuoteBand, Screen } from "@/components/ui";
 import { createProfile, load } from "@/lib/progress";
 import { getVoiceLang, setVoiceLang, type VoiceLang } from "@/lib/voice";
 
@@ -57,7 +56,6 @@ export default function Welcome() {
             </>
           }
           note="14 days, 3 minutes each. By the end you'll use AI for real everyday jobs, and know when not to."
-          extras={["chip", "coin", "bubble"]}
         />
       }
     >
@@ -67,45 +65,25 @@ export default function Welcome() {
           <LangToggle />
           <ThemeToggle />
         </div>
-        <Badge value="3" label="Min daily" size={84} className="stamp-in mt-1" />
       </header>
 
       <Headline size="xl" className="mt-1 !text-[2.75rem]">
         You&apos;re not the only one <Accent>stuck.</Accent>
       </Headline>
       <p className="mt-3 text-lg leading-snug text-muted">
-        But you might be the only one who says it.
+        3 minutes a day for 14 days. In English or हिंदी.
       </p>
 
-      {/* what's inside: 14 days, 3 minutes, real tech terms */}
-      <ul className="stagger mt-3 flex flex-wrap gap-2" aria-label="What you get">
-        <li className="chip3d coral">14 days</li>
-        <li className="chip3d">1 mission a day</li>
-        <li className="chip3d band">EN + हिंदी</li>
-      </ul>
       {/* the promise: what you'll be able to do in 14 days */}
       <SkillPromise className="rise-in mt-4 shrink-0" />
 
-      {/* hero: big Fizz behind the band, like the poster, with ideas orbiting in 3D */}
-      <div className="relative mt-auto flex min-h-0 shrink justify-end">
-        {/* Blender-made props floating beside Fizz */}
-        <span className="float-y pointer-events-none absolute top-0 left-0 z-0" style={{ animationDelay: "-2s" }}>
-          <Still name="chip" size={64} />
-        </span>
-        <span className="float-y pointer-events-none absolute top-20 left-20 z-0" style={{ animationDelay: "-4s" }}>
-          <Still name="bubble" size={48} />
-        </span>
-        <div className="relative z-0 -mb-16 mr-1">
-          <Orbit
-            radius={108}
-            centerY="42%"
-            items={[<Chip key="a" className="coral">AI</Chip>, <Chip key="b">{"</>"}</Chip>, <Chip key="c" className="band">✦ prompt</Chip>, <Chip key="d">tokens</Chip>]}
-          >
-            <Fizz width={160} priority bubbles className="relative" />
-          </Orbit>
+      {/* Fizz sits on the band, like the poster */}
+      <div className="relative mt-auto flex shrink justify-end">
+        <div className="relative z-0 -mb-14 mr-2">
+          <Fizz width={140} priority className="relative" />
         </div>
       </div>
-      <QuoteBand className="relative z-10 shrink-0">3 minutes a day to stop feeling behind on AI. Shorter than the lift.</QuoteBand>
+      <QuoteBand className="relative z-10 shrink-0">Stop feeling behind on AI. Shorter than the lift.</QuoteBand>
 
       <Button className="mt-5 shrink-0" onClick={() => setSheet(true)} disabled={!ready}>
         Start Day 1

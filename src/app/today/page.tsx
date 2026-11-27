@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Tilt } from "@/components/Depth";
 import { FizzSays } from "@/components/Fizz";
 import { LangSheet } from "@/components/Lang";
 import { Mission } from "@/components/Mission";
 import { Stage } from "@/components/Model";
-import { Accent, Badge, ButtonLink, Screen, TopBar } from "@/components/ui";
+import { Accent, ButtonLink, Screen, TopBar } from "@/components/ui";
 import { COURSE, getDay as getDayIn, TOTAL_DAYS } from "@/lib/course";
 import { istLabel, learningIndex, unlockTime } from "@/lib/schedule";
 import { VISIT_GAP_MS } from "@/lib/progress";
@@ -103,14 +102,13 @@ export default function Today() {
   // laptop stage: today's tech word on the chip, or the streak coin once today is done
   const techDay = next ? getDay(next) : null;
   const stage = techDay?.tech ? (
-    <Stage model="chip" kicker={t(`Day ${techDay.day} · word of the day`, `दिन ${techDay.day} · आज का शब्द`)} title={techDay.tech.term} note={techDay.tech.full} extras={["target", "bubble"]} />
+    <Stage model="chip" kicker={t(`Day ${techDay.day} · word of the day`, `दिन ${techDay.day} · आज का शब्द`)} title={techDay.tech.term} note={techDay.tech.full} />
   ) : (
     <Stage
       model="coin"
       kicker={finished ? t("The whole street", "पूरी स्ट्रीट") : t("Your streak", "लगातार दिन")}
       title={finished ? t("14 / 14 done.", "14 / 14 पूरे.") : t(`${streak.count} ${streak.count === 1 ? "day" : "days"} and counting.`, `${streak.count} दिन, और गिनती जारी.`)}
       note={missionDay && !store.missions[missionDay] ? t("One tiny mission left today. Two minutes, tops.", "आज बस एक छोटा मिशन बाक़ी. ज़्यादा से ज़्यादा दो मिनट.") : t("Come back tomorrow for the next one.", "अगले के लिए कल आइए.")}
-      extras={["target", "rocket"]}
     />
   );
 
@@ -124,15 +122,14 @@ export default function Today() {
         }
       />
 
-      {/* the ticket: one focal point. Leans towards your finger in 3D; the streak and day number float above it */}
-      <div className="rise-in mt-4 shrink-0">
-      <Tilt className="-rotate-1 rounded-3xl border-2 border-slate bg-paper p-5 shadow-sticker">
-        <span className="z-pop absolute -top-6 -right-3">
-          <Badge value={streak.count} label={t("Streak", "लगातार")} size={78} tilt={10} className="stamp-in" />
-        </span>
-        <p className="label text-coral-deep">{kicker}</p>
-        <div className="mt-1 flex items-end gap-3 [transform-style:preserve-3d]">
-          <span className="z-pop-sm headline inline-block text-[5.5rem] leading-[0.8] text-coral-ink [text-shadow:3px_4px_0_rgb(var(--shadow-color)/0.18)]" aria-label={`Day ${ticketDay}`}>
+      {/* the ticket: one focal point */}
+      <div className="rise-in mt-4 shrink-0 rounded-3xl border-2 border-slate bg-paper p-5">
+        <div className="flex items-center justify-between">
+          <p className="label text-coral-deep">{kicker}</p>
+          {streak.count > 0 && <p className="label text-[0.65rem] text-muted">🔥 {t(`${streak.count} in a row`, `लगातार ${streak.count}`)}</p>}
+        </div>
+        <div className="mt-1 flex items-end gap-3">
+          <span className="headline inline-block text-[5rem] leading-[0.8] text-coral-ink" aria-label={`Day ${ticketDay}`}>
             {String(ticketDay).padStart(2, "0")}
           </span>
           <span className="label mb-1 text-muted">/ {TOTAL_DAYS}</span>
@@ -140,33 +137,18 @@ export default function Today() {
         <h1 className="headline mt-3 text-[1.65rem]">{title}</h1>
         <p className="mt-2 text-[0.95rem] text-muted">{streak.graceUsedToday ? t("Grace day in use. Finish one today to keep your streak.", "आज छूट वाला दिन है. सिलसिला बनाए रखने के लिए आज एक पूरा कीजिए.") : sub}</p>
 
-        {/* perforation */}
-        <div aria-hidden className="relative -mx-5 my-4 border-t-2 border-dashed border-line">
-          <span className="absolute -top-3 -left-3 h-6 w-6 rounded-full border-2 border-slate bg-beige" />
-          <span className="absolute -top-3 -right-3 h-6 w-6 rounded-full border-2 border-slate bg-beige" />
-        </div>
-
-        <div className="flex items-center justify-between">
+        <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
           <span className="label text-[0.65rem] text-muted">{t("This week", "इस हफ़्ते")}</span>
           <ol className="flex gap-1.5" aria-label={`${week.filter((d) => doneOn.has(d)).length} of the last 7 days done`}>
             {week.map((d) => (
               <li
                 key={d}
                 aria-hidden
-                className={`h-4 w-4 rounded-full ${doneOn.has(d) ? "sphere sphere-coral" : d === todayIdx ? "border-2 border-coral" : "bg-slate/15"}`}
+                className={`h-3.5 w-3.5 rounded-full ${doneOn.has(d) ? "bg-coral" : d === todayIdx ? "border-2 border-coral" : "bg-slate/15"}`}
               />
             ))}
           </ol>
         </div>
-        {next && !restingThisVisit && cta && !cta.ghost && (
-          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Today's lesson includes">
-            {getDay(next)?.tech && <li className="rounded-full border-2 border-[#F08A6B]/50 bg-[#1B232C] px-3 py-0.5 font-mono text-[0.75rem] font-bold text-[#F08A6B]">⚙ {t("Word of the day", "आज का शब्द")}</li>}
-            {getDay(next)?.target && (
-              <li className="rounded-full border-2 border-slate px-3 py-0.5 text-[0.8rem] font-semibold text-slate">🎯 {t(`${getDay(next)!.target!.minutes}-min mission`, `${getDay(next)!.target!.minutes} मिनट का मिशन`)}</li>
-            )}
-          </ul>
-        )}
-      </Tilt>
       </div>
 
       {missionDay && getDay(missionDay)?.target && <Mission day={getDay(missionDay)!} compact={!!next} className="rise-in mt-5" />}
