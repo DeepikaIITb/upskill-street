@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FizzSays } from "@/components/Fizz";
-import { Accent, Button, Headline, Label, TopBar } from "@/components/ui";
+import { Accent, Button, Headline, TopBar } from "@/components/ui";
 import { COURSE, getDay, TOTAL_DAYS, type Day } from "@/lib/course";
 import { istLabel, unlockTime } from "@/lib/schedule";
 import type { DayStats } from "@/lib/stats";
@@ -11,60 +11,6 @@ import type { DayStats } from "@/lib/stats";
 type AdminDay = { day: number; stats: DayStats; lines?: string[] };
 type FeedbackDay = { day: number; count: number; avg: number; dist: number[]; comments: { stars: number; comment: string; lang: string }[] };
 type AdminData = { configured?: boolean; users: number; unlocked: number; days: AdminDay[]; feedback?: FeedbackDay[] };
-
-/** Star ratings and comments people left after Day 1, 3, 7 and 14. */
-function FeedbackPanel({ items }: { items: FeedbackDay[] }) {
-  const [open, setOpen] = useState(items[0]?.day ?? 1);
-  const cur = items.find((f) => f.day === open);
-  return (
-    <section>
-      <Label>Feedback after Day 1, 3, 7 and 14</Label>
-      <div className="mt-3 grid grid-cols-4 gap-2">
-        {items.map((f) => (
-          <button
-            key={f.day}
-            type="button"
-            onClick={() => setOpen(f.day)}
-            aria-pressed={open === f.day}
-            className={`rounded-2xl border-2 px-2 py-2.5 text-center ${open === f.day ? "border-slate bg-paper" : "border-line"}`}
-          >
-            <span className="label block text-[0.58rem] text-muted">Day {f.day}</span>
-            <span className="headline block text-[1.5rem] text-coral-ink">{f.count ? f.avg.toFixed(1) : "–"}</span>
-            <span className="block text-[0.72rem] text-muted">
-              {f.count} {f.count === 1 ? "rating" : "ratings"}
-            </span>
-          </button>
-        ))}
-      </div>
-      {cur && cur.count > 0 && (
-        <div className="mt-4">
-          <ol className="flex flex-col gap-1">
-            {[5, 4, 3, 2, 1].map((n) => (
-              <li key={n} className="grid grid-cols-[3rem_1fr_2.5rem] items-center gap-2 text-sm">
-                <span className="text-coral">{"★".repeat(n)}</span>
-                <span className="h-3 overflow-hidden rounded-full bg-slate/15">
-                  <span className="block h-full rounded-full bg-coral" style={{ width: `${pct(cur.dist[n - 1], cur.count)}%` }} />
-                </span>
-                <span className="text-right font-mono text-slate">{cur.dist[n - 1]}</span>
-              </li>
-            ))}
-          </ol>
-          {cur.comments.length > 0 && (
-            <ul className="mt-4 flex flex-col gap-2">
-              {cur.comments.map((c, i) => (
-                <li key={i} lang={c.lang} className="rounded-2xl border-2 border-line px-3.5 py-2.5 text-[0.95rem] leading-snug text-slate">
-                  <span className="mr-1.5 text-coral">{"★".repeat(c.stars)}</span>
-                  {c.comment}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-      {cur && cur.count === 0 && <p className="mt-3 text-sm text-muted">No feedback for Day {cur.day} yet.</p>}
-    </section>
-  );
-}
 
 const KEY = "us:admin";
 const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
@@ -102,9 +48,8 @@ export default function Admin() {
   }, []);
 
   return (
-    <div className="relative mx-auto min-h-dvh w-full max-w-2xl">
-      <div aria-hidden className="pointer-events-none fixed inset-2 border border-line" />
-      <main className="relative flex flex-col px-6 pt-4 pb-10">
+    <div className="relative mx-auto min-h-dvh w-full max-w-7xl">
+      <main className="relative flex flex-col px-6 pt-4 pb-12 lg:px-10">
         <TopBar right={<span className="label rounded-full border-2 border-slate px-3 py-1 text-[0.6rem] text-slate">Admin</span>} />
         {!data ? (
           <form
@@ -147,14 +92,242 @@ export default function Admin() {
   );
 }
 
+/* ---------- laptop dashboard: big numbers, charts, then detail on demand ---------- */
+
+/** One headline number. `hero` is the single big lead figure. */
+function Tile({ value, label, sub, hero = false, meter }: { value: string; label: string; sub?: string; hero?: boolean; meter?: number }) {
+  return (
+    <div className={`flex flex-col rounded-3xl border-2 border-slate bg-paper p-5 ${hero ? "lg:col-span-2" : ""}`}>
+      <p className="text-[0.85rem] text-muted">{label}</p>
+      <p className={`mt-2 font-sans leading-none font-semibold text-slate ${hero ? "text-[3.6rem]" : "text-[2.4rem]"}`}>{value}</p>
+      {meter !== undefined && (
+        <span className="mt-3 block h-2 overflow-hidden rounded-full bg-coral/20" aria-hidden>
+          <span className="block h-full rounded-full bg-coral" style={{ width: `${Math.min(100, meter)}%` }} />
+        </span>
+      )}
+      {sub && <p className="mt-auto pt-2 text-[0.8rem] text-muted">{sub}</p>}
+    </div>
+  );
+}
+
+/** Completions per day as columns. Locked days are empty outlines; hover or focus a column for the numbers. */
+function CompletionChart({ data, done }: { data: AdminData; done: (n: number) => number }) {
+  const max = Math.max(1, ...Array.from({ length: TOTAL_DAYS }, (_, i) => done(i + 1)));
+  const day1 = done(1);
+  const ticks = [0, Math.round(max / 2), max].filter((v, i, a) => a.indexOf(v) === i);
+  return (
+    <section className="rounded-3xl border-2 border-slate bg-paper p-5 lg:col-span-8">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-[1.05rem] font-semibold text-slate">People who finished each day</h2>
+        <p className="text-[0.8rem] text-muted">Hover a day for details</p>
+      </div>
+      <div className="mt-5 grid grid-cols-[2rem_1fr] gap-2">
+        {/* y axis */}
+        <div className="relative h-56 text-right font-mono text-[0.7rem] text-muted" aria-hidden>
+          {ticks.map((v) => (
+            <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${100 - (v / max) * 100}%` }}>
+              {v}
+            </span>
+          ))}
+        </div>
+        <div className="relative">
+          {/* recessive gridlines */}
+          {ticks.map((v) => (
+            <span key={v} aria-hidden className="absolute inset-x-0 border-t border-line" style={{ top: `${(100 - (v / max) * 100) * 0.01 * 14}rem` }} />
+          ))}
+          <ol className="relative flex h-56 items-end gap-1.5" aria-label="Completions by day">
+            {Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1).map((n) => {
+              const v = done(n);
+              const open = n <= data.unlocked;
+              const h = open ? Math.max(v ? 3 : 0, (v / max) * 100) : 100;
+              const tip = open ? `Day ${n}: ${v} finished${day1 && n > 1 ? ` · ${pct(v, day1)}% of Day 1` : ""}` : `Day ${n}: not open yet`;
+              return (
+                <li key={n} className="group relative flex h-full flex-1 flex-col items-center justify-end" tabIndex={0} aria-label={tip}>
+                  {open && v > 0 && <span className="mb-1 font-mono text-[0.72rem] text-slate">{v}</span>}
+                  <span
+                    className={`w-full max-w-9 rounded-t-[4px] transition-opacity group-hover:opacity-80 ${open ? "bg-coral" : "border-2 border-dashed border-line bg-transparent"}`}
+                    style={{ height: `${open ? h : 18}%` }}
+                  />
+                  <span className="pointer-events-none absolute bottom-full z-10 mb-2 hidden w-max rounded-lg bg-navy px-2.5 py-1.5 text-[0.75rem] text-white shadow-stamp group-hover:block group-focus:block">
+                    <strong className="font-semibold">{open ? v : "—"}</strong> <span className="opacity-80">{tip.replace(/^Day \d+: \d+ /, "")}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <ol className="mt-2 flex gap-1.5 font-mono text-[0.7rem] text-muted" aria-hidden>
+            {Array.from({ length: TOTAL_DAYS }, (_, i) => (
+              <li key={i} className="flex-1 text-center">
+                {i + 1}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <p className="mt-3 flex items-center gap-4 text-[0.78rem] text-muted">
+        <span className="flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded-[3px] bg-coral" /> Finished
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded-[3px] border-2 border-dashed border-line" /> Not open yet
+        </span>
+      </p>
+    </section>
+  );
+}
+
+/** Feedback after Day 1, 3, 7, 14: average stars per checkpoint, then the spread and comments for the one picked. */
+function FeedbackChart({ items }: { items: FeedbackDay[] }) {
+  const [open, setOpen] = useState(items[0]?.day ?? 1);
+  const cur = items.find((f) => f.day === open);
+  return (
+    <section className="rounded-3xl border-2 border-slate bg-paper p-5 lg:col-span-4">
+      <h2 className="text-[1.05rem] font-semibold text-slate">How people rated it</h2>
+      <ul className="mt-4 flex flex-col gap-2.5">
+        {items.map((f) => (
+          <li key={f.day}>
+            <button
+              type="button"
+              onClick={() => setOpen(f.day)}
+              aria-pressed={open === f.day}
+              className={`grid w-full grid-cols-[5.2rem_1fr_3.2rem] items-center gap-3 rounded-xl px-2 py-1.5 text-left ${open === f.day ? "bg-beige" : ""}`}
+            >
+              <span className="text-[0.85rem] text-slate">After Day {f.day}</span>
+              <span className="h-2.5 overflow-hidden rounded-full bg-coral/20" aria-hidden>
+                <span className="block h-full rounded-full bg-coral" style={{ width: `${(f.avg / 5) * 100}%` }} />
+              </span>
+              <span className="text-right text-[0.85rem] font-semibold text-slate">{f.count ? `${f.avg.toFixed(1)}★` : "–"}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {cur && (
+        <div className="mt-4 border-t border-line pt-4">
+          <p className="text-[0.8rem] text-muted">
+            After Day {cur.day} · {cur.count} {cur.count === 1 ? "rating" : "ratings"}
+          </p>
+          {cur.count > 0 ? (
+            <>
+              <ol className="mt-2 flex h-20 items-end gap-2" aria-label="Ratings from 1 to 5 stars">
+                {[1, 2, 3, 4, 5].map((n) => {
+                  const v = cur.dist[n - 1];
+                  const top = Math.max(1, ...cur.dist);
+                  return (
+                    <li key={n} className="group relative flex h-full flex-1 flex-col items-center justify-end" tabIndex={0} aria-label={`${n} stars: ${v}`}>
+                      {v > 0 && <span className="mb-0.5 font-mono text-[0.7rem] text-slate">{v}</span>}
+                      <span className="w-full rounded-t-[4px] bg-coral" style={{ height: `${(v / top) * 100}%`, minHeight: v ? 3 : 0 }} />
+                    </li>
+                  );
+                })}
+              </ol>
+              <ol className="mt-1 flex gap-2 text-[0.7rem] text-muted" aria-hidden>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <li key={n} className="flex-1 text-center">
+                    {n}★
+                  </li>
+                ))}
+              </ol>
+              {cur.comments.length > 0 && (
+                <ul className="mt-4 flex max-h-48 flex-col gap-2 overflow-y-auto pr-1">
+                  {cur.comments.map((c, i) => (
+                    <li key={i} lang={c.lang} className="rounded-xl bg-beige px-3 py-2 text-[0.88rem] leading-snug text-slate">
+                      <span className="mr-1 text-coral">{"★".repeat(c.stars)}</span>
+                      {c.comment}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : (
+            <p className="mt-2 text-[0.88rem] text-muted">No ratings yet.</p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** the one number that sums up a day: share fully right (graded days), else how many took part */
+function dayScore(day: Day, s?: DayStats) {
+  const total = s?.total ?? 0;
+  const graded = day.answer !== null || day.task.type === "quiz";
+  return { total, graded, right: graded && total ? pct(s?.correct ?? 0, total) : null };
+}
+
+/** 14 small tiles; pick one to see its answers in full underneath */
+function DayGrid({ data, byDay }: { data: AdminData; byDay: Map<number, AdminDay> }) {
+  const [pick, setPick] = useState<number | null>(null);
+  const picked = pick ? COURSE.days.find((d) => d.day === pick) : undefined;
+  return (
+    <section className="lg:col-span-12">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-[1.05rem] font-semibold text-slate">Answers by day</h2>
+        <p className="text-[0.8rem] text-muted">Bar = share who got it fully right · click a day for its answers</p>
+      </div>
+      <ol className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+        {COURSE.days.map((d) => {
+          const open = d.day <= data.unlocked;
+          const { total, graded, right } = dayScore(d, byDay.get(d.day)?.stats);
+          return (
+            <li key={d.day}>
+              <button
+                type="button"
+                disabled={!open}
+                onClick={() => setPick(pick === d.day ? null : d.day)}
+                aria-pressed={pick === d.day}
+                className={`flex h-full min-h-28 w-full flex-col justify-between rounded-2xl border-2 p-3 text-left transition-colors ${pick === d.day ? "border-slate bg-band/40" : open ? "border-slate bg-paper hover:bg-beige" : "border-dashed border-line opacity-60"}`}
+              >
+                <span className="flex items-center justify-between">
+                  <span className="font-mono text-[0.75rem] font-bold text-coral-deep">D{String(d.day).padStart(2, "0")}</span>
+                  <span className="text-[0.75rem] text-muted">{open ? `${total} done` : "locked"}</span>
+                </span>
+                <span className="mt-1 line-clamp-2 text-[0.82rem] leading-tight text-slate">{d.title}</span>
+                <span className="mt-2 flex items-center gap-2">
+                  {graded ? (
+                    <>
+                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-coral/20" aria-hidden>
+                        <span className="block h-full rounded-full bg-coral" style={{ width: `${right ?? 0}%` }} />
+                      </span>
+                      <span className="w-9 text-right text-[0.75rem] font-semibold text-slate">{right === null ? "–" : `${right}%`}</span>
+                    </>
+                  ) : (
+                    <span className="text-[0.72rem] text-muted">{d.task.type === "reflect" ? "Open answers" : d.task.type === "poll" ? "Poll" : "Rating"}</span>
+                  )}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      {picked && (
+        <div className="rise-in mt-4 rounded-3xl border-2 border-slate bg-paper p-5">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="text-[1.05rem] font-semibold text-slate">
+              Day {picked.day}: {picked.title}
+            </h3>
+            <Link href={`/day/${picked.day}?preview=1`} className="text-[0.85rem] text-slate underline decoration-coral underline-offset-4">
+              ▶ Preview this day
+            </Link>
+          </div>
+          <div className="mt-4">
+            <DayDetail day={picked} data={byDay.get(picked.day)} />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function Dashboard({ data, onRefresh, busy }: { data: AdminData; onRefresh: () => void; busy: boolean }) {
   const byDay = new Map(data.days.map((d) => [d.day, d]));
   const done = (n: number) => byDay.get(n)?.stats.total ?? 0;
   const day1 = done(1);
-  const max = Math.max(1, ...data.days.map((d) => d.stats.total));
   const [week, setWeek] = useState(Math.min(2, Math.max(1, Math.ceil(data.unlocked / 7))));
   const summary = weeklySummary(week, data);
   const [copied, setCopied] = useState(false);
+  const fb = data.feedback ?? [];
+  const ratings = fb.reduce((a, f) => a + f.count, 0);
+  const avg = ratings ? fb.reduce((a, f) => a + f.avg * f.count, 0) / ratings : 0;
 
   async function copy() {
     try {
@@ -167,126 +340,86 @@ function Dashboard({ data, onRefresh, busy }: { data: AdminData; onRefresh: () =
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex items-end justify-between gap-4">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Headline size="lg">
           How the street is <Accent>doing.</Accent>
         </Headline>
-        <button onClick={onRefresh} disabled={busy} className="label min-h-11 shrink-0 px-1 text-muted underline decoration-coral underline-offset-4">
-          {busy ? "Loading…" : "↻ Refresh"}
-        </button>
-      </div>
-
-      {data.configured === false && (
-        <p className="rounded-2xl border-2 border-dashed border-coral-ink px-4 py-3 text-[0.95rem] text-slate">
-          No database connected yet, so the numbers below are all zero. Day previews still work.
-        </p>
-      )}
-
-      {/* open any day, even locked ones; nothing is saved */}
-      <section>
-        <Label>Preview any day</Label>
-        <ol className="mt-3 grid grid-cols-7 gap-2">
-          {COURSE.days.map((d) => (
-            <li key={d.day}>
+        <div className="flex flex-wrap items-center gap-3">
+          <nav aria-label="Preview any day" className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 text-[0.8rem] text-muted">Preview</span>
+            {COURSE.days.map((d) => (
               <Link
+                key={d.day}
                 href={`/day/${d.day}?preview=1`}
                 aria-label={`Preview Day ${d.day}: ${d.title}`}
-                className={`grid aspect-square place-items-center rounded-full border-2 font-mono text-sm font-bold transition-transform active:scale-90 ${d.day <= data.unlocked ? "border-slate bg-coral text-white" : "border-dashed border-muted text-slate"}`}
+                className={`grid h-7 w-7 place-items-center rounded-full font-mono text-[0.7rem] font-bold ${d.day <= data.unlocked ? "bg-coral text-white" : "border border-dashed border-muted text-muted"}`}
               >
                 {d.day}
               </Link>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-2 text-sm text-muted">Filled = open for residents. Previews aren&apos;t saved or counted.</p>
-      </section>
-
-      {/* headline numbers */}
-      <div className="grid grid-cols-3 gap-3">
-        <Stat n={data.users} label="Joined" />
-        <Stat n={day1} label="Did Day 1" />
-        <Stat n={data.unlocked} label={`Day open / ${TOTAL_DAYS}`} />
+            ))}
+          </nav>
+          <button onClick={onRefresh} disabled={busy} className="min-h-11 rounded-full border-2 border-slate px-4 text-[0.85rem] font-semibold text-slate">
+            {busy ? "Loading…" : "↻ Refresh"}
+          </button>
+        </div>
       </div>
 
-      {data.feedback && data.feedback.length > 0 && <FeedbackPanel items={data.feedback} />}
+      {data.configured === false && (
+        <p className="rounded-2xl border-2 border-dashed border-coral-ink px-4 py-3 text-[0.95rem] text-slate">No database connected yet, so the numbers below are all zero. Day previews still work.</p>
+      )}
 
-      {/* drop-off */}
-      <section>
-        <Label>Completions, Day 1 to Day {TOTAL_DAYS}</Label>
-        <ol className="mt-3 flex flex-col gap-1.5">
-          {Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1).map((n) => {
-            const t = done(n);
-            const open = n <= data.unlocked;
-            return (
-              <li key={n} className="grid grid-cols-[2.5rem_1fr_5.5rem] items-center gap-2 text-sm">
-                <span className="font-mono font-bold text-slate">D{String(n).padStart(2, "0")}</span>
-                <span className="h-5 overflow-hidden rounded-full border-2 border-slate bg-paper">
-                  <span className="block h-full bg-coral" style={{ width: `${(t / max) * 100}%` }} />
-                </span>
-                <span className="text-right font-mono text-slate">{open ? `${t}${day1 && n > 1 ? ` · ${pct(t, day1)}%` : ""}` : "locked"}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="mt-2 text-sm text-muted">% is compared with Day 1.</p>
-      </section>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
+        <Tile hero value={data.users.toLocaleString("en-IN")} label="Neighbours joined" sub={data.users ? `${pct(day1, data.users)}% of them did Day 1` : "Waiting for the first sign-up"} />
+        <Tile value={String(day1)} label="Did Day 1" />
+        <Tile value={String(done(TOTAL_DAYS))} label={`Finished all ${TOTAL_DAYS}`} sub={day1 ? `${pct(done(TOTAL_DAYS), day1)}% of Day 1` : undefined} />
+        <Tile value={ratings ? `${avg.toFixed(1)}★` : "–"} label="Average rating" sub={`${ratings} ${ratings === 1 ? "rating" : "ratings"}`} />
+        <Tile value={`${data.unlocked}/${TOTAL_DAYS}`} label="Days open" meter={(data.unlocked / TOTAL_DAYS) * 100} />
+      </div>
 
-      {/* weekly summary */}
-      <section className="rounded-3xl border-2 border-slate bg-paper p-5 shadow-sticker">
-        <div className="flex items-center justify-between gap-3">
-          <Label>WhatsApp summary</Label>
-          <div className="flex gap-1" role="group" aria-label="Which week">
-            {[1, 2].map((w) => (
-              <button
-                key={w}
-                aria-pressed={week === w}
-                onClick={() => setWeek(w)}
-                className={`label min-h-11 rounded-full border-2 border-slate px-3 text-[0.65rem] ${week === w ? "bg-slate text-beige" : "text-slate"}`}
-              >
-                Week {w}
-              </button>
-            ))}
+      <div className="grid gap-4 lg:grid-cols-12">
+        <CompletionChart data={data} done={done} />
+        <FeedbackChart items={fb.length ? fb : [1, 3, 7, 14].map((d) => ({ day: d, count: 0, avg: 0, dist: [0, 0, 0, 0, 0], comments: [] }))} />
+        <DayGrid data={data} byDay={byDay} />
+
+        <section className="rounded-3xl border-2 border-slate bg-paper p-5 lg:col-span-12">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-[1.05rem] font-semibold text-slate">WhatsApp summary for the society group</h2>
+            <div className="flex gap-1" role="group" aria-label="Which week">
+              {[1, 2].map((w) => (
+                <button
+                  key={w}
+                  aria-pressed={week === w}
+                  onClick={() => setWeek(w)}
+                  className={`min-h-10 rounded-full border-2 border-slate px-4 text-[0.85rem] font-semibold ${week === w ? "bg-slate text-beige" : "text-slate"}`}
+                >
+                  Week {w}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <textarea
-          id="summary"
-          readOnly
-          value={summary}
-          rows={9}
-          className="mt-3 w-full resize-none rounded-xl border-2 border-dashed border-slate/50 bg-beige p-3 font-mono text-[0.82rem] leading-relaxed text-slate"
-        />
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          <Button onClick={copy}>{copied ? "Copied ✓" : "Copy weekly summary"}</Button>
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(summary)}`}
-            target="_blank"
-            rel="noreferrer"
-            className="squish inline-flex min-h-14 items-center justify-center rounded-full border-2 border-slate/70 px-4 text-lg font-bold text-slate"
-          >
-            Open WhatsApp
-          </a>
-        </div>
-      </section>
-
-      {/* per-day answers */}
-      <section>
-        <Label>Answers by day</Label>
-        <div className="mt-3 flex flex-col gap-3">
-          {COURSE.days.map((d) => (
-            <DayBlock key={d.day} day={d} data={byDay.get(d.day)} open={d.day <= data.unlocked} />
-          ))}
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function Stat({ n, label }: { n: number; label: string }) {
-  return (
-    <div className="rounded-2xl border-2 border-slate bg-paper p-3 text-center">
-      <div className="headline text-[2.2rem] leading-none text-coral-ink">{n}</div>
-      <div className="label mt-1 text-[0.58rem] text-muted">{label}</div>
+          <div className="mt-3 grid gap-4 lg:grid-cols-[1fr_16rem]">
+            <textarea
+              id="summary"
+              readOnly
+              value={summary}
+              rows={7}
+              className="w-full resize-none rounded-xl border-2 border-dashed border-slate/50 bg-beige p-3 font-mono text-[0.85rem] leading-relaxed text-slate"
+            />
+            <div className="flex flex-col gap-3">
+              <Button onClick={copy}>{copied ? "Copied ✓" : "Copy"}</Button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(summary)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="squish inline-flex min-h-14 items-center justify-center rounded-full border-2 border-slate/70 px-4 text-lg font-bold text-slate"
+              >
+                Open WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
@@ -316,7 +449,7 @@ function Bars({ rows, total }: { rows: BarRow[]; total: number }) {
   );
 }
 
-function DayBlock({ day, data, open }: { day: Day; data?: AdminDay; open: boolean }) {
+function DayDetail({ day, data }: { day: Day; data?: AdminDay }) {
   const s = data?.stats;
   const total = s?.total ?? 0;
   const t = day.task;
@@ -371,33 +504,20 @@ function DayBlock({ day, data, open }: { day: Day; data?: AdminDay; open: boolea
   }
 
   return (
-    <details className="group rounded-2xl border-2 border-slate bg-paper" open={false}>
-      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3">
-        <span className="font-mono text-sm font-bold text-coral-deep">D{String(day.day).padStart(2, "0")}</span>
-        <span className="min-w-0 flex-1 truncate font-semibold text-slate">{day.title}</span>
-        <span className="shrink-0 font-mono text-sm text-muted">{open ? `${total} done` : "locked"}</span>
-        <span aria-hidden className="text-muted transition-transform group-open:rotate-180">
-          ▾
-        </span>
-      </summary>
-      <div className="border-t-2 border-dashed border-line px-4 py-4">
-        <p className="label mb-3 text-[0.6rem] text-muted">
-          {t.type.replace("_", " ")}
-          {s?.correct !== undefined && day.answer !== null && total ? ` · ${pct(s.correct, total)}% fully right` : ""}
-          {t.type === "quiz" && total ? ` · ${pct(s?.correct ?? 0, total)}% got all right` : ""}
-        </p>
-        {body}
-        {day.followup?.type === "poll" && s?.followup && total > 0 && (
-          <div className="mt-5">
-            <p className="label mb-2 text-[0.6rem] text-muted">{day.followup.prompt}</p>
-            <Bars total={total} rows={day.followup.options.map((o, i) => ({ label: o, n: s.followup![i] ?? 0 }))} />
-          </div>
-        )}
-        <Link href={`/day/${day.day}?preview=1`} className="label mt-4 inline-flex min-h-11 items-center text-[0.7rem] text-slate underline decoration-coral underline-offset-4">
-          ▶ Preview this day
-        </Link>
-      </div>
-    </details>
+    <>
+      <p className="mb-3 text-[0.8rem] text-muted">
+        {total} {total === 1 ? "person" : "people"} · {t.type.replace("_", " ")}
+        {s?.correct !== undefined && day.answer !== null && total ? ` · ${pct(s.correct, total)}% fully right` : ""}
+        {t.type === "quiz" && total ? ` · ${pct(s?.correct ?? 0, total)}% got all right` : ""}
+      </p>
+      {body}
+      {day.followup?.type === "poll" && s?.followup && total > 0 && (
+        <div className="mt-5">
+          <p className="mb-2 text-[0.8rem] text-muted">{day.followup.prompt}</p>
+          <Bars total={total} rows={day.followup.options.map((o, i) => ({ label: o, n: s.followup![i] ?? 0 }))} />
+        </div>
+      )}
+    </>
   );
 }
 
