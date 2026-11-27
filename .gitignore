@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# voice model downloaded by scripts/make-voice.py
+scripts/.voice-model/

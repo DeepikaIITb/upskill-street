@@ -1,0 +1,111 @@
+import course from "../../content/course.json";
+
+export type Card = { heading: string; body: string; /** one big emoji shown on the story card */ emoji?: string };
+
+/** "Under the hood": one real technical idea per day, in plain words, shown as the last story slide. */
+export type Tech = { term: string; full: string; body: string; /** a tiny mono diagram, lines split by 
+ */ example?: string };
+
+/** The day's tiny real-world mission: three short steps, done in a couple of minutes. */
+export type Target = { title: string; steps: string[]; done_when: string; minutes: number };
+
+export type SortTask = {
+  type: "sort";
+  prompt: string;
+  items: string[];
+  /** label for each bucket, defaults to "Good fit for AI" / "Bad fit" */
+  labels?: { good: string; bad: string };
+};
+export type SpotErrorTask = {
+  type: "spot_error";
+  prompt: string;
+  question?: string;
+  lines: string[];
+};
+export type PickPromptTask = {
+  type: "pick_prompt";
+  prompt: string;
+  options: string[];
+};
+export type TryItTask = {
+  type: "try_it";
+  prompt: string;
+  try_prompt: string;
+  rate_label?: string;
+};
+export type PollTask = {
+  type: "poll";
+  prompt: string;
+  options: string[];
+};
+export type ReflectTask = {
+  type: "reflect";
+  prompt: string;
+  given?: string;
+  placeholder?: string;
+  example?: string;
+};
+export type QuizQuestion = { q: string; options: string[]; answer: number; why?: string };
+export type QuizTask = {
+  type: "quiz";
+  prompt: string;
+  questions: QuizQuestion[];
+};
+
+export type Task =
+  | SortTask
+  | SpotErrorTask
+  | PickPromptTask
+  | TryItTask
+  | PollTask
+  | ReflectTask
+  | QuizTask;
+
+export type TaskType = Task["type"];
+
+export type Day = {
+  day: number;
+  title: string;
+  video_url?: string;
+  cards: Card[];
+  tech?: Tech;
+  task: Task;
+  /** optional second, ungraded step (poll or reflect), e.g. Day 7 "what will you use next week?" */
+  followup?: PollTask | ReflectTask;
+  /**
+   * sort: "good"/"bad" per item · spot_error / pick_prompt: index of the right option ·
+   * quiz: answers live on each question · try_it / poll / reflect: null
+   */
+  answer: number | ("good" | "bad")[] | null;
+  explanation: string;
+  fizz_line: string;
+  target?: Target;
+};
+
+export type Course = {
+  id: string;
+  title: string;
+  /** YYYY-MM-DD. Day 1 unlocks at 7:00 am IST on this date for everyone. */
+  launch_date: string;
+  /** length of the course; days without content yet simply stay closed */
+  total_days?: number;
+  days: Day[];
+};
+
+export const COURSE = course as Course;
+export const TOTAL_DAYS = COURSE.total_days ?? COURSE.days.length;
+
+export function getDay(n: number): Day | undefined {
+  return COURSE.days.find((d) => d.day === n);
+}
+
+/** Graded task types have a right answer; the rest are opinion or practice. */
+export function isGraded(t: TaskType) {
+  return t === "sort" || t === "spot_error" || t === "pick_prompt" || t === "quiz";
+}
+
+/** Days 7 and 14 earn a shareable badge. */
+export const BADGES = [
+  { day: 7, title: "Week one, done.", accent: "done.", lead: "Week one,", label: "DAYS IN", line: "Seven days in. I'm basically your coworker now." },
+  { day: 14, title: "Street smart.", accent: "smart.", lead: "Street", label: "DAYS DONE", line: "14 days. You didn't just learn AI, you made it a habit." },
+] as const;

@@ -1,0 +1,821 @@
+{
+  "id": "ai-at-work-14",
+  "title": "AI at Work in 14 Days",
+  "launch_date": "2026-11-21",
+  "total_days": 14,
+  "days": [
+    {
+      "day": 1,
+      "title": "What AI is good (and bad) at",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Think of it as a fast intern",
+          "body": "AI is great at first drafts. Messy notes into a tidy email, a long page into five bullets, a blank page into ten ideas.",
+          "emoji": "🧑‍💻"
+        },
+        {
+          "heading": "It predicts words, not truth",
+          "body": "It writes what usually comes next. That makes it fluent. Fluent is not the same as correct.",
+          "emoji": "🔮"
+        },
+        {
+          "heading": "It can't see your world",
+          "body": "Your company's numbers, what your boss meant in that meeting, a file you never shared. If you didn't give it, it doesn't know it.",
+          "emoji": "🙈"
+        },
+        {
+          "heading": "Big calls stay with you",
+          "body": "Legal, medical and money decisions: use AI to prepare your questions, not to make the call.",
+          "emoji": "⚖️"
+        },
+        {
+          "heading": "The 2-second test",
+          "body": "Easy to check and boring to write? Good fit. Hard to check and costly if wrong? Slow down.",
+          "emoji": "⏱️"
+        }
+      ],
+      "tech": {
+        "term": "LLM",
+        "full": "Large Language Model",
+        "body": "The engine inside apps like ChatGPT, Gemini or Claude. It read a huge amount of text and learned one skill: guess the next word, again and again, very fast.",
+        "example": "\"The chai is too ___\"\n→ hot     ███████░ likely\n→ sweet   ████░░░░ maybe\n→ purple  ░░░░░░░░ no"
+      },
+      "task": {
+        "type": "sort",
+        "prompt": "Tag each job. Would you hand it to AI?",
+        "items": [
+          "Turn my bullet notes into a polite email",
+          "Decide if I should sign this rent agreement",
+          "Suggest 10 names for the team offsite",
+          "Tell me what my manager meant in yesterday's meeting",
+          "Explain this spreadsheet formula in plain English",
+          "Pick the right medicine dose for my dad"
+        ]
+      },
+      "answer": [
+        "good",
+        "bad",
+        "good",
+        "bad",
+        "good",
+        "bad"
+      ],
+      "explanation": "The good fits are easy for you to check and boring to write. The bad ones need facts AI can't see, or cost a lot if it's wrong.",
+      "fizz_line": "AI is a great intern. You're still the manager.",
+      "target": {
+        "title": "Hand AI one boring job",
+        "steps": [
+          "Open any AI app",
+          "Paste 3 rough points (a to-do, a reminder)",
+          "Type: \"Turn this into a short, polite message\""
+        ],
+        "done_when": "You have a message you could send.",
+        "minutes": 2
+      }
+    },
+    {
+      "day": 2,
+      "title": "Why AI sounds sure even when it's wrong",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Confidence is a writing style",
+          "body": "AI is trained to sound fluent and helpful. It uses the same calm tone when it's right and when it's guessing.",
+          "emoji": "😎"
+        },
+        {
+          "heading": "It rarely says \"I don't know\"",
+          "body": "Ask something it can't really answer and it will often fill the gap with something that sounds plausible.",
+          "emoji": "🤷"
+        },
+        {
+          "heading": "Mistakes hide in the middle",
+          "body": "The first and last lines often look fine. The wrong bit is usually a small detail tucked between true ones.",
+          "emoji": "🕵️"
+        },
+        {
+          "heading": "Watch for \"always\" and \"never\"",
+          "body": "Rules with no exceptions are a red flag. Real life usually has an \"except when\".",
+          "emoji": "🚩"
+        }
+      ],
+      "tech": {
+        "term": "Hallucination",
+        "full": "When AI makes things up",
+        "body": "AI picks words that sound likely, not words it has checked. When it has no real answer, it still writes a smooth one. The calm tone is not a confidence score.",
+        "example": "fluent  ✓  always\ntrue    ?  check it\nsounds right ≠ is right"
+      },
+      "task": {
+        "type": "spot_error",
+        "prompt": "One line is wrong. Tap it.",
+        "question": "You asked: how do leap years work?",
+        "lines": [
+          "Sure! Here's a quick guide to leap years.",
+          "A leap year has 366 days instead of 365.",
+          "The extra day goes to February, giving it 29 days.",
+          "Leap years happen every 4 years, with no exceptions.",
+          "2024 was a leap year."
+        ]
+      },
+      "answer": 3,
+      "explanation": "There are exceptions. Century years skip it unless they divide by 400, so 1900 had no 29 February but 2000 did. The wrong line sounded just as sure as the right ones.",
+      "fizz_line": "Sounding sure is free. Being right takes checking.",
+      "target": {
+        "title": "Quiz AI on something you know",
+        "steps": [
+          "Ask AI one question about your job or hometown",
+          "Read the answer slowly",
+          "Find one detail that's wrong, vague or missing"
+        ],
+        "done_when": "You found one thing to double-check, or confirmed it's all right.",
+        "minutes": 2
+      }
+    },
+    {
+      "day": 3,
+      "title": "The 3-part prompt: role, task, format",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Vague in, vague out",
+          "body": "\"Write an email\" gives AI almost nothing. It fills the gaps with generic guesses.",
+          "emoji": "🌫️"
+        },
+        {
+          "heading": "1. Role",
+          "body": "Tell it who to be. \"You're my assistant\" or \"You're a friendly HR person\" sets the tone.",
+          "emoji": "🎭"
+        },
+        {
+          "heading": "2. Task",
+          "body": "Say exactly what you need, with the details only you know: who, what, when.",
+          "emoji": "🎯"
+        },
+        {
+          "heading": "3. Format",
+          "body": "Say what it should look like. Five lines? Three bullets? A table? Casual or formal?",
+          "emoji": "📐"
+        }
+      ],
+      "tech": {
+        "term": "System prompt",
+        "full": "Hidden instructions before yours",
+        "body": "Every AI app quietly sends the model some instructions first, like \"be helpful and polite\". When you give it a role, you add your own instructions on top.",
+        "example": "[app]  Be helpful and safe.\n[you]  You're my assistant.\n[you]  Write a 5-line email..."
+      },
+      "task": {
+        "type": "pick_prompt",
+        "prompt": "Which prompt gets the better email?",
+        "options": [
+          "Write an email about the meeting.",
+          "You're my assistant. Write a 5-line email to my team moving Friday's meeting to Monday 11 am. Friendly tone, one line on why."
+        ]
+      },
+      "answer": 1,
+      "explanation": "Prompt B has all three parts: a role (assistant), a clear task (move the meeting, with the new time) and a format (5 lines, friendly). Prompt A leaves AI guessing.",
+      "fizz_line": "Role, task, format. Like ordering chai: who, how strong, how much sugar.",
+      "target": {
+        "title": "Write one 3-part prompt",
+        "steps": [
+          "Pick a real message you need today",
+          "Start with a role: \"You're my assistant\"",
+          "Add the task and the format (\"3 lines, friendly\")"
+        ],
+        "done_when": "Your prompt has a role, a task and a format.",
+        "minutes": 2
+      }
+    },
+    {
+      "day": 4,
+      "title": "Context makes answers better",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "AI starts from zero",
+          "body": "It doesn't know your city, budget, team or deadline. Every detail you leave out, it guesses.",
+          "emoji": "0️⃣"
+        },
+        {
+          "heading": "Add the boring details",
+          "body": "Who it's for, how long, how much money, what you've already tried. Boring for you, gold for AI.",
+          "emoji": "🧾"
+        },
+        {
+          "heading": "Say what to avoid",
+          "body": "\"No jargon\", \"under 100 words\", \"nothing too formal\". Limits make answers sharper.",
+          "emoji": "🚫"
+        }
+      ],
+      "tech": {
+        "term": "Context window",
+        "full": "AI's short-term memory",
+        "body": "Everything in your chat (your messages, its replies, pasted text) is what the AI can see right now. It's big, but not endless. In very long chats it can lose track of early details.",
+        "example": "[ your details + the chat so far ]\n  ↑ AI only knows what's in here"
+      },
+      "task": {
+        "type": "reflect",
+        "prompt": "Make this weak prompt better. One line is fine.",
+        "given": "Plan a birthday party.",
+        "placeholder": "Plan a birthday party for...",
+        "example": "Plan a 2-hour birthday party at home for my 7-year-old and 12 kids, budget Rs 5,000, dinosaur theme. Give me a timeline and a shopping list."
+      },
+      "answer": null,
+      "explanation": "Good rewrites add who it's for, how many, budget, place and the format you want back. Each detail is one less thing AI has to guess.",
+      "fizz_line": "More context, fewer surprises. Same as briefing a new colleague.",
+      "target": {
+        "title": "Add 3 details to one ask",
+        "steps": [
+          "Think of something you'd ask AI today",
+          "Add who it's for, and how long or how much",
+          "Add one thing to avoid (\"no jargon\")"
+        ],
+        "done_when": "Your prompt has 3 details it didn't have before.",
+        "minutes": 2
+      }
+    },
+    {
+      "day": 5,
+      "title": "Fact-check an AI answer in 30 seconds",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Check the risky bits only",
+          "body": "Names, numbers, dates, prices, quotes and rules. That's where errors hide. Skip the filler.",
+          "emoji": "🔍"
+        },
+        {
+          "heading": "Does it agree with itself?",
+          "body": "Read it once more. If line 3 and line 5 contradict each other, one of them is wrong.",
+          "emoji": "🔁"
+        },
+        {
+          "heading": "One trusted source",
+          "body": "Open one official or well-known source for the key fact. If it disagrees, trust the source.",
+          "emoji": "📚"
+        },
+        {
+          "heading": "Ask where it got that",
+          "body": "Ask for sources, then open them. AI can invent links and titles that look real.",
+          "emoji": "🔗"
+        }
+      ],
+      "tech": {
+        "term": "Knowledge cutoff",
+        "full": "The date its reading stopped",
+        "body": "A model learns from text up to a certain date. After that, it only knows new things if the app searches the web. Prices, rules and news can be out of date.",
+        "example": "learned ──────────┤ cutoff\ntoday   ──────────────────── ?\n        the gap: check it yourself"
+      },
+      "task": {
+        "type": "spot_error",
+        "prompt": "Spot the line that doesn't add up.",
+        "question": "You asked: does altitude change cooking?",
+        "lines": [
+          "Good question! Here's how altitude affects cooking.",
+          "At sea level, water boils at about 100°C.",
+          "Higher up, air pressure is lower, so water boils at a lower temperature.",
+          "That means pasta cooks faster in the mountains.",
+          "So you may need a few extra minutes in the hills."
+        ]
+      },
+      "answer": 3,
+      "explanation": "If water boils at a lower temperature, food cooks slower, not faster. The answer even contradicts itself one line later. A second read catches it in 10 seconds.",
+      "fizz_line": "Read it twice. The second read catches what the first one trusted.",
+      "target": {
+        "title": "Do one 30-second check",
+        "steps": [
+          "Ask AI a question with a number in the answer",
+          "Open one trusted site for that number",
+          "Compare: same or different?"
+        ],
+        "done_when": "You've checked one number against a real source.",
+        "minutes": 2
+      }
+    },
+    {
+      "day": 6,
+      "title": "The trick most people miss: let AI interview you",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Don't know what to tell it?",
+          "body": "Then don't. Ask AI to ask you the questions first, and answer them one by one.",
+          "emoji": "🤔"
+        },
+        {
+          "heading": "Why it works",
+          "body": "It pulls out the context you'd forget to give. You end up with a much more specific answer.",
+          "emoji": "🎤"
+        },
+        {
+          "heading": "Works in any AI tool",
+          "body": "No special feature needed. Just add: \"Before you start, ask me 5 questions. Wait for my answers.\"",
+          "emoji": "🧰"
+        }
+      ],
+      "tech": {
+        "term": "Multi-turn chat",
+        "full": "How a conversation works",
+        "body": "The AI doesn't really remember. Each time you reply, the app sends the whole chat back to it. That's why answering its questions in the same chat works, and a new chat starts blank.",
+        "example": "turn 1: you ask\nturn 2: AI asks 5 questions\nturn 3: you answer → AI sees all 3"
+      },
+      "task": {
+        "type": "try_it",
+        "prompt": "Try it in any AI tool, then rate it.",
+        "try_prompt": "I need to write a short speech for my housing society's annual day. Before you write anything, ask me 5 questions you need answered. Wait for my answers, then write it.",
+        "rate_label": "How useful was the result?"
+      },
+      "answer": null,
+      "explanation": "Letting AI ask first turns a generic draft into one that sounds like you. Use it for speeches, plans, bios, anything personal.",
+      "fizz_line": "Let it ask the questions. You just answer them.",
+      "target": {
+        "title": "Let AI interview you once",
+        "steps": [
+          "Pick one small real task (a bio, a plan, a note)",
+          "Add: \"Ask me 3 questions first. Wait for my answers.\"",
+          "Answer them in the same chat"
+        ],
+        "done_when": "You've answered its questions and got a draft.",
+        "minutes": 3
+      }
+    },
+    {
+      "day": 7,
+      "title": "Week one recap",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Good fit, bad fit",
+          "body": "Easy to check and boring to write? Hand it over. Costly if wrong? You decide.",
+          "emoji": "✅"
+        },
+        {
+          "heading": "Sure is not right",
+          "body": "AI sounds equally confident when it's guessing. Check names, numbers and dates.",
+          "emoji": "😎"
+        },
+        {
+          "heading": "Role, task, format",
+          "body": "Plus the boring details. The more context you give, the less it guesses.",
+          "emoji": "🎯"
+        },
+        {
+          "heading": "Let it ask",
+          "body": "Stuck? Ask AI to interview you first.",
+          "emoji": "🎤"
+        }
+      ],
+      "tech": {
+        "term": "Token",
+        "full": "The pieces AI reads",
+        "body": "AI doesn't read whole words. It reads small chunks called tokens. Short common words are one token, long ones get split. Limits and prices in AI tools are counted in tokens.",
+        "example": "\"unbelievable\"\n→ [un] [believ] [able]\n   one word, several tokens"
+      },
+      "task": {
+        "type": "quiz",
+        "prompt": "Four quick ones. No pressure.",
+        "questions": [
+          {
+            "q": "Which job is the best fit for AI?",
+            "options": [
+              "Choosing a medicine dose",
+              "Turning notes into a tidy email",
+              "Deciding whether to sign a lease"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "AI sounds very sure. That means:",
+            "options": [
+              "It's probably right",
+              "Nothing. Check what matters",
+              "It looked it up for you"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "The 3-part prompt is:",
+            "options": [
+              "Role, task, format",
+              "Please, thanks, emoji",
+              "Short, shorter, shortest"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Fastest way to check a key fact?",
+            "options": [
+              "Ask the same AI if it's sure",
+              "Check one trusted source",
+              "Trust it if it has numbers"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "followup": {
+        "type": "poll",
+        "prompt": "What will you try with AI next week?",
+        "options": [
+          "Emails and messages",
+          "Summaries of long stuff",
+          "Planning my week",
+          "Ideas and brainstorming"
+        ]
+      },
+      "answer": null,
+      "explanation": "That's the whole week in four questions: pick the right jobs, check what matters, brief it well.",
+      "fizz_line": "Week one done. Look at you, all prompt-literate.",
+      "target": {
+        "title": "Pick your one AI use",
+        "steps": [
+          "Open your notes app",
+          "Write: \"Next week I'll use AI for ___\"",
+          "Fill the blank with one real thing"
+        ],
+        "done_when": "It's written down where you'll see it.",
+        "minutes": 1
+      }
+    },
+    {
+      "day": 8,
+      "title": "Save prompts you'll reuse",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Stop retyping",
+          "body": "If you ask for the same kind of thing every week, write the prompt once and keep it.",
+          "emoji": "🔁"
+        },
+        {
+          "heading": "Use blanks",
+          "body": "Put the parts that change in [brackets]: \"Summarise [text] for [who] in [3] bullets.\"",
+          "emoji": "📝"
+        },
+        {
+          "heading": "Keep them handy",
+          "body": "A notes app or a chat to yourself works. Copy, fill the blanks, paste.",
+          "emoji": "📌"
+        }
+      ],
+      "tech": {
+        "term": "Few-shot prompting",
+        "full": "Show, don't just tell",
+        "body": "Give AI one or two examples of what you want, then ask for more. It copies the pattern: the length, the tone, the layout. Often better than a long description.",
+        "example": "Example: \"Water plants: Sat\"\nExample: \"Pay rent: 1st\"\nNow do: my week's chores"
+      },
+      "task": {
+        "type": "pick_prompt",
+        "prompt": "Which one is a reusable template?",
+        "options": [
+          "Summarise [paste text] for [who it's for] in [3] bullets. End with one action item.",
+          "Summarise the email Rahul sent this morning about the vendor delays."
+        ]
+      },
+      "answer": 0,
+      "explanation": "Prompt A has blanks you fill in each time, so it works for any email, report or article. Prompt B only works once.",
+      "fizz_line": "Write it once, use it forever. Lazy, but the smart kind.",
+      "target": {
+        "title": "Save your first template",
+        "steps": [
+          "Copy: Summarise [text] for [who] in 3 bullets.",
+          "Paste it into your notes app",
+          "Name the note \"AI prompts\""
+        ],
+        "done_when": "The template is saved and easy to find.",
+        "minutes": 1
+      }
+    },
+    {
+      "day": 9,
+      "title": "AI for email: fast drafts, your facts",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Give it your notes",
+          "body": "Paste your rough points and say who it's for. Let AI handle the polite wording.",
+          "emoji": "✍️"
+        },
+        {
+          "heading": "It loves to add things",
+          "body": "AI often adds details to make an email sound complete. Some of them you never said.",
+          "emoji": "➕"
+        },
+        {
+          "heading": "Read before you send",
+          "body": "Check every date, name, number and promise. If you didn't say it, delete it.",
+          "emoji": "👀"
+        }
+      ],
+      "tech": {
+        "term": "Temperature",
+        "full": "The randomness dial",
+        "body": "AI adds a little chance to each word it picks. That's why the same prompt gives a different draft each time. Don't like one? Ask again or hit regenerate for another version.",
+        "example": "low   → safe, predictable\nhigh  → varied, creative\nsame prompt, new draft each time"
+      },
+      "task": {
+        "type": "spot_error",
+        "prompt": "Tap the line AI made up.",
+        "question": "Your notes: review moves to Thu, need slides from Asha.",
+        "lines": [
+          "Hi team,",
+          "Quick update: the review is moving to Thursday.",
+          "Asha, could you please share the slides before then?",
+          "As agreed, the budget is approved, so we can go ahead.",
+          "Thanks!"
+        ]
+      },
+      "answer": 3,
+      "explanation": "Your notes never mentioned a budget. AI added it to make the email feel complete. Sending it could cause a real mix-up.",
+      "fizz_line": "AI writes the words. You own the facts.",
+      "target": {
+        "title": "Draft one message, then check it",
+        "steps": [
+          "Give AI your rough notes for one real message",
+          "Read every line of the draft",
+          "Delete anything you didn't actually say"
+        ],
+        "done_when": "You've checked each line before sending.",
+        "minutes": 3
+      }
+    },
+    {
+      "day": 10,
+      "title": "Summaries and planning",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Shrink long stuff",
+          "body": "Paste a long email or document and ask for 3 bullets plus any dates or deadlines.",
+          "emoji": "🗜️"
+        },
+        {
+          "heading": "Say who's reading",
+          "body": "\"For my boss who has 30 seconds\" gets a very different summary from \"for me\".",
+          "emoji": "👔"
+        },
+        {
+          "heading": "Plan with your real limits",
+          "body": "Give it your deadlines, fixed plans and energy levels. Ask it to flag clashes.",
+          "emoji": "🗓️"
+        }
+      ],
+      "tech": {
+        "term": "Reasoning mode",
+        "full": "Let it think in steps",
+        "body": "Many AI apps now have a \"think\" or \"reasoning\" option. The AI works through the problem step by step before it answers. Slower, but better for plans, maths and clashes.",
+        "example": "step 1: list fixed events\nstep 2: find free slots\nstep 3: flag clashes\n→ then the plan"
+      },
+      "task": {
+        "type": "try_it",
+        "prompt": "Try it in any AI tool, then rate it.",
+        "try_prompt": "Help me plan next week. My fixed things: [add deadlines, meetings, family plans]. I want to exercise 3 times. Make a simple day-by-day plan in a table and flag anything that clashes.",
+        "rate_label": "How useful was the plan?"
+      },
+      "answer": null,
+      "explanation": "Summaries and plans are easy to check, so they're a safe, quick win. You know your week better than AI, so fix anything that looks off.",
+      "fizz_line": "You bring the chaos. AI brings the table.",
+      "target": {
+        "title": "Shrink one long thing",
+        "steps": [
+          "Copy a long message, email or article",
+          "Ask: \"3 bullets, plus any dates or deadlines\"",
+          "Skim it against the original"
+        ],
+        "done_when": "You got 3 bullets you can trust.",
+        "minutes": 2
+      }
+    },
+    {
+      "day": 11,
+      "title": "When not to use AI",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "When it must be exactly right",
+          "body": "Live prices, legal deadlines, official rules. Go to the official source.",
+          "emoji": "🎯"
+        },
+        {
+          "heading": "When it's about trust",
+          "body": "A heartfelt apology or a hard conversation. People can tell when it's not really you.",
+          "emoji": "🤝"
+        },
+        {
+          "heading": "When you can't check it",
+          "body": "If you can't tell whether the answer is right, AI can't help you safely yet.",
+          "emoji": "❓"
+        }
+      ],
+      "tech": {
+        "term": "Grounding",
+        "full": "Answering from real sources",
+        "body": "AI is more reliable when it answers from text you give it or pages it searched, not from memory. Tools that show sources are grounding the answer. Still open the source.",
+        "example": "from memory   → may guess\nfrom your doc → better\nfrom a source → open it, check it"
+      },
+      "task": {
+        "type": "sort",
+        "prompt": "Use AI for this, or skip it?",
+        "labels": {
+          "good": "Use AI",
+          "bad": "Skip AI"
+        },
+        "items": [
+          "Draft 3 subject lines for the society newsletter",
+          "Get today's exact share price before you trade",
+          "Sign off a report you haven't read",
+          "Turn a recipe into a shopping list",
+          "Confirm your exact tax filing deadline",
+          "Make a paragraph sound less formal"
+        ]
+      },
+      "answer": [
+        "good",
+        "bad",
+        "bad",
+        "good",
+        "bad",
+        "good"
+      ],
+      "explanation": "Skip AI when the answer must be exact and current, or when your name goes on something you haven't checked. Use it for drafts you can judge in seconds.",
+      "fizz_line": "Knowing when not to use me is a superpower. A slightly rude one.",
+      "target": {
+        "title": "Name one no-AI zone",
+        "steps": [
+          "Think of one thing that must be exact or personal",
+          "Write: \"I won't use AI for ___\"",
+          "Add why, in 3 words"
+        ],
+        "done_when": "You've picked your one no-AI zone.",
+        "minutes": 1
+      }
+    },
+    {
+      "day": 12,
+      "title": "Privacy basics: what not to paste",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Treat it like a public place",
+          "body": "Don't paste anything you wouldn't say out loud in a crowded lift.",
+          "emoji": "🛗"
+        },
+        {
+          "heading": "Never paste these",
+          "body": "Passwords, OTPs, Aadhaar, PAN, bank or card details, and anyone else's personal info.",
+          "emoji": "🔐"
+        },
+        {
+          "heading": "Work has its own rules",
+          "body": "Check your company's AI policy before you paste client or internal documents.",
+          "emoji": "🏢"
+        },
+        {
+          "heading": "Swap in fake details",
+          "body": "Replace names and numbers with made-up ones. AI still helps, and nothing real leaks.",
+          "emoji": "🎭"
+        }
+      ],
+      "tech": {
+        "term": "Training data",
+        "full": "What future models learn from",
+        "body": "Some AI apps may use your chats to improve their models unless you switch it off. Look in the app's Settings under Data or Privacy. Work accounts often have different rules.",
+        "example": "Settings\n └ Data / Privacy\n    └ Improve the model  [ on | off ]"
+      },
+      "task": {
+        "type": "sort",
+        "prompt": "OK to paste into AI, or keep it out?",
+        "labels": {
+          "good": "OK to paste",
+          "bad": "Keep it out"
+        },
+        "items": [
+          "A public news article",
+          "Your PAN number",
+          "A client contract with names and prices",
+          "An example where you changed all the names",
+          "Your password, \"just to check it\"",
+          "Your own rough notes with no personal details"
+        ]
+      },
+      "answer": [
+        "good",
+        "bad",
+        "bad",
+        "good",
+        "bad",
+        "good"
+      ],
+      "explanation": "Public stuff, or stuff with the real details removed, is fine. IDs, passwords and other people's data stay out. Some tools may keep chats, so check the settings in the one you use.",
+      "fizz_line": "When in doubt, leave it out. I won't be offended.",
+      "target": {
+        "title": "Check one privacy setting",
+        "steps": [
+          "Open the AI app you use most",
+          "Go to Settings, then Data or Privacy",
+          "Find whether your chats are saved or used"
+        ],
+        "done_when": "You know what that setting says.",
+        "minutes": 2
+      }
+    },
+    {
+      "day": 13,
+      "title": "What changed recently",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "TODO: update before Day 13",
+          "body": "Replace this card with one recent AI change your neighbours will notice. Add a source. TODO: verify.",
+          "emoji": "📰"
+        },
+        {
+          "heading": "TODO: update before Day 13",
+          "body": "A second change, or what it means for everyday work. TODO: verify.",
+          "emoji": "📰"
+        },
+        {
+          "heading": "You don't need to keep up with everything",
+          "body": "Try one new thing a month. That's plenty.",
+          "emoji": "🐢"
+        }
+      ],
+      "tech": {
+        "term": "Multimodal AI",
+        "full": "Reads photos, voice and files",
+        "body": "Most AI apps can now look at a photo, listen to your voice or read a PDF. Snap a menu, a bill or a confusing label and ask about it. Same rule: nothing personal.",
+        "example": "📷 photo of a label\n🗣️ \"What does this mean?\"\n💬 a plain-English answer"
+      },
+      "task": {
+        "type": "poll",
+        "prompt": "How do you keep up with AI news?",
+        "options": [
+          "Honestly, I don't",
+          "Colleagues and WhatsApp",
+          "Newsletters or videos",
+          "I try new tools myself"
+        ]
+      },
+      "answer": null,
+      "explanation": "There's no right way. Trying one new thing now and then beats reading about all of them.",
+      "fizz_line": "Things change fast. You don't have to.",
+      "target": {
+        "title": "Try AI with a photo",
+        "steps": [
+          "Photo a label, menu or sign (nothing personal)",
+          "Upload it to any AI app",
+          "Ask: \"Explain this in plain English\""
+        ],
+        "done_when": "You tried it once.",
+        "minutes": 2
+      }
+    },
+    {
+      "day": 14,
+      "title": "Share one thing you now do with AI",
+      "video_url": "",
+      "cards": [
+        {
+          "heading": "Look back",
+          "body": "Two weeks ago, AI might have felt like something for other people. Now you have a habit.",
+          "emoji": "🪞"
+        },
+        {
+          "heading": "Pick one thing",
+          "body": "Not the fanciest. The one you actually use: emails, summaries, plans or ideas.",
+          "emoji": "☝️"
+        },
+        {
+          "heading": "Pass it on",
+          "body": "A neighbour's tip is often more useful than any course. Share yours.",
+          "emoji": "🤝"
+        }
+      ],
+      "tech": {
+        "term": "Model vs app",
+        "full": "Same skills, any tool",
+        "body": "ChatGPT, Gemini, Claude and Copilot are apps. Inside each is a model, and models get updated often. Your skills (role, task, format, context, checking) work in all of them.",
+        "example": "app    = the chat window\nmodel  = the engine inside\nskills = yours, they travel"
+      },
+      "task": {
+        "type": "reflect",
+        "prompt": "One thing you now do with AI. Keep it to one line.",
+        "placeholder": "I now use AI to...",
+        "example": "I now paste my meeting notes and ask for a 5-line summary with action items."
+      },
+      "answer": null,
+      "explanation": "Small, boring, repeated: that's how a habit sticks. Your line joins the street's list, without your name.",
+      "fizz_line": "14 days. Same street, smarter neighbours.",
+      "target": {
+        "title": "Pass on one tip",
+        "steps": [
+          "Pick your favourite trick from these 14 days",
+          "Write it in one line",
+          "Send it to one friend or neighbour"
+        ],
+        "done_when": "One person got your tip.",
+        "minutes": 1
+      }
+    }
+  ]
+}
