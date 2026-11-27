@@ -432,17 +432,17 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
   );
 }
 
-/** split narration into caption-sized lines: sentences, with long ones broken at commas */
+/** split narration into whole sentences; only a very long one is broken (at a comma) so it fits three lines */
 function captionLines(text: string): string[] {
   const out: string[] = [];
-  for (const sentence of text.split(/(?<=[.!?:।])\s+/)) {
-    if (sentence.length <= 90) {
+  for (const sentence of text.split(/(?<=[.!?।])\s+/)) {
+    if (sentence.length <= 150) {
       if (sentence.trim()) out.push(sentence.trim());
       continue;
     }
     let line = "";
     for (const part of sentence.split(/(?<=,)\s+/)) {
-      if (line && line.length + part.length > 80) {
+      if (line && line.length + part.length > 130) {
         out.push(line);
         line = part;
       } else line = line ? `${line} ${part}` : part;
@@ -470,8 +470,8 @@ function Transcript({ clip, lang, at }: { clip: Clip; lang: string; at: number }
   const done = at < lead ? 0 : Math.min(1, pos / lines[n].length) * lines[n].length;
   let count = 0;
   return (
-    <div className="mt-2 flex min-h-[3.6rem] shrink-0 items-center rounded-2xl bg-navy px-4 py-2 text-center text-[#F1E6D0] shadow-stamp" aria-hidden>
-      <p lang={lang} className={`w-full leading-snug font-medium ${lang === "hi" ? "text-[1.02rem]" : "text-[0.95rem]"}`}>
+    <div className="mt-2 flex min-h-[4.4rem] shrink-0 items-center rounded-2xl bg-navy px-4 py-2 text-center text-[#F1E6D0] shadow-stamp" aria-hidden>
+      <p lang={lang} className={`w-full leading-snug font-medium ${lang === "hi" ? "text-[0.98rem]" : "text-[0.92rem]"}`}>
         {words.map((w, k) => {
           const spoken = count <= done;
           count += w.length + 1;

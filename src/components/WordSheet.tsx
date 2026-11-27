@@ -52,8 +52,8 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
     a.play().catch(() => setPlaying(false));
   };
 
-  // the Hindi narration, minus its spoken intro ("आज का शब्द. <word>."), reads as the explanation
-  const hindi = l === "hi" && clip?.said ? clip.said.split(". ").slice(2).join(". ") : null;
+  // the Hindi narration, minus its spoken intro ("आज का शब्द है <word>."), reads as the explanation
+  const hindi = l === "hi" && clip?.said ? clip.said.split(". ").slice(1).join(". ") : null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="word-title">

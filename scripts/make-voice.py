@@ -40,7 +40,7 @@ from kokoro_onnx import Kokoro
 # language -> (Kokoro voice, speed, phonemizer language, output folder under public/audio)
 LANGS = {
     "en": ("af_bella", 1.05, "en-us", ""),
-    "hi": ("hf_alpha", 1.0, "hi", "hi"),
+    "hi": ("hf_alpha", 0.92, "hi", "hi"),  # a touch slower: clearer for Hindi
 }
 FPS = 20
 SR = 24000
