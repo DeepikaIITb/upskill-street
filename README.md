@@ -72,6 +72,18 @@ python scripts/make-voice.py
 
 The first run downloads the voice model (about 120 MB, kept out of GitHub). After that it only re-records slides whose text changed. Then commit the new files in `public/audio/`. Slides containing `TODO` are skipped.
 
+**Hindi.** Fizz can also narrate in Hindi. In the story player, the **EN / हिं** button switches the voice, and the app remembers the choice. Phones set to Hindi start in Hindi. The on-screen text stays English.
+
+The Hindi lines live in `content/voice-hi.json`, one entry per slide, and record into `public/audio/hi/`. Each entry has:
+- `en`: the exact English the line translates.
+- `hi`: what Fizz says.
+
+If you edit a card's English, update its Hindi line too, and paste the new English into `en`. Until you do, that slide stays silent in Hindi rather than playing an outdated translation. The script lists any slides like this when it runs.
+
+Write English words in Devanagari, for example एआई, प्रॉम्प्ट or चैटजीपीटी. The Hindi voice can't read Latin letters.
+
+To record only one language: `python scripts/make-voice.py hi` (or `en`).
+
 ### The 3D models
 
 The chip, chat bubble, target, coin, street sign and rocket are made in Blender by a script, `scripts/blender/make-models.py`. For each one it writes `public/models/<name>.glb` (the live 3D model, Draco-compressed, about 20–35 KB) and two still images (`-light.webp` and `-dark.webp`).

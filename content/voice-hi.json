@@ -1,0 +1,309 @@
+{
+ "_about": "Hindi narration for Fizz. Each slide: 'en' is the exact English it translates, 'hi' is what Fizz says. If the English card changes, re-translate 'hi' and copy the new English into 'en', then run python scripts/make-voice.py. Write English words in Devanagari (e.g. एआई, प्रॉम्प्ट): the Hindi voice can't read Latin letters.",
+ "slides": {
+  "d1-0": {
+   "en": "Day 1. What AI is good (and bad) at.",
+   "hi": "दिन 1. एआई किस काम में अच्छा है, और किसमें नहीं."
+  },
+  "d1-1": {
+   "en": "Think of it as a fast intern. AI is great at first drafts. Messy notes into a tidy email, a long page into five bullets, a blank page into ten ideas.",
+   "hi": "इसे एक तेज़ इंटर्न समझिए. पहला ड्राफ़्ट बनाने में एआई बहुत अच्छा है. बिखरे नोट्स से साफ़ ईमेल, लंबे पेज से पाँच पॉइंट, और खाली पन्ने से दस आइडिया."
+  },
+  "d1-2": {
+   "en": "It predicts words, not truth. It writes what usually comes next. That makes it fluent. Fluent is not the same as correct.",
+   "hi": "ये शब्दों का अंदाज़ा लगाता है, सच का नहीं. ये वही लिखता है जो आम तौर पर आगे आता है. इसलिए बात धाराप्रवाह लगती है. पर धाराप्रवाह होना, सही होना नहीं है."
+  },
+  "d1-3": {
+   "en": "It can't see your world. Your company's numbers, what your boss meant in that meeting, a file you never shared. If you didn't give it, it doesn't know it.",
+   "hi": "ये आपकी दुनिया नहीं देख सकता. आपकी कंपनी के आंकड़े, मीटिंग में बॉस का असली मतलब, या वो फ़ाइल जो आपने कभी शेयर नहीं की. आपने नहीं बताया, तो इसे नहीं पता."
+  },
+  "d1-4": {
+   "en": "Big calls stay with you. Legal, medical and money decisions: use AI to prepare your questions, not to make the call.",
+   "hi": "बड़े फ़ैसले आपके हाथ में. क़ानून, सेहत और पैसे के मामलों में एआई से अपने सवाल तैयार करवाइए, फ़ैसला नहीं."
+  },
+  "d1-5": {
+   "en": "The 2-second test. Easy to check and boring to write? Good fit. Hard to check and costly if wrong? Slow down.",
+   "hi": "दो सेकंड का टेस्ट. जाँचना आसान है और लिखना बोरिंग? तो एआई ठीक है. जाँचना मुश्किल है और ग़लती महँगी पड़ेगी? तो रुकिए, ध्यान से."
+  },
+  "d1-6": {
+   "en": "Under the hood. LLM. The engine inside apps like ChatGPT, Gemini or Claude. It read a huge amount of text and learned one skill: guess the next word, again and again, very fast.",
+   "hi": "अंदर की बात. एलएलएम. ये वो इंजन है जो चैटजीपीटी, जेमिनाई या क्लॉड जैसी ऐप्स के अंदर चलता है. इसने ढेर सारा टेक्स्ट पढ़ा और एक ही हुनर सीखा: अगला शब्द क्या होगा, ये अंदाज़ा लगाना, बार बार, बहुत तेज़ी से."
+  },
+  "d2-0": {
+   "en": "Day 2. Why AI sounds sure even when it's wrong.",
+   "hi": "दिन 2. एआई ग़लत होकर भी इतना पक्का क्यों लगता है."
+  },
+  "d2-1": {
+   "en": "Confidence is a writing style. AI is trained to sound fluent and helpful. It uses the same calm tone when it's right and when it's guessing.",
+   "hi": "भरोसा बस लिखने का अंदाज़ है. एआई को धाराप्रवाह और मददगार लगने के लिए ट्रेन किया गया है. सही हो या अंदाज़ा लगा रहा हो, उसका लहजा उतना ही शांत रहता है."
+  },
+  "d2-2": {
+   "en": "It rarely says \"I don't know\". Ask something it can't really answer and it will often fill the gap with something that sounds plausible.",
+   "hi": "ये शायद ही कभी कहता है, मुझे नहीं पता. कुछ ऐसा पूछिए जिसका जवाब इसके पास नहीं है, तो ये अक्सर कोई ऐसी बात भर देता है जो सही सी लगती है."
+  },
+  "d2-3": {
+   "en": "Mistakes hide in the middle. The first and last lines often look fine. The wrong bit is usually a small detail tucked between true ones.",
+   "hi": "ग़लतियाँ बीच में छुपती हैं. पहली और आख़िरी लाइन अक्सर ठीक लगती है. ग़लत हिस्सा आम तौर पर सही बातों के बीच छुपा कोई छोटा सा डिटेल होता है."
+  },
+  "d2-4": {
+   "en": "Watch for \"always\" and \"never\". Rules with no exceptions are a red flag. Real life usually has an \"except when\".",
+   "hi": "हमेशा और कभी नहीं, इन शब्दों पर ध्यान दीजिए. बिना किसी छूट वाले नियम ख़तरे का निशान हैं. असल ज़िंदगी में अक्सर कोई, सिवाय जब, होता ही है."
+  },
+  "d2-5": {
+   "en": "Under the hood. Hallucination. AI picks words that sound likely, not words it has checked. When it has no real answer, it still writes a smooth one. The calm tone is not a confidence score.",
+   "hi": "अंदर की बात. हैलुसिनेशन. एआई वो शब्द चुनता है जो सही लगते हैं, जाँचे हुए नहीं. जब इसके पास असली जवाब नहीं होता, तब भी ये एक सधा हुआ जवाब लिख देता है. शांत लहजा, भरोसे का सबूत नहीं है."
+  },
+  "d3-0": {
+   "en": "Day 3. The 3-part prompt: role, task, format.",
+   "hi": "दिन 3. तीन हिस्सों वाला प्रॉम्प्ट: रोल, काम, और फ़ॉर्मैट."
+  },
+  "d3-1": {
+   "en": "Vague in, vague out. \"Write an email\" gives AI almost nothing. It fills the gaps with generic guesses.",
+   "hi": "धुंधला सवाल, धुंधला जवाब. सिर्फ़, एक ईमेल लिखो, कहने से एआई को लगभग कुछ नहीं मिलता. फिर वो ख़ाली जगह आम अंदाज़ों से भर देता है."
+  },
+  "d3-2": {
+   "en": "1. Role. Tell it who to be. \"You're my assistant\" or \"You're a friendly HR person\" sets the tone.",
+   "hi": "एक. रोल. बताइए कि उसे कौन बनना है. तुम मेरे असिस्टेंट हो, या तुम एक दोस्ताना एचआर वाले हो, इससे लहजा तय होता है."
+  },
+  "d3-3": {
+   "en": "2. Task. Say exactly what you need, with the details only you know: who, what, when.",
+   "hi": "दो. काम. साफ़ साफ़ बताइए कि क्या चाहिए, उन डिटेल्स के साथ जो सिर्फ़ आपको पता हैं: किसके लिए, क्या, और कब."
+  },
+  "d3-4": {
+   "en": "3. Format. Say what it should look like. Five lines? Three bullets? A table? Casual or formal?",
+   "hi": "तीन. फ़ॉर्मैट. बताइए कि जवाब कैसा दिखना चाहिए. पाँच लाइनें? तीन पॉइंट? एक टेबल? आराम से या फ़ॉर्मल?"
+  },
+  "d3-5": {
+   "en": "Under the hood. System prompt. Every AI app quietly sends the model some instructions first, like \"be helpful and polite\". When you give it a role, you add your own instructions on top.",
+   "hi": "अंदर की बात. सिस्टम प्रॉम्प्ट. हर एआई ऐप चुपचाप मॉडल को पहले से कुछ निर्देश भेजती है, जैसे, मददगार और विनम्र रहो. जब आप उसे रोल देते हैं, तो आप उसके ऊपर अपने निर्देश जोड़ देते हैं."
+  },
+  "d4-0": {
+   "en": "Day 4. Context makes answers better.",
+   "hi": "दिन 4. संदर्भ देने से जवाब बेहतर होते हैं."
+  },
+  "d4-1": {
+   "en": "AI starts from zero. It doesn't know your city, budget, team or deadline. Every detail you leave out, it guesses.",
+   "hi": "एआई शून्य से शुरू करता है. उसे आपका शहर, बजट, टीम या डेडलाइन नहीं पता. जो भी डिटेल आप छोड़ देंगे, वो उसका अंदाज़ा लगाएगा."
+  },
+  "d4-2": {
+   "en": "Add the boring details. Who it's for, how long, how much money, what you've already tried. Boring for you, gold for AI.",
+   "hi": "बोरिंग डिटेल्स भी डालिए. किसके लिए है, कितना लंबा, कितना पैसा, और आप पहले क्या आज़मा चुके हैं. आपके लिए बोरिंग, एआई के लिए सोना."
+  },
+  "d4-3": {
+   "en": "Say what to avoid. \"No jargon\", \"under 100 words\", \"nothing too formal\". Limits make answers sharper.",
+   "hi": "बताइए कि क्या नहीं चाहिए. भारी शब्द नहीं, सौ शब्दों से कम, ज़्यादा फ़ॉर्मल नहीं. हदें तय करने से जवाब और तीखे होते हैं."
+  },
+  "d4-4": {
+   "en": "Under the hood. Context window. Everything in your chat (your messages, its replies, pasted text) is what the AI can see right now. It's big, but not endless. In very long chats it can lose track of early details.",
+   "hi": "अंदर की बात. कॉन्टेक्स्ट विंडो. आपकी चैट में जो कुछ है, आपके मैसेज, उसके जवाब, और चिपकाया हुआ टेक्स्ट, बस वही एआई अभी देख सकता है. ये बड़ी है, पर अनंत नहीं. बहुत लंबी चैट में वो शुरुआत की बातें भूल सकता है."
+  },
+  "d5-0": {
+   "en": "Day 5. Fact-check an AI answer in 30 seconds.",
+   "hi": "दिन 5. एआई के जवाब को तीस सेकंड में जाँचिए."
+  },
+  "d5-1": {
+   "en": "Check the risky bits only. Names, numbers, dates, prices, quotes and rules. That's where errors hide. Skip the filler.",
+   "hi": "सिर्फ़ जोखिम वाले हिस्से जाँचिए. नाम, नंबर, तारीख़ें, दाम, उद्धरण और नियम. ग़लतियाँ वहीं छुपती हैं. बाक़ी भराव छोड़ दीजिए."
+  },
+  "d5-2": {
+   "en": "Does it agree with itself? Read it once more. If line 3 and line 5 contradict each other, one of them is wrong.",
+   "hi": "क्या ये ख़ुद से सहमत है? एक बार फिर पढ़िए. अगर तीसरी और पाँचवीं लाइन आपस में टकराती हैं, तो उनमें से एक ग़लत है."
+  },
+  "d5-3": {
+   "en": "One trusted source. Open one official or well-known source for the key fact. If it disagrees, trust the source.",
+   "hi": "एक भरोसेमंद स्रोत. मुख्य बात के लिए कोई एक सरकारी या जाना माना स्रोत खोलिए. अगर वो अलग कहता है, तो स्रोत पर भरोसा कीजिए."
+  },
+  "d5-4": {
+   "en": "Ask where it got that. Ask for sources, then open them. AI can invent links and titles that look real.",
+   "hi": "पूछिए कि ये बात कहाँ से आई. स्रोत माँगिए, और फिर उन्हें खोलकर देखिए. एआई असली दिखने वाले लिंक और टाइटल भी गढ़ सकता है."
+  },
+  "d5-5": {
+   "en": "Under the hood. Knowledge cutoff. A model learns from text up to a certain date. After that, it only knows new things if the app searches the web. Prices, rules and news can be out of date.",
+   "hi": "अंदर की बात. नॉलेज कटऑफ़. मॉडल एक तय तारीख़ तक के टेक्स्ट से सीखता है. उसके बाद की नई बातें उसे तभी पता चलती हैं, जब ऐप वेब पर खोजती है. दाम, नियम और ख़बरें पुरानी हो सकती हैं."
+  },
+  "d6-0": {
+   "en": "Day 6. The trick most people miss: let AI interview you.",
+   "hi": "दिन 6. वो तरीक़ा जो ज़्यादातर लोग नहीं जानते: एआई को आपका इंटरव्यू लेने दीजिए."
+  },
+  "d6-1": {
+   "en": "Don't know what to tell it? Then don't. Ask AI to ask you the questions first, and answer them one by one.",
+   "hi": "समझ नहीं आ रहा कि क्या बताएँ? तो मत बताइए. एआई से कहिए कि पहले वो आपसे सवाल पूछे, और आप एक एक करके जवाब दीजिए."
+  },
+  "d6-2": {
+   "en": "Why it works. It pulls out the context you'd forget to give. You end up with a much more specific answer.",
+   "hi": "ये क्यों काम करता है. ये वो संदर्भ निकाल लेता है जो आप बताना भूल जाते. और आपको कहीं ज़्यादा सटीक जवाब मिलता है."
+  },
+  "d6-3": {
+   "en": "Works in any AI tool. No special feature needed. Just add: \"Before you start, ask me 5 questions. Wait for my answers.\".",
+   "hi": "हर एआई टूल में चलता है. कोई ख़ास फ़ीचर नहीं चाहिए. बस इतना जोड़िए: शुरू करने से पहले मुझसे पाँच सवाल पूछो, और मेरे जवाबों का इंतज़ार करो."
+  },
+  "d6-4": {
+   "en": "Under the hood. Multi-turn chat. The AI doesn't really remember. Each time you reply, the app sends the whole chat back to it. That's why answering its questions in the same chat works, and a new chat starts blank.",
+   "hi": "अंदर की बात. मल्टी टर्न चैट. एआई असल में कुछ याद नहीं रखता. हर बार जब आप जवाब देते हैं, ऐप पूरी चैट फिर से उसे भेजती है. इसीलिए उसी चैट में सवालों के जवाब देना काम करता है, और नई चैट ख़ाली से शुरू होती है."
+  },
+  "d7-0": {
+   "en": "Day 7. Week one recap.",
+   "hi": "दिन 7. पहले हफ़्ते का रीकैप."
+  },
+  "d7-1": {
+   "en": "Good fit, bad fit. Easy to check and boring to write? Hand it over. Costly if wrong? You decide.",
+   "hi": "सही काम, ग़लत काम. जाँचना आसान और लिखना बोरिंग? एआई को दे दीजिए. ग़लती महँगी पड़ेगी? फ़ैसला आप कीजिए."
+  },
+  "d7-2": {
+   "en": "Sure is not right. AI sounds equally confident when it's guessing. Check names, numbers and dates.",
+   "hi": "पक्का लगना, सही होना नहीं है. एआई अंदाज़ा लगाते हुए भी उतना ही पक्का लगता है. नाम, नंबर और तारीख़ें जाँचिए."
+  },
+  "d7-3": {
+   "en": "Role, task, format. Plus the boring details. The more context you give, the less it guesses.",
+   "hi": "रोल, काम, फ़ॉर्मैट. और साथ में बोरिंग डिटेल्स. जितना ज़्यादा संदर्भ देंगे, उतना कम वो अंदाज़ा लगाएगा."
+  },
+  "d7-4": {
+   "en": "Let it ask. Stuck? Ask AI to interview you first.",
+   "hi": "उसे पूछने दीजिए. अटक गए? एआई से कहिए कि पहले वो आपका इंटरव्यू ले."
+  },
+  "d7-5": {
+   "en": "Under the hood. Token. AI doesn't read whole words. It reads small chunks called tokens. Short common words are one token, long ones get split. Limits and prices in AI tools are counted in tokens.",
+   "hi": "अंदर की बात. टोकन. एआई पूरे शब्द नहीं पढ़ता. वो छोटे छोटे टुकड़े पढ़ता है, जिन्हें टोकन कहते हैं. छोटे आम शब्द एक टोकन होते हैं, लंबे शब्द टूट जाते हैं. एआई टूल्स में लिमिट और दाम टोकन में गिने जाते हैं."
+  },
+  "d8-0": {
+   "en": "Day 8. Save prompts you'll reuse.",
+   "hi": "दिन 8. बार बार काम आने वाले प्रॉम्प्ट सेव कीजिए."
+  },
+  "d8-1": {
+   "en": "Stop retyping. If you ask for the same kind of thing every week, write the prompt once and keep it.",
+   "hi": "बार बार टाइप करना बंद कीजिए. अगर हर हफ़्ते एक ही तरह की चीज़ माँगते हैं, तो प्रॉम्प्ट एक बार लिखिए और संभाल कर रखिए."
+  },
+  "d8-2": {
+   "en": "Use blanks. Put the parts that change in [brackets]: \"Summarise [text] for [who] in [3] bullets.\".",
+   "hi": "ख़ाली जगह छोड़िए. जो हिस्से बदलते हैं, उन्हें ब्रैकेट में रखिए. जैसे: इस टेक्स्ट का सार, इस व्यक्ति के लिए, तीन पॉइंट में बनाओ."
+  },
+  "d8-3": {
+   "en": "Keep them handy. A notes app or a chat to yourself works. Copy, fill the blanks, paste.",
+   "hi": "इन्हें पास रखिए. नोट्स ऐप या ख़ुद से चैट, दोनों चलेंगे. कॉपी कीजिए, ख़ाली जगह भरिए, और चिपका दीजिए."
+  },
+  "d8-4": {
+   "en": "Under the hood. Few-shot prompting. Give AI one or two examples of what you want, then ask for more. It copies the pattern: the length, the tone, the layout. Often better than a long description.",
+   "hi": "अंदर की बात. फ़्यू शॉट प्रॉम्प्टिंग. एआई को एक दो उदाहरण दिखाइए कि आपको क्या चाहिए, फिर और माँगिए. वो पैटर्न की नकल करता है: लंबाई, लहजा, और बनावट. अक्सर ये लंबे ब्योरे से बेहतर काम करता है."
+  },
+  "d9-0": {
+   "en": "Day 9. AI for email: fast drafts, your facts.",
+   "hi": "दिन 9. ईमेल के लिए एआई: ड्राफ़्ट तेज़, तथ्य आपके."
+  },
+  "d9-1": {
+   "en": "Give it your notes. Paste your rough points and say who it's for. Let AI handle the polite wording.",
+   "hi": "उसे अपने नोट्स दीजिए. अपने कच्चे पॉइंट चिपकाइए और बताइए कि ईमेल किसके लिए है. विनम्र शब्दों का काम एआई पर छोड़ दीजिए."
+  },
+  "d9-2": {
+   "en": "It loves to add things. AI often adds details to make an email sound complete. Some of them you never said.",
+   "hi": "इसे चीज़ें जोड़ना बहुत पसंद है. ईमेल को पूरा दिखाने के लिए एआई अक्सर डिटेल्स जोड़ देता है. उनमें से कुछ आपने कभी कही ही नहीं."
+  },
+  "d9-3": {
+   "en": "Read before you send. Check every date, name, number and promise. If you didn't say it, delete it.",
+   "hi": "भेजने से पहले पढ़िए. हर तारीख़, नाम, नंबर और वादा जाँचिए. अगर आपने नहीं कहा, तो हटा दीजिए."
+  },
+  "d9-4": {
+   "en": "Under the hood. Temperature. AI adds a little chance to each word it picks. That's why the same prompt gives a different draft each time. Don't like one? Ask again or hit regenerate for another version.",
+   "hi": "अंदर की बात. टेम्परेचर. एआई हर शब्द चुनते समय थोड़ा सा संयोग मिलाता है. इसीलिए एक ही प्रॉम्प्ट हर बार अलग ड्राफ़्ट देता है. एक पसंद नहीं आया? फिर से पूछिए, या रीजनरेट दबाइए."
+  },
+  "d10-0": {
+   "en": "Day 10. Summaries and planning.",
+   "hi": "दिन 10. सार और प्लानिंग."
+  },
+  "d10-1": {
+   "en": "Shrink long stuff. Paste a long email or document and ask for 3 bullets plus any dates or deadlines.",
+   "hi": "लंबी चीज़ों को छोटा कीजिए. कोई लंबा ईमेल या डॉक्यूमेंट चिपकाइए, और तीन पॉइंट माँगिए, साथ में कोई तारीख़ या डेडलाइन हो तो वो भी."
+  },
+  "d10-2": {
+   "en": "Say who's reading. \"For my boss who has 30 seconds\" gets a very different summary from \"for me\".",
+   "hi": "बताइए कि पढ़ेगा कौन. मेरे बॉस के लिए जिनके पास तीस सेकंड हैं, और मेरे लिए, इन दोनों का सार बिल्कुल अलग होगा."
+  },
+  "d10-3": {
+   "en": "Plan with your real limits. Give it your deadlines, fixed plans and energy levels. Ask it to flag clashes.",
+   "hi": "अपनी असली हदों के साथ प्लान कीजिए. अपनी डेडलाइन, पक्के प्लान और एनर्जी लेवल बताइए. और कहिए कि जहाँ टकराव हो, वो बताए."
+  },
+  "d10-4": {
+   "en": "Under the hood. Reasoning mode. Many AI apps now have a \"think\" or \"reasoning\" option. The AI works through the problem step by step before it answers. Slower, but better for plans, maths and clashes.",
+   "hi": "अंदर की बात. रीज़निंग मोड. आजकल कई एआई ऐप्स में सोचो, या रीज़निंग, का ऑप्शन होता है. एआई जवाब देने से पहले सवाल को क़दम दर क़दम सुलझाता है. धीमा है, पर प्लान, गणित और टकराव के लिए बेहतर."
+  },
+  "d11-0": {
+   "en": "Day 11. When not to use AI.",
+   "hi": "दिन 11. कब एआई इस्तेमाल न करें."
+  },
+  "d11-1": {
+   "en": "When it must be exactly right. Live prices, legal deadlines, official rules. Go to the official source.",
+   "hi": "जब बिल्कुल सही होना ज़रूरी हो. आज के दाम, क़ानूनी डेडलाइन, सरकारी नियम. सीधे आधिकारिक स्रोत पर जाइए."
+  },
+  "d11-2": {
+   "en": "When it's about trust. A heartfelt apology or a hard conversation. People can tell when it's not really you.",
+   "hi": "जब बात भरोसे की हो. दिल से माँगी माफ़ी, या कोई मुश्किल बातचीत. लोग समझ जाते हैं कि ये सच में आप नहीं हैं."
+  },
+  "d11-3": {
+   "en": "When you can't check it. If you can't tell whether the answer is right, AI can't help you safely yet.",
+   "hi": "जब आप जाँच न सकें. अगर आप ये नहीं बता सकते कि जवाब सही है या नहीं, तो अभी एआई आपकी सुरक्षित मदद नहीं कर सकता."
+  },
+  "d11-4": {
+   "en": "Under the hood. Grounding. AI is more reliable when it answers from text you give it or pages it searched, not from memory. Tools that show sources are grounding the answer. Still open the source.",
+   "hi": "अंदर की बात. ग्राउंडिंग. एआई तब ज़्यादा भरोसेमंद होता है जब वो आपके दिए टेक्स्ट से, या खोजे गए पेजों से जवाब देता है, अपनी याद से नहीं. जो टूल्स स्रोत दिखाते हैं, वो जवाब को ग्राउंड कर रहे हैं. फिर भी स्रोत खोलकर देखिए."
+  },
+  "d12-0": {
+   "en": "Day 12. Privacy basics: what not to paste.",
+   "hi": "दिन 12. प्राइवेसी की बुनियादी बातें: क्या नहीं चिपकाना है."
+  },
+  "d12-1": {
+   "en": "Treat it like a public place. Don't paste anything you wouldn't say out loud in a crowded lift.",
+   "hi": "इसे एक सार्वजनिक जगह समझिए. ऐसा कुछ भी मत चिपकाइए जो आप भरी हुई लिफ़्ट में ज़ोर से न बोलें."
+  },
+  "d12-2": {
+   "en": "Never paste these. Passwords, OTPs, Aadhaar, PAN, bank or card details, and anyone else's personal info.",
+   "hi": "ये कभी मत चिपकाइए. पासवर्ड, ओटीपी, आधार, पैन, बैंक या कार्ड की जानकारी, और किसी और की निजी जानकारी."
+  },
+  "d12-3": {
+   "en": "Work has its own rules. Check your company's AI policy before you paste client or internal documents.",
+   "hi": "ऑफ़िस के अपने नियम होते हैं. क्लाइंट या अंदरूनी डॉक्यूमेंट चिपकाने से पहले अपनी कंपनी की एआई पॉलिसी देख लीजिए."
+  },
+  "d12-4": {
+   "en": "Swap in fake details. Replace names and numbers with made-up ones. AI still helps, and nothing real leaks.",
+   "hi": "नक़ली डिटेल्स डालिए. नाम और नंबर बदलकर बनावटी डाल दीजिए. एआई फिर भी मदद करेगा, और कुछ भी असली बाहर नहीं जाएगा."
+  },
+  "d12-5": {
+   "en": "Under the hood. Training data. Some AI apps may use your chats to improve their models unless you switch it off. Look in the app's Settings under Data or Privacy. Work accounts often have different rules.",
+   "hi": "अंदर की बात. ट्रेनिंग डेटा. कुछ एआई ऐप्स आपकी चैट से अपने मॉडल सुधार सकती हैं, जब तक आप इसे बंद न करें. ऐप की सेटिंग्स में डेटा या प्राइवेसी वाले हिस्से में देखिए. ऑफ़िस वाले अकाउंट के नियम अक्सर अलग होते हैं."
+  },
+  "d13-0": {
+   "en": "Day 13. What changed recently.",
+   "hi": "दिन 13. हाल ही में क्या बदला."
+  },
+  "d13-3": {
+   "en": "You don't need to keep up with everything. Try one new thing a month. That's plenty.",
+   "hi": "आपको हर चीज़ के साथ चलने की ज़रूरत नहीं है. महीने में एक नई चीज़ आज़माइए. इतना काफ़ी है."
+  },
+  "d13-4": {
+   "en": "Under the hood. Multimodal AI. Most AI apps can now look at a photo, listen to your voice or read a PDF. Snap a menu, a bill or a confusing label and ask about it. Same rule: nothing personal.",
+   "hi": "अंदर की बात. मल्टीमोडल एआई. आजकल ज़्यादातर एआई ऐप्स फ़ोटो देख सकती हैं, आपकी आवाज़ सुन सकती हैं, या पीडीएफ़ पढ़ सकती हैं. किसी मेन्यू, बिल या उलझाने वाले लेबल की फ़ोटो लीजिए और उसके बारे में पूछिए. नियम वही: कुछ भी निजी नहीं."
+  },
+  "d14-0": {
+   "en": "Day 14. Share one thing you now do with AI.",
+   "hi": "दिन 14. एक चीज़ शेयर कीजिए जो अब आप एआई से करते हैं."
+  },
+  "d14-1": {
+   "en": "Look back. Two weeks ago, AI might have felt like something for other people. Now you have a habit.",
+   "hi": "पीछे मुड़कर देखिए. दो हफ़्ते पहले शायद एआई दूसरों की चीज़ लगता था. अब आपकी एक आदत बन गई है."
+  },
+  "d14-2": {
+   "en": "Pick one thing. Not the fanciest. The one you actually use: emails, summaries, plans or ideas.",
+   "hi": "एक चीज़ चुनिए. सबसे शानदार नहीं. वो जो आप सच में इस्तेमाल करते हैं: ईमेल, सार, प्लान, या आइडिया."
+  },
+  "d14-3": {
+   "en": "Pass it on. A neighbour's tip is often more useful than any course. Share yours.",
+   "hi": "आगे बढ़ाइए. किसी पड़ोसी की एक टिप अक्सर किसी भी कोर्स से ज़्यादा काम की होती है. अपनी टिप शेयर कीजिए."
+  },
+  "d14-4": {
+   "en": "Under the hood. Model vs app. ChatGPT, Gemini, Claude and Copilot are apps. Inside each is a model, and models get updated often. Your skills (role, task, format, context, checking) work in all of them.",
+   "hi": "अंदर की बात. मॉडल और ऐप. चैटजीपीटी, जेमिनाई, क्लॉड और कोपायलट, ये ऐप्स हैं. हर एक के अंदर एक मॉडल है, और मॉडल अक्सर अपडेट होते रहते हैं. आपके हुनर, यानी रोल, काम, फ़ॉर्मैट, संदर्भ और जाँच, सब में काम करते हैं."
+  },
+  "end": {
+   "en": "That's the idea. Your turn! Tap the button below.",
+   "hi": "बस, यही था आज का आइडिया. अब आपकी बारी! नीचे वाला बटन दबाइए."
+  }
+ }
+}

@@ -77,6 +77,7 @@ export default function Welcome() {
         <li className="chip3d coral">14 days</li>
         <li className="chip3d">1 tiny mission a day</li>
         <li className="chip3d band">real AI terms</li>
+        <li className="chip3d">🔊 English + हिंदी</li>
       </ul>
       <div className="marquee-stage -mx-6 mt-4 overflow-hidden py-2" aria-label={`You'll learn: ${TERMS.join(", ")}`}>
         <div className="marquee-tilt">

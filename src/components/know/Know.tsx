@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Fizz } from "@/components/Fizz";
 import { Cube, Sphere } from "@/components/Depth";
 import type { Card, Tech } from "@/lib/course";
-import { joinSentences, loadVoice, mouthAt, setSoundPref, soundPref, type VoiceManifest } from "@/lib/voice";
+import { clipUrl, joinSentences, loadVoice, mouthAt, setSoundPref, setVoiceLangPref, soundPref, VOICE_LANGS, voiceLangPref, type VoiceLang, type VoiceManifest } from "@/lib/voice";
 
 // fixed colours (not theme-driven) so the story looks the same in light and dark
 const STYLES = [
@@ -60,6 +60,7 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
 
   // narration: one <audio> element, pre-recorded clip per slide
   const [voice, setVoice] = useState<VoiceManifest | null>(null);
+  const [lang, setLang] = useState<VoiceLang | null>(null); // read from the phone after mount
   const [sound, setSound] = useState(true);
   const [speaking, setSpeaking] = useState(false);
   const [needsTap, setNeedsTap] = useState(false); // phone blocked sound until the page is tapped
@@ -91,7 +92,7 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
     setSound(soundPref());
-    loadVoice().then(setVoice);
+    setLang(voiceLangPref());
     const a = new Audio();
     a.preload = "auto";
     a.onplaying = () => setSpeaking(true);
@@ -118,6 +119,17 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
     };
   }, []);
 
+  // this language's clips (switching drops the old ones first, so a Hindi clip never runs on English timing)
+  useEffect(() => {
+    if (!lang) return;
+    let live = true;
+    setVoice(null);
+    loadVoice(lang).then((v) => live && setVoice(v));
+    return () => {
+      live = false;
+    };
+  }, [lang]);
+
   /** play now; if the phone refuses (page not tapped yet), pause the story on a big "Tap to play with sound" button */
   const play = useCallback(() => {
     if (wantBeat.current) beat.current?.play().catch(() => {});
@@ -138,7 +150,7 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
       a.pause();
       return;
     }
-    a.src = `/audio/${key}.mp3`;
+    a.src = clipUrl(lang ?? "en", key);
     a.currentTime = 0;
     if (!paused || isLast) play();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -178,6 +190,17 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [speaking, clip, voice]);
+
+  const switchLang = () => {
+    const next: VoiceLang = lang === "hi" ? "en" : "hi";
+    audio.current?.pause();
+    setLang(next);
+    setVoiceLangPref(next);
+    if (!sound) {
+      setSound(true); // picking a voice means they want to hear it
+      setSoundPref(true);
+    }
+  };
 
   const toggleSound = () => {
     const on = !sound;
@@ -380,7 +403,16 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
 
       {/* visible controls, like a video player */}
       <div className="mt-2 flex shrink-0 items-center justify-center gap-3">
-        <span className="w-11" aria-hidden />
+        {lang ? (
+          <CtrlButton
+            label={`Fizz speaks ${VOICE_LANGS[lang].name}. Switch to ${VOICE_LANGS[lang === "hi" ? "en" : "hi"].name}`}
+            onClick={switchLang}
+          >
+            <span className={`font-mono font-bold ${lang === "hi" ? "text-[0.95rem]" : "text-[0.8rem]"}`}>{VOICE_LANGS[lang].short}</span>
+          </CtrlButton>
+        ) : (
+          <span className="w-11" aria-hidden />
+        )}
         <CtrlButton label="Previous" onClick={() => go(i - 1)} disabled={i === 0}>
           ‹
         </CtrlButton>

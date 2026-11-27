@@ -5,14 +5,21 @@ plus the quiet background beat. Everything is made on this computer: the voice i
 is nothing to license and no online voice service involved.
 
     pip install kokoro-onnx soundfile numpy     (ffmpeg must be installed too)
-    python scripts/make-voice.py
+    python scripts/make-voice.py                (English and Hindi)
+    python scripts/make-voice.py en             (just one language)
 
 The first run downloads the voice model (about 120 MB) into scripts/.voice-model/.
 Run it again after editing content/course.json. Only slides whose text changed are re-recorded.
 Slides containing "TODO" are skipped (they play silently).
 
+Hindi: the words come from content/voice-hi.json, where every slide has the exact English it
+translates ("en") next to the Hindi line ("hi"). If a card's English changes, that Hindi clip is
+skipped (silent in Hindi mode) until someone updates the translation. Hindi lines must be pure
+Devanagari: the Hindi voice reads Latin letters badly, so write English words as एआई, प्रॉम्प्ट etc.
+
 Writes:
   public/audio/<key>.mp3     one clip per slide (key = d<day>-<slide>, or "end").
+  public/audio/hi/<key>.mp3  the same slides in Hindi, plus public/audio/hi/voice.json
                              Cover clips open with a can "pssht", other slides with a bubble pop.
   public/audio/beat.mp3      soft lo-fi loop played quietly under the story
   public/audio/voice.json    what each clip says, its length, and a loudness track
@@ -30,19 +37,22 @@ import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
-VOICE = "af_bella"
-SPEED = 1.05
-STYLE = f"kokoro:{VOICE}:{SPEED}:sfx1"  # change this to force a full re-record
+# language -> (Kokoro voice, speed, phonemizer language, output folder under public/audio)
+LANGS = {
+    "en": ("af_bella", 1.05, "en-us", ""),
+    "hi": ("hf_alpha", 1.0, "hi", "hi"),
+}
 FPS = 20
 SR = 24000
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "audio"
-MANIFEST = OUT / "voice.json"
+HINDI = ROOT / "content" / "voice-hi.json"
 MODEL_DIR = Path(__file__).resolve().parent / ".voice-model"
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 MODEL_FILES = ["kokoro-v1.0.int8.onnx", "voices-v1.0.bin"]
 END_LINE = "That's the idea. Your turn! Tap the button below."
+LATIN = re.compile("[A-Za-z]")
 
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍]")
 rng = np.random.default_rng(7)  # fixed seed: same sounds every run
@@ -198,27 +208,51 @@ def loudness(voice: np.ndarray, lead: float) -> str:
     return "0" * round(lead * FPS) + "".join(map(str, levels))
 
 
-def main():
-    course = json.loads((ROOT / "content" / "course.json").read_text(encoding="utf-8"))
-    OUT.mkdir(parents=True, exist_ok=True)
-    old = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"clips": {}}
-    fresh = old.get("style") != STYLE
-    k = None
+def lines(lang, course):
+    """(key, English slide text, what to actually say). The English text is what the app checks against."""
+    if lang == "en":
+        for key, text in slides(course):
+            yield key, text, text
+        return
+    tr = json.loads(HINDI.read_text(encoding="utf-8"))["slides"] if HINDI.exists() else {}
+    for key, text in slides(course):
+        if "TODO" in text:
+            yield key, text, text  # skipped below
+            continue
+        entry = tr.get(key)
+        if not entry:
+            print(f"  [{lang}] no translation yet:", key)
+        elif entry["en"] != text:
+            print(f"  [{lang}] translation out of date (English changed):", key)
+        elif LATIN.search(entry["hi"]):
+            print(f"  [{lang}] has Latin letters, write them in Devanagari:", key)
+        else:
+            yield key, text, entry["hi"]
+
+
+def record(lang, course, k):
+    voice_name, speed, phon, sub = LANGS[lang]
+    style = f"kokoro:{voice_name}:{speed}:sfx1"  # change to force a full re-record
+    out = OUT / sub if sub else OUT
+    manifest = out / "voice.json"
+    out.mkdir(parents=True, exist_ok=True)
+    old = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {"clips": {}}
+    fresh = old.get("style") != style
     open_fx, pop_fx = pssht(), pop()
     clips = {}
-    for key, text in slides(course):
-        mp3 = OUT / f"{key}.mp3"
+    for key, text, say in lines(lang, course):
+        mp3 = out / f"{key}.mp3"
         if "TODO" in text:
             mp3.unlink(missing_ok=True)
-            print("skip (TODO)", key)
+            print(f"  [{lang}] skip (TODO)", key)
             continue
         prev = old["clips"].get(key)
-        if prev and prev["text"] == text and not fresh and mp3.exists():
+        if prev and prev["text"] == text and prev.get("said", text) == say and not fresh and mp3.exists():
             clips[key] = prev
             continue
         k = k or model()
-        spoken = re.sub(r"\s+", " ", EMOJI.sub("", text)).strip()
-        voice, sr = k.create(spoken, voice=VOICE, speed=SPEED, lang="en-us")
+        spoken = re.sub(r"\s+", " ", EMOJI.sub("", say)).strip()
+        voice, sr = k.create(spoken, voice=voice_name, speed=speed, lang=phon)
         assert sr == SR
         fx = open_fx if key.endswith("-0") else pop_fx
         gap = np.zeros(int(0.18 * SR))
@@ -226,15 +260,29 @@ def main():
         audio = np.concatenate([fx, gap, voice, np.zeros(int(0.1 * SR))])
         to_mp3(audio, mp3)
         clips[key] = {"text": text, "dur": round(len(audio) / SR, 2), "env": loudness(voice, lead)}
-        print("recorded", key, f"{clips[key]['dur']}s")
-    for f in OUT.glob("d*.mp3"):  # clips for slides that no longer exist
+        if say != text:
+            clips[key]["said"] = say
+        print(f"  [{lang}] recorded", key, f"{clips[key]['dur']}s")
+    for f in out.glob("d*.mp3"):  # clips for slides that no longer exist
         if f.stem not in clips:
             f.unlink()
-    if fresh or not (OUT / "beat.mp3").exists():
+    if lang == "en" and (fresh or not (OUT / "beat.mp3").exists()):
         to_mp3(beat() * 0.14, OUT / "beat.mp3", "48k")  # quiet on purpose: it sits under the voice
         print("made beat.mp3")
-    MANIFEST.write_text(json.dumps({"style": STYLE, "fps": FPS, "beat": "beat.mp3", "clips": clips}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(clips)} clips in {MANIFEST.relative_to(ROOT)}")
+    # every language shares the one beat at /audio/beat.mp3
+    manifest.write_text(json.dumps({"style": style, "fps": FPS, "beat": "beat.mp3", "clips": clips}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{lang}: {len(clips)} clips in {manifest.relative_to(ROOT)}")
+    return k
+
+
+def main():
+    import sys
+
+    course = json.loads((ROOT / "content" / "course.json").read_text(encoding="utf-8"))
+    want = [a for a in sys.argv[1:] if a in LANGS] or list(LANGS)
+    k = None
+    for lang in want:
+        k = record(lang, course, k)
 
 
 main()
