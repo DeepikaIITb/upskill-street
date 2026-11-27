@@ -45,11 +45,11 @@
         "type": "sort",
         "prompt": "Tag each job. Would you hand it to AI?",
         "items": [
-          "Turn my bullet notes into a polite email",
+          "Write a funny birthday wish for my cousin",
           "Decide if I should sign this rent agreement",
-          "Suggest 10 names for the team offsite",
+          "Suggest 10 names for our society's WhatsApp group",
           "Tell me what my manager meant in yesterday's meeting",
-          "Explain this spreadsheet formula in plain English",
+          "Sort my messy grocery list by shop section",
           "Pick the right medicine dose for my dad"
         ]
       },
@@ -621,12 +621,12 @@
           "bad": "Skip AI"
         },
         "items": [
-          "Draft 3 subject lines for the society newsletter",
+          "Suggest 5 fun themes for the society Diwali party",
           "Get today's exact share price before you trade",
           "Sign off a report you haven't read",
           "Turn a recipe into a shopping list",
-          "Confirm your exact tax filing deadline",
-          "Make a paragraph sound less formal"
+          "Confirm the exact last date to file your income tax",
+          "Make an angry message to the landlord sound calm"
         ]
       },
       "answer": [
@@ -690,12 +690,12 @@
           "bad": "Keep it out"
         },
         "items": [
-          "A public news article",
+          "Your favourite dal recipe",
           "Your PAN number",
-          "A client contract with names and prices",
-          "An example where you changed all the names",
-          "Your password, \"just to check it\"",
-          "Your own rough notes with no personal details"
+          "A photo of your Aadhaar card, \"just to read it\"",
+          "A news article about the new metro line",
+          "Your bank OTP, \"to check if it's a scam\"",
+          "Your rough notes for a society meeting, no names"
         ]
       },
       "answer": [

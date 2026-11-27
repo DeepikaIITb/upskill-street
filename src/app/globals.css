@@ -435,6 +435,16 @@ body {
 :root:lang(hi) .label:not(.brand) { letter-spacing: 0.03em; text-transform: none; }
 :root:lang(hi) body { font-family: var(--font-sans, sans-serif), "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif; }
 
+/* an unfinished mission breathes a coral glow, so it can't be mistaken for small print */
+@keyframes mission-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(232 112 79 / 0.55), var(--shadow-sticker); }
+  50% { box-shadow: 0 0 0 9px rgb(232 112 79 / 0), var(--shadow-sticker); }
+}
+.mission-glow { animation: mission-glow 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mission-glow { animation: none; box-shadow: 0 0 0 4px rgb(232 112 79 / 0.35), var(--shadow-sticker); }
+}
+
 /* ---------- Blender models (components/Model.tsx) ---------- */
 /* stills: light/dark renders, picked by theme with no flash */
 .still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }

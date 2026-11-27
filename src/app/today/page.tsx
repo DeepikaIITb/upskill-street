@@ -84,7 +84,7 @@ export default function Today() {
       fizz = t(`Welcome in, ${name}. You're not behind, you're just new.`, `स्वागत है, ${name}. आप पीछे नहीं हैं, बस नए हैं.`);
     } else {
       kicker = isCatchUp ? t("Catch-up", "छूटा हुआ") : t("Today", "आज");
-      sub = isCatchUp ? t("Missed one? No drama. Your streak has a grace day.", "एक छूट गया? कोई बात नहीं. आपकी स्ट्रीक में एक छूट वाला दिन है.") : t("1 idea · 1 task · see what the street picked", "1 आइडिया · 1 टास्क · देखिए स्ट्रीट ने क्या चुना");
+      sub = isCatchUp ? t("Missed one? No drama. Your streak has a grace day.", "एक छूट गया? कोई बात नहीं. आपको एक दिन की छूट मिलती है.") : t("1 idea · 1 task · see what the street picked", "1 आइडिया · 1 टास्क · देखिए स्ट्रीट ने क्या चुना");
       fizz = isCatchUp ? t("Happens to the best cans. One step at a time.", "ऐसा सबके साथ होता है. एक एक क़दम.") : t(`Morning, ${name}. Three minutes. I'll time it. (I won't.)`, `नमस्ते ${name}. बस तीन मिनट. मैं टाइम देखूँगा. (नहीं देखूँगा.)`);
     }
   }
@@ -107,7 +107,7 @@ export default function Today() {
   ) : (
     <Stage
       model="coin"
-      kicker={finished ? t("The whole street", "पूरी स्ट्रीट") : t("Your streak", "आपकी स्ट्रीक")}
+      kicker={finished ? t("The whole street", "पूरी स्ट्रीट") : t("Your streak", "लगातार दिन")}
       title={finished ? t("14 / 14 done.", "14 / 14 पूरे.") : t(`${streak.count} ${streak.count === 1 ? "day" : "days"} and counting.`, `${streak.count} दिन, और गिनती जारी.`)}
       note={missionDay && !store.missions[missionDay] ? t("One tiny mission left today. Two minutes, tops.", "आज बस एक छोटा मिशन बाक़ी. ज़्यादा से ज़्यादा दो मिनट.") : t("Come back tomorrow for the next one.", "अगले के लिए कल आइए.")}
       extras={["target", "rocket"]}
@@ -128,7 +128,7 @@ export default function Today() {
       <div className="rise-in mt-4 shrink-0">
       <Tilt className="-rotate-1 rounded-3xl border-2 border-slate bg-paper p-5 shadow-sticker">
         <span className="z-pop absolute -top-6 -right-3">
-          <Badge value={streak.count} label={t("Streak", "स्ट्रीक")} size={78} tilt={10} className="stamp-in" />
+          <Badge value={streak.count} label={t("Streak", "लगातार")} size={78} tilt={10} className="stamp-in" />
         </span>
         <p className="label text-coral-deep">{kicker}</p>
         <div className="mt-1 flex items-end gap-3 [transform-style:preserve-3d]">
@@ -138,7 +138,7 @@ export default function Today() {
           <span className="label mb-1 text-muted">/ {TOTAL_DAYS}</span>
         </div>
         <h1 className="headline mt-3 text-[1.65rem]">{title}</h1>
-        <p className="mt-2 text-[0.95rem] text-muted">{streak.graceUsedToday ? t("Grace day in use. Finish one today to keep your streak.", "छूट वाला दिन इस्तेमाल हो रहा है. स्ट्रीक बचाने के लिए आज एक पूरा कीजिए.") : sub}</p>
+        <p className="mt-2 text-[0.95rem] text-muted">{streak.graceUsedToday ? t("Grace day in use. Finish one today to keep your streak.", "आज छूट वाला दिन है. सिलसिला बनाए रखने के लिए आज एक पूरा कीजिए.") : sub}</p>
 
         {/* perforation */}
         <div aria-hidden className="relative -mx-5 my-4 border-t-2 border-dashed border-line">

@@ -139,7 +139,7 @@ export default function Progress() {
       : status.streak.count >= 3
         ? t(`${status.streak.count} in a row. Lowkey impressive.`, `लगातार ${status.streak.count}. कमाल है.`)
         : doneCount === 0
-          ? t("Every streak starts at zero. Even mine did.", "हर स्ट्रीक ज़ीरो से शुरू होती है. मेरी भी हुई थी.")
+          ? t("Every streak starts at zero. Even mine did.", "हर सिलसिला ज़ीरो से शुरू होता है. मेरा भी हुआ था.")
           : t("Small sips, every day. That's the trick.", "रोज़ थोड़ा थोड़ा. यही तरीक़ा है.");
 
   const stage = (
@@ -190,7 +190,7 @@ export default function Progress() {
             {right}/{graded.length} {t("spot on", "सही")} · 🎯 {missions} {t(missions === 1 ? "mission" : "missions", "मिशन")}
           </p>
         </div>
-        <Badge value={status.streak.count} label={t("Streak", "स्ट्रीक")} size={80} tilt={6} />
+        <Badge value={status.streak.count} label={t("Streak", "लगातार")} size={80} tilt={6} />
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col justify-center">

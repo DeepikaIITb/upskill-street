@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { FizzSays } from "@/components/Fizz";
 import { StoryPlayer, VideoPlayer } from "@/components/know/Know";
 import { See } from "@/components/See";
+import { MissionStep } from "@/components/Mission";
 import { TaskView } from "@/components/tasks/TaskView";
 import { Stage } from "@/components/Model";
 import { Accent, Button, Headline, Label, Screen, StepDots, TopBar } from "@/components/ui";
@@ -13,7 +14,7 @@ import { canOpen, load, recordResult } from "@/lib/progress";
 import { grade } from "@/lib/stats";
 import { useT } from "@/lib/i18n";
 
-type Step = "know" | "do" | "followup" | "see";
+type Step = "know" | "do" | "followup" | "mission" | "see";
 
 /** Fizz's band on the Do step doubles as the one-line "how to do this" instruction. */
 const DO_LINES: Record<TaskType, string> = {
@@ -106,7 +107,8 @@ export default function DayPage() {
     }
     if (!practice || preview) setFollow(followup ?? null);
     setCorrect(c);
-    setStep("see");
+    // first time through (or admin preview): the mission gets its own screen before the result
+    setStep(day.target && (!practice || preview) ? "mission" : "see");
   };
 
   const onTaskDone = (a: unknown) => {
@@ -133,13 +135,15 @@ export default function DayPage() {
     setStep("see");
   };
 
-  const stepIndex = step === "know" ? 0 : step === "see" ? 2 : 1;
+  const stepIndex = step === "know" ? 0 : step === "see" || step === "mission" ? 2 : 1;
   const hasVideo = !!day.video_url?.trim();
 
   // laptop stage follows the three steps: learn (chat bubble) → do (target) → see (coin)
   const stage =
     step === "know" ? (
       <Stage model="bubble" kicker={t(`Day ${day.day} · 1 idea`, `दिन ${day.day} · 1 आइडिया`)} title={day.title} note={day.tech ? t(`Word of the day: ${day.tech.term}`, `आज का शब्द: ${day.tech.term}`) : undefined} extras={["chip"]} />
+    ) : step === "mission" ? (
+      <Stage model="target" kicker={t(`Day ${day.day} · your mission`, `दिन ${day.day} · आपका मिशन`)} title={day.target?.title ?? ""} note={t("Do it today. It only takes a couple of minutes.", "आज ही कीजिए. बस दो मिनट लगेंगे.")} extras={["coin"]} />
     ) : step === "see" ? (
       <Stage model="coin" kicker={t(`Day ${day.day} · done`, `दिन ${day.day} · पूरा`)} title={t.hi ? <>स्ट्रीट पर एक <Accent>और दिन.</Accent></> : <>Another one on the <Accent>street.</Accent></>} note={day.target ? t(`Mission: ${day.target.title}`, `मिशन: ${day.target.title}`) : undefined} extras={["target", "rocket"]} />
     ) : (
@@ -149,7 +153,7 @@ export default function DayPage() {
   return (
     <Screen stage={stage}>
       <TopBar right={<StepDots step={stepIndex} />} />
-      {step !== "know" && (
+      {step !== "know" && step !== "mission" && (
         <Label className="shrink-0">
           {t(`Day ${day.day} of ${TOTAL_DAYS}`, `दिन ${day.day} / ${TOTAL_DAYS}`)}
         </Label>
@@ -208,6 +212,8 @@ export default function DayPage() {
           </div>
         </div>
       )}
+
+      {step === "mission" && <MissionStep day={day} preview={preview} onNext={() => setStep("see")} />}
 
       {step === "see" && (
         <See

@@ -242,6 +242,9 @@ export function See({
     <div className="mt-1 flex min-h-0 flex-1 flex-col">
       {correct === true && (!revisit || practice) && <Confetti />}
       <div className="stagger flex shrink-0 flex-col gap-3">
+        {/* the mission comes first, then the summary; it glows until it's done */}
+        {!preview && day.target && <Mission day={day} compact />}
+
         <div className="relative flex items-center gap-4">
           <Badge value={sc.value} label={sc.label} size={76} className="stamp-in" />
           {/* title with its tag underneath, so a long title never runs under the tag */}
@@ -255,7 +258,7 @@ export function See({
               <span className="label rounded-full border-2 border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate">{tr("Your answer", "आपका जवाब")}</span>
             ) : status.streak.count > 0 ? (
               <span className="pop-in label rounded-full border-2 border-slate bg-paper px-2.5 py-1 text-[0.62rem] text-slate shadow-stamp" style={{ animationDelay: "0.5s" }}>
-                🔥 {tr(`${status.streak.count}-day streak`, `${status.streak.count} दिन की स्ट्रीक`)}
+                🔥 {tr(`${status.streak.count}-day streak`, `लगातार ${status.streak.count} दिन`)}
               </span>
             ) : null}
           </div>
@@ -299,7 +302,6 @@ export function See({
           </button>
         )}
 
-        {!preview && day.target && <Mission day={day} compact />}
         {word && day.tech && <WordSheet day={day} onClose={() => setWord(false)} />}
       </div>
 

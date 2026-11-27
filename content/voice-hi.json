@@ -7,11 +7,11 @@
   },
   "d1-1": {
    "en": "Think of it as a fast intern. AI is great at first drafts. Messy notes into a tidy email, a long page into five bullets, a blank page into ten ideas.",
-   "hi": "एआई को एक तेज़ इंटर्न की तरह समझिए. ये पहला ड्राफ़्ट बनाने में बहुत अच्छा है. जैसे बिखरे हुए नोट्स से एक साफ़ ईमेल बनाना, लंबे पेज को पाँच पॉइंट्स में बदलना, या खाली पेज पर दस नए आइडिया लिखना."
+   "hi": "एआई को एक तेज़ नए सहायक की तरह समझिए. ये पहली रफ़ कॉपी बनाने में बहुत अच्छा है. जैसे बिखरे हुए नोट्स से एक साफ़ ईमेल बनाना, लंबे पेज को पाँच पॉइंट्स में बदलना, या खाली पेज पर दस नए आइडिया लिखना."
   },
   "d1-2": {
    "en": "It predicts words, not truth. It writes what usually comes next. That makes it fluent. Fluent is not the same as correct.",
-   "hi": "एआई सच नहीं जानता, वो बस अगले शब्द का अंदाज़ा लगाता है. वो वही लिखता है जो आम तौर पर आगे आता है. इसीलिए उसकी बातें बहुत स्मूद लगती हैं. लेकिन स्मूद लगना और सही होना, दो अलग बातें हैं."
+   "hi": "एआई सच नहीं जानता, वो बस अगले शब्द का अंदाज़ा लगाता है. वो वही लिखता है जो आम तौर पर आगे आता है. इसीलिए उसकी बातें सुनने में बहुत अच्छी लगती हैं. लेकिन अच्छा लगना और सही होना, दो अलग बातें हैं."
   },
   "d1-3": {
    "en": "It can't see your world. Your company's numbers, what your boss meant in that meeting, a file you never shared. If you didn't give it, it doesn't know it.",
@@ -27,7 +27,7 @@
   },
   "d1-6": {
    "en": "Word of the day. LLM. That means: Large Language Model. The engine inside apps like ChatGPT, Gemini or Claude. It read a huge amount of text and learned one skill: guess the next word, again and again, very fast.",
-   "hi": "आज का शब्द है एलएलएम. इसका पूरा नाम है लार्ज लैंग्वेज मॉडल. ये वो इंजन है जो चैटजीपीटी, जेमिनाई और क्लॉड जैसी ऐप्स के अंदर काम करता है. इसने बहुत सारा टेक्स्ट पढ़ा है, और बस एक ही काम सीखा है, कि अगला शब्द क्या होगा. ये काम वो बार बार, बहुत तेज़ी से करता है."
+   "hi": "आज का शब्द है ऍल ऍल ऍम. इसका पूरा नाम है लार्ज लैंग्वेज मॉडल. ये वो इंजन है जो चैटजीपीटी, जेमिनाई और क्लॉड जैसी ऐप्स के अंदर काम करता है. इसने बहुत सारा टेक्स्ट पढ़ा है, और बस एक ही काम सीखा है, कि अगला शब्द क्या होगा. ये काम वो बार बार, बहुत तेज़ी से करता है."
   },
   "d2-0": {
    "en": "Day 2. Why AI sounds sure even when it's wrong.",
@@ -35,7 +35,7 @@
   },
   "d2-1": {
    "en": "Confidence is a writing style. AI is trained to sound fluent and helpful. It uses the same calm tone when it's right and when it's guessing.",
-   "hi": "एआई का कॉन्फ़िडेंस बस उसके लिखने का स्टाइल है. उसे स्मूद और मददगार लगने के लिए ट्रेन किया गया है. इसलिए वो सही हो या बस अंदाज़ा लगा रहा हो, उसकी टोन हमेशा एक जैसी शांत रहती है."
+   "hi": "एआई का पक्का लगना, बस उसके लिखने का तरीक़ा है. उसे इस तरह सिखाया गया है कि उसकी बातें अच्छी और मददगार लगें. इसलिए वो सही हो या बस अंदाज़ा लगा रहा हो, उसका अंदाज़ हमेशा एक जैसा शांत रहता है."
   },
   "d2-2": {
    "en": "It rarely says \"I don't know\". Ask something it can't really answer and it will often fill the gap with something that sounds plausible.",
@@ -51,7 +51,7 @@
   },
   "d2-5": {
    "en": "Word of the day. Hallucination. That means: When AI makes things up. AI picks words that sound likely, not words it has checked. When it has no real answer, it still writes a smooth one. The calm tone is not a confidence score.",
-   "hi": "आज का शब्द है हैलुसिनेशन. इसका मतलब है, जब एआई अपने मन से बातें बना लेता है. एआई वो शब्द चुनता है जो सही लगते हैं, लेकिन वो उन्हें चेक नहीं करता. जब उसके पास असली जवाब नहीं होता, तब भी वो एक अच्छा सा जवाब लिख देता है. उसकी शांत टोन का मतलब ये नहीं कि वो सही है."
+   "hi": "आज का शब्द है हैलुसिनेशन. इसका मतलब है, जब एआई अपने मन से बातें बना लेता है. एआई वो शब्द चुनता है जो सही लगते हैं, लेकिन वो उन्हें चेक नहीं करता. जब उसके पास असली जवाब नहीं होता, तब भी वो एक अच्छा सा जवाब लिख देता है. उसके शांत अंदाज़ का मतलब ये नहीं कि वो सही है."
   },
   "d3-0": {
    "en": "Day 3. The 3-part prompt: role, task, format.",
@@ -63,7 +63,7 @@
   },
   "d3-2": {
    "en": "1. Role. Tell it who to be. \"You're my assistant\" or \"You're a friendly HR person\" sets the tone.",
-   "hi": "पहला हिस्सा है रोल. एआई को बताइए कि उसे कौन बनना है. जैसे, तुम मेरे असिस्टेंट हो, या तुम एक फ़्रेंडली एचआर पर्सन हो. इससे जवाब की टोन तय होती है."
+   "hi": "पहला हिस्सा है रोल. एआई को बताइए कि उसे कौन बनना है. जैसे, तुम मेरे असिस्टेंट हो, या तुम एक दोस्ताना एच आर वाले हो. इससे जवाब का अंदाज़ तय होता है."
   },
   "d3-3": {
    "en": "2. Task. Say exactly what you need, with the details only you know: who, what, when.",
@@ -71,11 +71,11 @@
   },
   "d3-4": {
    "en": "3. Format. Say what it should look like. Five lines? Three bullets? A table? Casual or formal?",
-   "hi": "तीसरा हिस्सा है फ़ॉर्मैट. बताइए कि जवाब कैसा दिखना चाहिए. आपको पाँच लाइनें चाहिए, तीन पॉइंट्स चाहिए, या एक टेबल? और टोन कैज़ुअल हो या फ़ॉर्मल?"
+   "hi": "तीसरा हिस्सा है फ़ॉर्मैट. बताइए कि जवाब कैसा दिखना चाहिए. आपको पाँच लाइनें चाहिए, तीन पॉइंट्स चाहिए, या एक टेबल? और भाषा आम बोलचाल वाली हो या ऑफ़िस वाली?"
   },
   "d3-5": {
    "en": "Word of the day. System prompt. That means: Hidden instructions before yours. Every AI app quietly sends the model some instructions first, like \"be helpful and polite\". When you give it a role, you add your own instructions on top.",
-   "hi": "आज का शब्द है सिस्टम प्रॉम्प्ट. इसका मतलब है वो छुपे हुए इंस्ट्रक्शन, जो आपके मैसेज से पहले जाते हैं. हर एआई ऐप चुपचाप मॉडल को पहले से कुछ इंस्ट्रक्शन देती है, जैसे मददगार और पोलाइट रहना. जब आप एआई को कोई रोल देते हैं, तो आप उसके ऊपर अपने इंस्ट्रक्शन जोड़ देते हैं."
+   "hi": "आज का शब्द है सिस्टम प्रॉम्प्ट. इसका मतलब है वो छुपी हुई हिदायतें, जो आपके मैसेज से पहले जाती हैं. हर एआई ऐप चुपचाप मॉडल को पहले से कुछ हिदायतें देती है, जैसे मदद करना और तमीज़ से बात करना. जब आप एआई को कोई रोल देते हैं, तो आप उसके ऊपर अपनी हिदायतें जोड़ देते हैं."
   },
   "d4-0": {
    "en": "Day 4. Context makes answers better.",
@@ -91,11 +91,11 @@
   },
   "d4-3": {
    "en": "Say what to avoid. \"No jargon\", \"under 100 words\", \"nothing too formal\". Limits make answers sharper.",
-   "hi": "ये भी बताइए कि आपको क्या नहीं चाहिए. जैसे, भारी शब्द मत लिखो, सौ शब्दों से कम में लिखो, या ज़्यादा फ़ॉर्मल मत बनाओ. ऐसी लिमिट देने से जवाब और बेहतर बनते हैं."
+   "hi": "ये भी बताइए कि आपको क्या नहीं चाहिए. जैसे, भारी शब्द मत लिखो, सौ शब्दों से कम में लिखो, या बहुत भारी भरकम मत बनाओ. ऐसी लिमिट देने से जवाब और बेहतर बनते हैं."
   },
   "d4-4": {
    "en": "Word of the day. Context window. That means: AI's short-term memory. Everything in your chat (your messages, its replies, pasted text) is what the AI can see right now. It's big, but not endless. In very long chats it can lose track of early details.",
-   "hi": "आज का शब्द है कॉन्टेक्स्ट विंडो. इसे एआई की शॉर्ट टर्म मेमोरी समझिए. आपकी चैट में जो कुछ है, यानी आपके मैसेज, एआई के जवाब, और जो टेक्स्ट आपने पेस्ट किया, बस वही एआई अभी देख सकता है. ये मेमोरी बड़ी है, पर इसकी भी एक लिमिट है. बहुत लंबी चैट में एआई शुरुआत की बातें भूल सकता है."
+   "hi": "आज का शब्द है कॉन्टेक्स्ट विंडो. इसे एआई की थोड़ी देर वाली याददाश्त समझिए. आपकी चैट में जो कुछ है, यानी आपके मैसेज, एआई के जवाब, और जो टेक्स्ट आपने पेस्ट किया, बस वही एआई अभी देख सकता है. ये याददाश्त बड़ी है, पर इसकी भी एक लिमिट है. बहुत लंबी चैट में एआई शुरुआत की बातें भूल सकता है."
   },
   "d5-0": {
    "en": "Day 5. Fact-check an AI answer in 30 seconds.",
@@ -103,7 +103,7 @@
   },
   "d5-1": {
    "en": "Check the risky bits only. Names, numbers, dates, prices, quotes and rules. That's where errors hide. Skip the filler.",
-   "hi": "पूरा जवाब चेक करने की ज़रूरत नहीं है, बस रिस्की हिस्से चेक कीजिए. यानी नाम, नंबर, तारीख़, दाम, कोट्स और नियम. ग़लतियाँ ज़्यादातर इन्हीं में छुपी होती हैं. बाक़ी बातें आप छोड़ सकते हैं."
+   "hi": "पूरा जवाब चेक करने की ज़रूरत नहीं है, बस जोखिम वाले हिस्से चेक कीजिए. यानी नाम, नंबर, तारीख़, दाम, किसी की कही हुई बात, और नियम. ग़लतियाँ ज़्यादातर इन्हीं में छुपी होती हैं. बाक़ी बातें आप छोड़ सकते हैं."
   },
   "d5-2": {
    "en": "Does it agree with itself? Read it once more. If line 3 and line 5 contradict each other, one of them is wrong.",
@@ -143,7 +143,7 @@
   },
   "d7-0": {
    "en": "Day 7. Week one recap.",
-   "hi": "आज सातवाँ दिन है. आज हम पहले हफ़्ते की सारी बातें एक बार दोहराएँगे."
+   "hi": "आज सातवाँ दिन है. आज हम पहले हफ़्ते की सारी बातें एक बार फिर से याद करेंगे."
   },
   "d7-1": {
    "en": "Good fit, bad fit. Easy to check and boring to write? Hand it over. Costly if wrong? You decide.",
@@ -183,15 +183,15 @@
   },
   "d8-4": {
    "en": "Word of the day. Few-shot prompting. That means: Show, don't just tell. Give AI one or two examples of what you want, then ask for more. It copies the pattern: the length, the tone, the layout. Often better than a long description.",
-   "hi": "आज का शब्द है फ़्यू शॉट प्रॉम्प्टिंग. इसका मतलब है, सिर्फ़ बताइए मत, उदाहरण देकर दिखाइए. एआई को एक या दो उदाहरण दीजिए कि आपको क्या चाहिए, और फिर वैसे ही और माँगिए. एआई उसी पैटर्न को कॉपी करता है, यानी वही लंबाई, वही टोन, और वही स्टाइल. ये तरीक़ा अक्सर लंबा समझाने से ज़्यादा अच्छा काम करता है."
+   "hi": "आज का शब्द है फ़्यू शॉट प्रॉम्प्टिंग. इसका मतलब है, सिर्फ़ बताइए मत, उदाहरण देकर दिखाइए. एआई को एक या दो उदाहरण दीजिए कि आपको क्या चाहिए, और फिर वैसे ही और माँगिए. एआई उसी तरीक़े की नक़ल करता है, यानी वही लंबाई, वही अंदाज़, और वही बनावट. ये तरीक़ा अक्सर लंबा समझाने से ज़्यादा अच्छा काम करता है."
   },
   "d9-0": {
    "en": "Day 9. AI for email: fast drafts, your facts.",
-   "hi": "आज नौवाँ दिन है. आज हम ईमेल लिखने के लिए एआई का इस्तेमाल सीखेंगे. ड्राफ़्ट एआई जल्दी बना देगा, लेकिन फ़ैक्ट्स आपके होंगे."
+   "hi": "आज नौवाँ दिन है. आज हम ईमेल लिखने के लिए एआई का इस्तेमाल सीखेंगे. पहली रफ़ कॉपी एआई जल्दी बना देगा, लेकिन सही जानकारी आपकी होगी."
   },
   "d9-1": {
    "en": "Give it your notes. Paste your rough points and say who it's for. Let AI handle the polite wording.",
-   "hi": "एआई को अपने नोट्स दीजिए. अपने रफ़ पॉइंट्स पेस्ट कीजिए, और बताइए कि ईमेल किसके लिए है. पोलाइट और अच्छे शब्दों में लिखने का काम एआई पर छोड़ दीजिए."
+   "hi": "एआई को अपने नोट्स दीजिए. अपने रफ़ पॉइंट्स पेस्ट कीजिए, और बताइए कि ईमेल किसके लिए है. अच्छे और तमीज़ वाले शब्दों में लिखने का काम एआई पर छोड़ दीजिए."
   },
   "d9-2": {
    "en": "It loves to add things. AI often adds details to make an email sound complete. Some of them you never said.",
@@ -203,19 +203,19 @@
   },
   "d9-4": {
    "en": "Word of the day. Temperature. That means: The randomness dial. AI adds a little chance to each word it picks. That's why the same prompt gives a different draft each time. Don't like one? Ask again or hit regenerate for another version.",
-   "hi": "आज का शब्द है टेम्परेचर. इसे एआई का रैंडमनेस वाला डायल समझिए. एआई हर शब्द चुनते समय थोड़ा सा रैंडम चुनाव करता है. इसीलिए एक ही प्रॉम्प्ट हर बार अलग ड्राफ़्ट देता है. अगर एक ड्राफ़्ट पसंद नहीं आया, तो फिर से पूछिए, या रीजनरेट का बटन दबाइए."
+   "hi": "आज का शब्द है टेम्परेचर. इसे एआई का हटकर लिखने वाला डायल समझिए. एआई हर शब्द चुनते समय थोड़ा सा अलग अलग चुनता है. इसीलिए एक ही प्रॉम्प्ट हर बार अलग रफ़ कॉपी देता है. अगर एक रफ़ कॉपी पसंद नहीं आई, तो फिर से पूछिए, या दोबारा बनाने वाला बटन दबाइए."
   },
   "d10-0": {
    "en": "Day 10. Summaries and planning.",
-   "hi": "आज दसवाँ दिन है. आज हम एआई से समरी बनाना और प्लानिंग करना सीखेंगे."
+   "hi": "आज दसवाँ दिन है. आज हम एआई से लंबी बातों का छोटा सार बनवाना, और प्लानिंग करना सीखेंगे."
   },
   "d10-1": {
    "en": "Shrink long stuff. Paste a long email or document and ask for 3 bullets plus any dates or deadlines.",
-   "hi": "लंबी चीज़ों को छोटा करवाइए. कोई लंबा ईमेल या डॉक्यूमेंट पेस्ट कीजिए, और एआई से तीन पॉइंट्स में समरी माँगिए. साथ में ये भी कहिए, कि अगर कोई तारीख़ या डेडलाइन हो, तो वो भी बताए."
+   "hi": "लंबी चीज़ों को छोटा करवाइए. कोई लंबा ईमेल या डॉक्यूमेंट पेस्ट कीजिए, और एआई से तीन पॉइंट्स में उसका सार माँगिए. साथ में ये भी कहिए, कि अगर कोई तारीख़ या डेडलाइन हो, तो वो भी बताए."
   },
   "d10-2": {
    "en": "Say who's reading. \"For my boss who has 30 seconds\" gets a very different summary from \"for me\".",
-   "hi": "ये भी बताइए कि समरी पढ़ेगा कौन. मेरे बॉस के लिए जिनके पास सिर्फ़ तीस सेकंड हैं, और मेरे अपने लिए, इन दोनों की समरी बिल्कुल अलग होगी."
+   "hi": "ये भी बताइए कि ये सार पढ़ेगा कौन. मेरे बॉस के लिए जिनके पास सिर्फ़ तीस सेकंड हैं, और मेरे अपने लिए, इन दोनों के लिए सार बिल्कुल अलग होगा."
   },
   "d10-3": {
    "en": "Plan with your real limits. Give it your deadlines, fixed plans and energy levels. Ask it to flag clashes.",
@@ -223,7 +223,7 @@
   },
   "d10-4": {
    "en": "Word of the day. Reasoning mode. That means: Let it think in steps. Many AI apps now have a \"think\" or \"reasoning\" option. The AI works through the problem step by step before it answers. Slower, but better for plans, maths and clashes.",
-   "hi": "आज का शब्द है रीज़निंग मोड. इसका मतलब है, एआई को स्टेप बाय स्टेप सोचने देना. आजकल कई एआई ऐप्स में थिंक या रीज़निंग का ऑप्शन होता है. इसमें एआई जवाब देने से पहले सवाल को स्टेप बाय स्टेप सुलझाता है. इसमें थोड़ा ज़्यादा समय लगता है, लेकिन प्लानिंग और हिसाब किताब के लिए ये बेहतर है."
+   "hi": "आज का शब्द है रीज़निंग मोड. इसका मतलब है, एआई को एक एक क़दम करके सोचने देना. आजकल कई एआई ऐप्स में थिंक या रीज़निंग का ऑप्शन होता है. इसमें एआई जवाब देने से पहले सवाल को एक एक क़दम करके सुलझाता है. इसमें थोड़ा ज़्यादा समय लगता है, लेकिन प्लानिंग और हिसाब किताब के लिए ये बेहतर है."
   },
   "d11-0": {
    "en": "Day 11. When not to use AI.",
@@ -291,7 +291,7 @@
   },
   "d14-2": {
    "en": "Pick one thing. Not the fanciest. The one you actually use: emails, summaries, plans or ideas.",
-   "hi": "अब एक चीज़ चुनिए. सबसे शानदार चीज़ नहीं, बल्कि वो जो आप सच में इस्तेमाल करते हैं. जैसे ईमेल लिखना, समरी बनाना, प्लानिंग करना, या नए आइडिया सोचना."
+   "hi": "अब एक चीज़ चुनिए. सबसे शानदार चीज़ नहीं, बल्कि वो जो आप सच में इस्तेमाल करते हैं. जैसे ईमेल लिखना, लंबी बात का सार बनाना, प्लानिंग करना, या नए आइडिया सोचना."
   },
   "d14-3": {
    "en": "Pass it on. A neighbour's tip is often more useful than any course. Share yours.",

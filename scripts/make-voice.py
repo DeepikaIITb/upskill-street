@@ -1,10 +1,10 @@
 """
 Records Fizz's voice for every story slide (cover, each idea card, end) of all 14 days,
 plus the quiet background beat. Everything is made on this computer: the voice is Kokoro
-(open-source, Apache 2.0), and the sound effects and beat are synthesised here, so there
+(open-source, Apache 2.0) for English and Piper's Indian Hindi voice for Hindi; the sound effects and beat are synthesised here, so there
 is nothing to license and no online voice service involved.
 
-    pip install kokoro-onnx soundfile numpy     (ffmpeg must be installed too)
+    pip install kokoro-onnx piper-tts soundfile numpy     (ffmpeg must be installed too)
     python scripts/make-voice.py                (English and Hindi)
     python scripts/make-voice.py en             (just one language)
 
@@ -37,11 +37,14 @@ import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
-# language -> (Kokoro voice, speed, phonemizer language, output folder under public/audio)
+# language -> (engine, voice, speed, phonemizer language, output folder under public/audio)
+# Hindi uses Piper's Priyamvada voice: it was trained on Indian Hindi speech, so it keeps त and ट apart
+# (Kokoro's Hindi voice softened ट into त). For speed, Piper's length_scale > 1 means slower.
 LANGS = {
-    "en": ("af_bella", 1.05, "en-us", ""),
-    "hi": ("hf_alpha", 0.92, "hi", "hi"),  # a touch slower: clearer for Hindi
+    "en": ("kokoro", "af_bella", 1.05, "en-us", ""),
+    "hi": ("piper", "hi_IN-priyamvada-medium", 1.08, "hi", "hi"),
 }
+PIPER_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 FPS = 20
 SR = 24000
 
@@ -231,9 +234,38 @@ def lines(lang, course):
             yield key, text, entry["hi"]
 
 
+def piper_voice(name):
+    """download (once) and load a Piper voice: pip install piper-tts"""
+    from piper import PiperVoice
+
+    folder = MODEL_DIR / "piper"
+    folder.mkdir(parents=True, exist_ok=True)
+    lang_code = name.split("-")[0]  # hi_IN
+    for ext in (".onnx", ".onnx.json"):
+        f = folder / f"{name}{ext}"
+        if not f.exists():
+            print("downloading", f.name)
+            urllib.request.urlretrieve(f"{PIPER_URL}{lang_code.split('_')[0]}/{lang_code}/{name.split('-')[1]}/{name.split('-')[2]}/{name}{ext}", f)
+    return PiperVoice.load(str(folder / f"{name}.onnx"))
+
+
+def piper_say(pv, text, length):
+    """Piper speaks sentence by sentence; join them with a short pause and resample to SR"""
+    from piper import SynthesisConfig
+
+    parts, sr = [], SR
+    for chunk in pv.synthesize(text, SynthesisConfig(length_scale=length)):
+        sr = chunk.sample_rate
+        parts += [chunk.audio_float_array, np.zeros(int(0.22 * sr), dtype=np.float32)]
+    audio = np.concatenate(parts[:-1]) if parts else np.zeros(1, dtype=np.float32)
+    x = np.linspace(0, len(audio) - 1, int(len(audio) * SR / sr))
+    audio = np.interp(x, np.arange(len(audio)), audio).astype(np.float32)
+    return 0.8 * audio / (np.max(np.abs(audio)) or 1.0)  # about as loud as the English clips
+
+
 def record(lang, course, k):
-    voice_name, speed, phon, sub = LANGS[lang]
-    style = f"kokoro:{voice_name}:{speed}:sfx1"  # change to force a full re-record
+    engine, voice_name, speed, phon, sub = LANGS[lang]
+    style = f"{engine}:{voice_name}:{speed}:sfx1"  # change to force a full re-record
     out = OUT / sub if sub else OUT
     manifest = out / "voice.json"
     out.mkdir(parents=True, exist_ok=True)
@@ -251,10 +283,17 @@ def record(lang, course, k):
         if prev and prev["text"] == text and prev.get("said", text) == say and not fresh and mp3.exists():
             clips[key] = prev
             continue
-        k = k or model()
         spoken = re.sub(r"\s+", " ", EMOJI.sub("", say)).strip()
-        voice, sr = k.create(spoken, voice=voice_name, speed=speed, lang=phon)
-        assert sr == SR
+        if engine == "piper":
+            k = k if isinstance(k, dict) else {}
+            k.setdefault(voice_name, piper_voice(voice_name))
+            voice = piper_say(k[voice_name], spoken, speed)
+        else:
+            kk = k.get("kokoro") if isinstance(k, dict) else k
+            kk = kk or model()
+            k = {**(k if isinstance(k, dict) else {}), "kokoro": kk}
+            voice, sr = kk.create(spoken, voice=voice_name, speed=speed, lang=phon)
+            assert sr == SR
         fx = open_fx if key.endswith("-0") else pop_fx
         gap = np.zeros(int(0.18 * SR))
         lead = (len(fx) + len(gap)) / SR
