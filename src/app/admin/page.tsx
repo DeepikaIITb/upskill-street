@@ -50,7 +50,24 @@ export default function Admin() {
   return (
     <div className="relative mx-auto min-h-dvh w-full max-w-7xl">
       <main className="relative flex flex-col px-6 pt-4 pb-12 lg:px-10">
-        <TopBar right={<span className="label rounded-full border-2 border-slate px-3 py-1 text-[0.6rem] text-slate">Admin</span>} />
+        <TopBar
+          right={
+            <>
+              {/* jump to the app residents use; a new tab, so the dashboard stays open */}
+              <a
+                href="/today"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open the user app in a new tab"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-slate bg-coral px-3 text-[0.85rem] font-semibold whitespace-nowrap text-white sm:px-4"
+              >
+                <span className="sm:hidden">App ↗</span>
+                <span className="hidden sm:inline">Open user app ↗</span>
+              </a>
+              <span className="label hidden rounded-full border-2 border-slate px-3 py-1 text-[0.6rem] text-slate sm:inline">Admin</span>
+            </>
+          }
+        />
         {!data ? (
           <form
             className="mx-auto mt-6 flex w-full max-w-sm flex-col gap-4"
