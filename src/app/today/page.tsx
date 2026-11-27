@@ -155,11 +155,14 @@ export default function Today() {
         </div>
       </div>
 
-      {missionDay && getDay(missionDay)?.target && <Mission day={getDay(missionDay)!} compact={!!next} className="rise-in mt-5" />}
-
-      <FizzSays className="mt-auto" width={130} mood={finished || status.doneToday ? "happy" : "idle"}>
-        {fizz}
-      </FizzSays>
+      {/* a mission waiting: it takes Fizz's spot, folded, so the screen never needs scrolling */}
+      {missionDay && getDay(missionDay)?.target ? (
+        <Mission day={getDay(missionDay)!} compact className="rise-in mt-auto" />
+      ) : (
+        <FizzSays className="mt-auto" width={130} mood={finished || status.doneToday ? "happy" : "idle"}>
+          {fizz}
+        </FizzSays>
+      )}
 
       <LangSheet />
       {/* finished Day 1, 3, 7 or 14 but left before the feedback question: ask once here */}

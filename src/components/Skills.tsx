@@ -39,15 +39,15 @@ export function SkillStrip({ done, className = "" }: { done: Record<number, unkn
           {t(`${count} of ${rows.length} · see all ›`, `${rows.length} में से ${count} · सब देखें ›`)}
         </Link>
       </div>
-      <ul className="-mt-1 grid grid-cols-3 gap-2">
+      <ul className="-mt-1.5 grid grid-cols-3 gap-1.5">
         {rows.map(({ skill, got, total, unlocked }) => (
           <li key={skill.id}>
             <Link
               href="/done"
-              className={`squish flex h-full min-h-[4.6rem] flex-col justify-between rounded-2xl border-2 p-2 ${unlocked ? "border-slate bg-band text-navy shadow-stamp" : "border-dashed border-line text-slate"}`}
+              className={`squish flex h-full min-h-[3.7rem] flex-col justify-between rounded-xl border-2 px-2 py-1.5 ${unlocked ? "border-slate bg-band text-navy" : "border-dashed border-line text-slate"}`}
             >
               <span className="flex items-center justify-between">
-                <span aria-hidden className={`text-[1.1rem] leading-none ${unlocked ? "" : "opacity-60 grayscale"}`}>
+                <span aria-hidden className={`text-[0.95rem] leading-none ${unlocked ? "" : "opacity-60 grayscale"}`}>
                   {skill.icon}
                 </span>
                 {unlocked && (
@@ -56,8 +56,8 @@ export function SkillStrip({ done, className = "" }: { done: Record<number, unkn
                   </span>
                 )}
               </span>
-              <span className="mt-1 text-[0.72rem] leading-tight font-semibold">{t.hi ? skill.title.hi : skill.title.en}</span>
-              <span aria-hidden className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate/15">
+              <span className="mt-0.5 text-[0.7rem] leading-tight font-semibold">{t.hi ? skill.title.hi : skill.title.en}</span>
+              <span aria-hidden className="mt-1 h-1 overflow-hidden rounded-full bg-slate/15">
                 <span className="block h-full rounded-full bg-coral" style={{ width: `${(got / total) * 100}%` }} />
               </span>
             </Link>

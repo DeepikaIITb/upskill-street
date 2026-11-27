@@ -49,7 +49,7 @@ export default function Admin() {
 
   return (
     <div className="relative mx-auto min-h-dvh w-full max-w-7xl">
-      <main className="relative flex flex-col px-6 pt-4 pb-12 lg:px-10">
+      <main className="relative flex flex-col px-6 pt-4 pb-6 lg:h-dvh lg:px-10">
         <TopBar
           right={
             <>
@@ -133,26 +133,26 @@ function CompletionChart({ data, done }: { data: AdminData; done: (n: number) =>
   const day1 = done(1);
   const ticks = [0, Math.round(max / 2), max].filter((v, i, a) => a.indexOf(v) === i);
   return (
-    <section className="rounded-3xl border-2 border-slate bg-paper p-5 lg:col-span-8">
+    <section className="flex flex-col rounded-3xl border-2 border-slate bg-paper p-5 lg:col-span-8 lg:min-h-0">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-[1.05rem] font-semibold text-slate">People who finished each day</h2>
         <p className="text-[0.8rem] text-muted">Hover a day for details</p>
       </div>
-      <div className="mt-5 grid grid-cols-[2rem_1fr] gap-2">
+      <div className="mt-4 grid min-h-0 flex-1 grid-cols-[2rem_1fr] grid-rows-[1fr_auto] gap-x-2">
         {/* y axis */}
-        <div className="relative h-56 text-right font-mono text-[0.7rem] text-muted" aria-hidden>
+        <div className="relative min-h-40 text-right font-mono text-[0.7rem] text-muted" aria-hidden>
           {ticks.map((v) => (
             <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${100 - (v / max) * 100}%` }}>
               {v}
             </span>
           ))}
         </div>
-        <div className="relative">
+        <div className="relative min-h-40">
           {/* recessive gridlines */}
           {ticks.map((v) => (
-            <span key={v} aria-hidden className="absolute inset-x-0 border-t border-line" style={{ top: `${(100 - (v / max) * 100) * 0.01 * 14}rem` }} />
+            <span key={v} aria-hidden className="absolute inset-x-0 border-t border-line" style={{ top: `${100 - (v / max) * 100}%` }} />
           ))}
-          <ol className="relative flex h-56 items-end gap-1.5" aria-label="Completions by day">
+          <ol className="absolute inset-0 flex items-end gap-1.5" aria-label="Completions by day">
             {Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1).map((n) => {
               const v = done(n);
               const open = n <= data.unlocked;
@@ -172,6 +172,9 @@ function CompletionChart({ data, done }: { data: AdminData; done: (n: number) =>
               );
             })}
           </ol>
+        </div>
+        <span aria-hidden />
+        <div>
           <ol className="mt-2 flex gap-1.5 font-mono text-[0.7rem] text-muted" aria-hidden>
             {Array.from({ length: TOTAL_DAYS }, (_, i) => (
               <li key={i} className="flex-1 text-center">
@@ -198,9 +201,9 @@ function FeedbackChart({ items }: { items: FeedbackDay[] }) {
   const [open, setOpen] = useState(items[0]?.day ?? 1);
   const cur = items.find((f) => f.day === open);
   return (
-    <section className="rounded-3xl border-2 border-slate bg-paper p-5 lg:col-span-4">
+    <section className="flex flex-col rounded-3xl border-2 border-slate bg-paper p-5 lg:col-span-4 lg:min-h-0">
       <h2 className="text-[1.05rem] font-semibold text-slate">How people rated it</h2>
-      <ul className="mt-4 flex flex-col gap-2.5">
+      <ul className="mt-3 flex shrink-0 flex-col gap-1">
         {items.map((f) => (
           <li key={f.day}>
             <button
@@ -219,13 +222,13 @@ function FeedbackChart({ items }: { items: FeedbackDay[] }) {
         ))}
       </ul>
       {cur && (
-        <div className="mt-4 border-t border-line pt-4">
+        <div className="mt-3 flex min-h-0 flex-1 flex-col border-t border-line pt-3">
           <p className="text-[0.8rem] text-muted">
             After Day {cur.day} · {cur.count} {cur.count === 1 ? "rating" : "ratings"}
           </p>
           {cur.count > 0 ? (
             <>
-              <ol className="mt-2 flex h-20 items-end gap-2" aria-label="Ratings from 1 to 5 stars">
+              <ol className="mt-2 flex h-16 shrink-0 items-end gap-2" aria-label="Ratings from 1 to 5 stars">
                 {[1, 2, 3, 4, 5].map((n) => {
                   const v = cur.dist[n - 1];
                   const top = Math.max(1, ...cur.dist);
@@ -245,7 +248,7 @@ function FeedbackChart({ items }: { items: FeedbackDay[] }) {
                 ))}
               </ol>
               {cur.comments.length > 0 && (
-                <ul className="mt-4 flex max-h-48 flex-col gap-2 overflow-y-auto pr-1">
+                <ul className="mt-3 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pr-1">
                   {cur.comments.map((c, i) => (
                     <li key={i} lang={c.lang} className="rounded-xl bg-beige px-3 py-2 text-[0.88rem] leading-snug text-slate">
                       <span className="mr-1 text-coral">{"★".repeat(c.stars)}</span>
@@ -273,10 +276,10 @@ function dayScore(day: Day, s?: DayStats) {
 
 /** 14 small tiles; pick one to see its answers in full underneath */
 function DayGrid({ data, byDay }: { data: AdminData; byDay: Map<number, AdminDay> }) {
-  const [pick, setPick] = useState<number | null>(null);
+  const [pick, setPick] = useState<number | null>(1);
   const picked = pick ? COURSE.days.find((d) => d.day === pick) : undefined;
   return (
-    <section className="lg:col-span-12">
+    <section className="flex flex-col lg:min-h-0 lg:flex-1">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-[1.05rem] font-semibold text-slate">Answers by day</h2>
         <p className="text-[0.8rem] text-muted">Bar = share who got it fully right · click a day for its answers</p>
@@ -292,7 +295,7 @@ function DayGrid({ data, byDay }: { data: AdminData; byDay: Map<number, AdminDay
                 disabled={!open}
                 onClick={() => setPick(pick === d.day ? null : d.day)}
                 aria-pressed={pick === d.day}
-                className={`flex h-full min-h-28 w-full flex-col justify-between rounded-2xl border-2 p-3 text-left transition-colors ${pick === d.day ? "border-slate bg-band/40" : open ? "border-slate bg-paper hover:bg-beige" : "border-dashed border-line opacity-60"}`}
+                className={`flex h-full min-h-24 w-full flex-col justify-between rounded-2xl border-2 p-2.5 text-left transition-colors ${pick === d.day ? "border-slate bg-band/40" : open ? "border-slate bg-paper hover:bg-beige" : "border-dashed border-line opacity-60"}`}
               >
                 <span className="flex items-center justify-between">
                   <span className="font-mono text-[0.75rem] font-bold text-coral-deep">D{String(d.day).padStart(2, "0")}</span>
@@ -317,7 +320,7 @@ function DayGrid({ data, byDay }: { data: AdminData; byDay: Map<number, AdminDay
         })}
       </ol>
       {picked && (
-        <div className="rise-in mt-4 rounded-3xl border-2 border-slate bg-paper p-5">
+        <div className="rise-in mt-3 flex flex-col rounded-3xl border-2 border-slate bg-paper p-5 lg:min-h-0 lg:flex-1">
           <div className="flex items-baseline justify-between gap-3">
             <h3 className="text-[1.05rem] font-semibold text-slate">
               Day {picked.day}: {picked.title}
@@ -326,7 +329,7 @@ function DayGrid({ data, byDay }: { data: AdminData; byDay: Map<number, AdminDay
               ▶ Preview this day
             </Link>
           </div>
-          <div className="mt-4">
+          <div className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
             <DayDetail day={picked} data={byDay.get(picked.day)} />
           </div>
         </div>
@@ -342,6 +345,7 @@ function Dashboard({ data, onRefresh, busy }: { data: AdminData; onRefresh: () =
   const [week, setWeek] = useState(Math.min(2, Math.max(1, Math.ceil(data.unlocked / 7))));
   const summary = weeklySummary(week, data);
   const [copied, setCopied] = useState(false);
+  const [tab, setTab] = useState<"overview" | "answers" | "whatsapp">("overview");
   const fb = data.feedback ?? [];
   const ratings = fb.reduce((a, f) => a + f.count, 0);
   const avg = ratings ? fb.reduce((a, f) => a + f.avg * f.count, 0) / ratings : 0;
@@ -357,8 +361,8 @@ function Dashboard({ data, onRefresh, busy }: { data: AdminData; onRefresh: () =
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="flex flex-col gap-4 lg:min-h-0 lg:flex-1">
+      <div className="flex shrink-0 flex-wrap items-end justify-between gap-4">
         <Headline size="lg">
           How the street is <Accent>doing.</Accent>
         </Headline>
@@ -386,22 +390,52 @@ function Dashboard({ data, onRefresh, busy }: { data: AdminData; onRefresh: () =
         <p className="rounded-2xl border-2 border-dashed border-coral-ink px-4 py-3 text-[0.95rem] text-slate">No database connected yet, so the numbers below are all zero. Day previews still work.</p>
       )}
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
-        <Tile hero value={data.users.toLocaleString("en-IN")} label="Neighbours joined" sub={data.users ? `${pct(day1, data.users)}% of them did Day 1` : "Waiting for the first sign-up"} />
-        <Tile value={String(day1)} label="Did Day 1" />
-        <Tile value={String(done(TOTAL_DAYS))} label={`Finished all ${TOTAL_DAYS}`} sub={day1 ? `${pct(done(TOTAL_DAYS), day1)}% of Day 1` : undefined} />
-        <Tile value={ratings ? `${avg.toFixed(1)}★` : "–"} label="Average rating" sub={`${ratings} ${ratings === 1 ? "rating" : "ratings"}`} />
-        <Tile value={`${data.unlocked}/${TOTAL_DAYS}`} label="Days open" meter={(data.unlocked / TOTAL_DAYS) * 100} />
+      <div role="tablist" aria-label="Dashboard views" className="flex shrink-0 gap-1 border-b border-line">
+        {(
+          [
+            ["overview", "Overview"],
+            ["answers", "Answers by day"],
+            ["whatsapp", "WhatsApp summary"],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={tab === k}
+            onClick={() => setTab(k)}
+            className={`-mb-px min-h-11 border-b-[3px] px-4 text-[0.92rem] font-semibold ${tab === k ? "border-coral text-slate" : "border-transparent text-muted"}`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-12">
-        <CompletionChart data={data} done={done} />
-        <FeedbackChart items={fb.length ? fb : [1, 3, 7, 14].map((d) => ({ day: d, count: 0, avg: 0, dist: [0, 0, 0, 0, 0], comments: [] }))} />
-        <DayGrid data={data} byDay={byDay} />
+      {tab === "overview" && (
+        <div role="tabpanel" className="flex flex-col gap-4 lg:min-h-0 lg:flex-1">
+          <div className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-6">
+            <Tile hero value={data.users.toLocaleString("en-IN")} label="Neighbours joined" sub={data.users ? `${pct(day1, data.users)}% of them did Day 1` : "Waiting for the first sign-up"} />
+            <Tile value={String(day1)} label="Did Day 1" />
+            <Tile value={String(done(TOTAL_DAYS))} label={`Finished all ${TOTAL_DAYS}`} sub={day1 ? `${pct(done(TOTAL_DAYS), day1)}% of Day 1` : undefined} />
+            <Tile value={ratings ? `${avg.toFixed(1)}★` : "–"} label="Average rating" sub={`${ratings} ${ratings === 1 ? "rating" : "ratings"}`} />
+            <Tile value={`${data.unlocked}/${TOTAL_DAYS}`} label="Days open" meter={(data.unlocked / TOTAL_DAYS) * 100} />
+          </div>
+          <div className="grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-12">
+            <CompletionChart data={data} done={done} />
+            <FeedbackChart items={fb.length ? fb : [1, 3, 7, 14].map((d) => ({ day: d, count: 0, avg: 0, dist: [0, 0, 0, 0, 0], comments: [] }))} />
+          </div>
+        </div>
+      )}
 
-        <section className="rounded-3xl border-2 border-slate bg-paper p-5 lg:col-span-12">
+      {tab === "answers" && (
+        <div role="tabpanel" className="flex flex-col lg:min-h-0 lg:flex-1">
+          <DayGrid data={data} byDay={byDay} />
+        </div>
+      )}
+
+      {tab === "whatsapp" && (
+        <section role="tabpanel" className="rounded-3xl border-2 border-slate bg-paper p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-[1.05rem] font-semibold text-slate">WhatsApp summary for the society group</h2>
+            <h2 className="text-[1.05rem] font-semibold text-slate">Ready to post in the society group</h2>
             <div className="flex gap-1" role="group" aria-label="Which week">
               {[1, 2].map((w) => (
                 <button
@@ -420,8 +454,8 @@ function Dashboard({ data, onRefresh, busy }: { data: AdminData; onRefresh: () =
               id="summary"
               readOnly
               value={summary}
-              rows={7}
-              className="w-full resize-none rounded-xl border-2 border-dashed border-slate/50 bg-beige p-3 font-mono text-[0.85rem] leading-relaxed text-slate"
+              rows={10}
+              className="w-full resize-none rounded-xl border-2 border-dashed border-slate/50 bg-beige p-3 font-mono text-[0.9rem] leading-relaxed text-slate"
             />
             <div className="flex flex-col gap-3">
               <Button onClick={copy}>{copied ? "Copied ✓" : "Copy"}</Button>
@@ -436,7 +470,7 @@ function Dashboard({ data, onRefresh, busy }: { data: AdminData; onRefresh: () =
             </div>
           </div>
         </section>
-      </div>
+      )}
     </div>
   );
 }

@@ -4,11 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Confetti } from "@/components/Confetti";
-import { FizzSays } from "@/components/Fizz";
 import { Stage } from "@/components/Model";
 import { Accent, Badge, Button, Label, Screen, TopBar } from "@/components/ui";
 import { shareBadge } from "@/lib/badgeImage";
-import { BADGES, COURSE, getDay, TOTAL_DAYS } from "@/lib/course";
+import { BADGES, COURSE, TOTAL_DAYS } from "@/lib/course";
 import { useT } from "@/lib/i18n";
 import { skillProgress } from "@/lib/skills";
 import { useStore } from "@/lib/useStore";
@@ -112,80 +111,48 @@ export default function Done() {
         <Badge value={`${unlocked}/${skills.length}`} label={t("Skills", "स्किल")} size={82} tilt={8} className="stamp-in" />
       </div>
 
-      <section className="mt-5 shrink-0" aria-labelledby="can-title">
+      <section className="mt-4 shrink-0" aria-labelledby="can-title">
         <h2 id="can-title" className="label text-muted">
           {t("What you can do now", "अब आप ये कर सकते हैं")}
         </h2>
-        <ul className="stagger mt-2 flex flex-col gap-2">
+        <ul className="mt-2 grid grid-cols-2 gap-1.5">
           {skills.map(({ skill, got, total, unlocked: on }) => (
-            <li key={skill.id} className={`flex items-start gap-3 rounded-2xl border-2 px-3.5 py-2.5 ${on ? "border-slate bg-paper shadow-stamp" : "border-dashed border-line"}`}>
-              <span aria-hidden className={`text-[1.4rem] leading-none ${on ? "" : "opacity-50 grayscale"}`}>
+            <li
+              key={skill.id}
+              title={t.hi ? skill.line.hi : skill.line.en}
+              className={`flex min-h-[3.4rem] items-center gap-2 rounded-xl border-2 px-2.5 py-1.5 ${on ? "border-slate bg-paper" : "border-dashed border-line"}`}
+            >
+              <span aria-hidden className={`text-[1.15rem] leading-none ${on ? "" : "opacity-50 grayscale"}`}>
                 {skill.icon}
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2">
-                  <span className={`font-bold leading-tight ${on ? "text-slate" : "text-muted"}`}>{t.hi ? skill.title.hi : skill.title.en}</span>
-                  <span className={`label shrink-0 text-[0.58rem] ${on ? "text-good" : "text-muted"}`}>{on ? t("✓ unlocked", "✓ खुल गई") : `${got}/${total}`}</span>
-                </span>
-                <span className="mt-0.5 block text-[0.86rem] leading-snug text-muted">{t.hi ? skill.line.hi : skill.line.en}</span>
-              </span>
+              <span className={`min-w-0 flex-1 text-[0.8rem] leading-tight font-semibold ${on ? "text-slate" : "text-muted"}`}>{t.hi ? skill.title.hi : skill.title.en}</span>
+              <span className={`shrink-0 text-[0.75rem] ${on ? "text-good" : "text-muted"}`}>{on ? "✓" : `${got}/${total}`}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-5 shrink-0" aria-labelledby="did-title">
-        <h2 id="did-title" className="label text-muted">
-          {t(`What you actually did · ${missionDays.length} missions`, `आपने असल में क्या किया · ${missionDays.length} मिशन`)}
-        </h2>
-        {missionDays.length ? (
-          <ul className="mt-2 flex flex-col gap-1.5">
-            {missionDays.map((n) => (
-              <li key={n} className="flex items-start gap-2.5 text-[0.95rem] leading-snug text-slate">
-                <span aria-hidden className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-coral text-[0.65rem] font-bold text-white">
-                  ✓
-                </span>
-                <span>
-                  <span className="font-mono text-[0.75rem] text-muted">{t(`Day ${n}`, `दिन ${n}`)} · </span>
-                  {getDay(n, t.lang)?.target?.title}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-1 text-[0.92rem] text-muted">{t("Tick a day's mission and it shows up here.", "किसी दिन का मिशन पूरा कीजिए, वो यहाँ दिखेगा.")}</p>
-        )}
-      </section>
+      <ul className="mt-4 grid shrink-0 grid-cols-3 gap-1.5" aria-label={t("Your numbers", "आपके नंबर")}>
+        {[
+          [status.completedCount, t("days", "दिन")],
+          [missionDays.length, t("missions", "मिशन")],
+          [words.length, t("AI words", "AI शब्द")],
+        ].map(([n, label]) => (
+          <li key={String(label)} className="rounded-xl bg-paper px-2 py-2 text-center">
+            <span className="block text-[1.5rem] leading-none font-semibold text-slate">{n}</span>
+            <span className="mt-1 block text-[0.72rem] text-muted">{label}</span>
+          </li>
+        ))}
+      </ul>
 
       {oneThing && (
-        <section className="mt-5 shrink-0 -rotate-1 rounded-2xl border-2 border-slate bg-band px-4 py-3 text-navy shadow-sticker">
-          <p className="label text-[0.6rem] text-navy/80">{t("Your one thing (Day 14)", "आपकी एक बात (दिन 14)")}</p>
-          <p className="mt-1 font-serif text-[1.15rem] leading-snug font-bold italic">“{oneThing}”</p>
+        <section className="mt-4 shrink-0 rounded-xl border-l-4 border-coral bg-paper px-3.5 py-2.5">
+          <p className="label text-[0.58rem] text-muted">{t("Your one thing (Day 14)", "आपकी एक बात (दिन 14)")}</p>
+          <p className="mt-0.5 line-clamp-2 font-serif text-[1rem] leading-snug font-bold text-slate italic">“{oneThing}”</p>
         </section>
       )}
 
-      {words.length > 0 && (
-        <section className="mt-5 shrink-0" aria-labelledby="words-title">
-          <h2 id="words-title" className="label text-muted">
-            {t(`Your AI words · ${words.length} of 14`, `आपके AI शब्द · 14 में से ${words.length}`)}
-          </h2>
-          <ul className="mt-2 flex flex-wrap gap-1.5">
-            {words.map((w) => (
-              <li key={w} className="rounded-full bg-[#1B232C] px-2.5 py-1 font-mono text-[0.72rem] font-bold text-[#F08A6B]">
-                {w}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <FizzSays className="mt-5" width={96} mood="happy">
-        {finished
-          ? t("You came for 3 minutes a day. You left with a habit. Go show the street.", "आप रोज़ 3 मिनट के लिए आए थे. और एक आदत लेकर जा रहे हैं. अब स्ट्रीट को दिखाइए.")
-          : t("Every day you finish fills up a skill. Keep going.", "हर पूरा दिन किसी स्किल को भरता है. ऐसे ही चलते रहिए.")}
-      </FizzSays>
-
-      <div className="mt-4 flex shrink-0 flex-col gap-2">
+      <div className="mt-auto flex shrink-0 flex-col gap-2 pt-4">
         <Button onClick={shareText}>{t("Share what I learned", "मैंने क्या सीखा, शेयर करें")}</Button>
         {finished && (
           <Button

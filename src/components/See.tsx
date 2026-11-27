@@ -292,12 +292,12 @@ export function See({
           <button
             type="button"
             onClick={() => setWord(true)}
-            className="squish flex items-center gap-3 rounded-2xl border-2 border-slate bg-[#1B232C] px-3.5 py-2.5 text-left text-[#F1E6D0] shadow-stamp"
+            className="squish flex items-center gap-2.5 rounded-2xl bg-[#1B232C] px-3 py-2 text-left text-[#F1E6D0]"
           >
-            <Still name="chip" size={44} tone="dark" className="-my-1.5" />
-            <span className="min-w-0 flex-1 text-[0.9rem] leading-tight">
-              <span className="label block text-[0.56rem] opacity-70">{tr("Word of the day unlocked", "आज का शब्द अनलॉक हुआ")}</span>
-              <span className="font-mono font-bold text-[#F08A6B]">{day.tech.term}</span> <span className="opacity-85">· {day.tech.full}</span>
+            <Still name="chip" size={34} tone="dark" className="-my-1" />
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block text-[0.7rem] opacity-70">{tr("Word of the day", "आज का शब्द")}</span>
+              <span className="block truncate font-mono text-[0.92rem] font-bold text-[#F08A6B]">{day.tech.term}</span>
             </span>
             <span className="label shrink-0 rounded-full bg-[#F08A6B] px-2.5 py-1 text-[0.56rem] text-[#1B232C]">{tr("Explain ›", "समझाइए ›")}</span>
           </button>
