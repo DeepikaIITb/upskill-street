@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Confetti } from "@/components/Confetti";
 import { Still } from "@/components/Model";
 import { WordSheet } from "@/components/WordSheet";
+import { FeedbackSheet } from "@/components/FeedbackSheet";
 import { useT } from "@/lib/i18n";
 import { Mission } from "@/components/Mission";
 import { Accent, Badge, Button, ButtonLink, Headline, Label } from "@/components/ui";
 import { TOTAL_DAYS, type Day } from "@/lib/course";
-import { flushQueue, getStatus } from "@/lib/progress";
+import { feedbackDue, flushQueue, getStatus } from "@/lib/progress";
 import type { DayStats } from "@/lib/stats";
 
 type StatsState = { state: "loading" } | { state: "offline" } | { state: "ok"; data: DayStats };
@@ -219,6 +221,9 @@ export function See({
 }) {
   const s = useDayStats(day.day);
   const tr = useT();
+  const router = useRouter();
+  const [ask, setAsk] = useState(false);
+  const nextHref = day.day === TOTAL_DAYS ? "/done" : "/today";
   const [word, setWord] = useState(false);
   const status = getStatus();
   const canDoMore = !revisit && status.next && !status.restingThisVisit;
@@ -340,15 +345,18 @@ export function See({
         </>
       ) : (
         <>
-          {day.day === TOTAL_DAYS ? (
-            <ButtonLink href="/done" className="cta-nudge mt-4 shrink-0">
-              {tr("See what you learned →", "देखिए आपने क्या सीखा →")}
-            </ButtonLink>
-          ) : (
-            <ButtonLink href="/today" className="mt-4 shrink-0">
-              {canDoMore ? tr(`Next: Day ${status.next}`, `अगला: दिन ${status.next}`) : tr("See you tomorrow", "कल मिलते हैं")}
-            </ButtonLink>
-          )}
+          {/* after Day 1, 3, 7 and 14 the button first asks for quick feedback, then moves on */}
+          <Button
+            className={`mt-4 shrink-0 ${day.day === TOTAL_DAYS ? "cta-nudge" : ""}`}
+            onClick={() => (feedbackDue(undefined, day.day) ? setAsk(true) : router.push(nextHref))}
+          >
+            {day.day === TOTAL_DAYS
+              ? tr("See what you learned →", "देखिए आपने क्या सीखा →")
+              : canDoMore
+                ? tr(`Next: Day ${status.next}`, `अगला: दिन ${status.next}`)
+                : tr("See you tomorrow", "कल मिलते हैं")}
+          </Button>
+          {ask && <FeedbackSheet day={day.day} onClose={() => router.push(nextHref)} />}
           <Link href="/progress" className="label mx-auto inline-flex min-h-11 shrink-0 items-center text-muted underline decoration-coral underline-offset-4">
             {tr("My street", "मेरी स्ट्रीट")}
           </Link>

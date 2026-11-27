@@ -117,6 +117,14 @@ The course promises six plain skills: picking the right jobs for AI, catching it
 
 The wording and the days for each skill are in `src/lib/skills.ts`. Change them there and all three places update.
 
+### Feedback after Day 1, 3, 7 and 14
+
+After finishing Day 1, 3, 7 or 14, the result screen's last button first asks for a 1 to 5 star rating and an optional comment. **Not now** skips it, and it's asked only once per checkpoint. If someone leaves before that button, the Today screen asks once about the most recent checkpoint, never an older one.
+
+Feedback is saved on the phone and sent to the `feedback` table when online. The admin page shows each checkpoint's average stars, how the ratings spread, and the latest comments.
+
+**If you set up Supabase before this feature existed:** run `supabase/schema.sql` again. It's safe to repeat, and it adds the `feedback` table.
+
 ### Changing the admin passcode
 
 Vercel → your project → **Settings** → **Environment Variables** → edit `ADMIN_PASSCODE` → then **Deployments** → **⋯** on the latest → **Redeploy**.

@@ -2,22 +2,26 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { FizzSays } from "@/components/Fizz";
 import { LangSheet } from "@/components/Lang";
+import { FeedbackSheet } from "@/components/FeedbackSheet";
 import { Mission } from "@/components/Mission";
 import { Stage } from "@/components/Model";
 import { Accent, ButtonLink, Screen, TopBar } from "@/components/ui";
 import { COURSE, getDay as getDayIn, TOTAL_DAYS } from "@/lib/course";
 import { istLabel, learningIndex, unlockTime } from "@/lib/schedule";
-import { VISIT_GAP_MS } from "@/lib/progress";
+import { feedbackDue, VISIT_GAP_MS } from "@/lib/progress";
 import { useStore } from "@/lib/useStore";
 import { useT } from "@/lib/i18n";
+import { useVoiceLang } from "@/lib/voice";
 
 export default function Today() {
   const router = useRouter();
   const snap = useStore();
   const t = useT();
+  const [chosenLang] = useVoiceLang();
+  const [fbClosed, setFbClosed] = useState(false);
   const getDay = (n: number) => getDayIn(n, t.lang); // lesson text in the learner's language
 
   useEffect(() => {
@@ -158,6 +162,8 @@ export default function Today() {
       </FizzSays>
 
       <LangSheet />
+      {/* finished Day 1, 3, 7 or 14 but left before the feedback question: ask once here */}
+      {chosenLang && !fbClosed && feedbackDue(store) && <FeedbackSheet day={feedbackDue(store)!} onClose={() => setFbClosed(true)} />}
 
       {cta && (
         <ButtonLink href={cta.href} variant={cta.ghost ? "ghost" : "primary"} className="mt-5 shrink-0">

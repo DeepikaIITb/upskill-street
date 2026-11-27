@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { COURSE, TOTAL_DAYS } from "@/lib/course";
 import { unlockedDay } from "@/lib/schedule";
 import { aggregate } from "@/lib/stats";
+import { FEEDBACK_DAYS } from "@/lib/feedback";
 import { allResponses, db } from "@/lib/supabaseServer";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
   // so day previews work before Supabase is set up
   if (!sb) {
     const days = COURSE.days.map((d) => ({ day: d.day, stats: { ...aggregate(d, []), configured: false }, lines: [] }));
-    return Response.json({ configured: false, users: 0, unlocked, days }, { headers: { "cache-control": "no-store" } });
+    return Response.json({ configured: false, users: 0, unlocked, days, feedback: [] }, { headers: { "cache-control": "no-store" } });
   }
 
   const [{ count: users, error: uErr }, rows] = await Promise.all([sb.from("users").select("*", { count: "exact", head: true }), allResponses(sb)]);
@@ -42,8 +43,19 @@ export async function POST(req: Request) {
     return { day: d.day, stats, lines };
   });
 
+  // feedback after days 1, 3, 7, 14: average stars, how they spread, and the latest comments.
+  // If the feedback table hasn't been created yet, this stays empty rather than failing the page.
+  const { data: fb } = await sb.from("feedback").select("after_day, stars, comment, lang, created_at").order("id", { ascending: false }).limit(5000);
+  const feedback = FEEDBACK_DAYS.map((d) => {
+    const mine = (fb ?? []).filter((r) => r.after_day === d);
+    const dist = [1, 2, 3, 4, 5].map((n) => mine.filter((r) => r.stars === n).length);
+    const avg = mine.length ? mine.reduce((a, r) => a + r.stars, 0) / mine.length : 0;
+    const comments = mine.filter((r) => r.comment).slice(0, 40).map((r) => ({ stars: r.stars, comment: r.comment as string, lang: r.lang as string }));
+    return { day: d, count: mine.length, avg: Math.round(avg * 10) / 10, dist, comments };
+  });
+
   return Response.json(
-    { configured: true, users: users ?? 0, unlocked, days },
+    { configured: true, users: users ?? 0, unlocked, days, feedback },
     { headers: { "cache-control": "no-store" } },
   );
 }

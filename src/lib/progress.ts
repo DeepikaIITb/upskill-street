@@ -1,6 +1,7 @@
 "use client";
 
 import { COURSE, getDay, TOTAL_DAYS } from "./course";
+import { FEEDBACK_DAYS } from "./feedback";
 import { computeStreak, learningIndex, unlockedDay } from "./schedule";
 
 /**
@@ -31,13 +32,15 @@ export type Profile = {
 type Store = {
   profile?: Profile;
   done: Record<number, DayResult>;
-  queue: { kind: "join" | "respond"; body: unknown }[];
+  queue: { kind: "join" | "respond" | "feedback"; body: unknown }[];
   visit: { started: number; last: number; completed: number[] };
   /** daily missions ticked off: day -> when (stays on this phone) */
   missions: Record<number, string>;
+  /** feedback after days 1, 3, 7, 14: given (stars) or skipped, so it's asked only once */
+  feedback: Record<number, { stars: number; comment?: string; at: string } | { skipped: true; at: string }>;
 };
 
-const empty = (): Store => ({ done: {}, queue: [], visit: { started: 0, last: 0, completed: [] }, missions: {} });
+const empty = (): Store => ({ done: {}, queue: [], visit: { started: 0, last: 0, completed: [] }, missions: {}, feedback: {} });
 
 export function load(): Store {
   if (typeof window === "undefined") return empty();
@@ -100,6 +103,39 @@ export function recordResult(r: Omit<DayResult, "on" | "at">) {
   }
   save(s);
   void flushQueue();
+}
+
+/**
+ * The checkpoint whose feedback is still owed (done, never answered or skipped), or null.
+ * Without `day`: the most recent one, so someone on Day 6 is asked about Day 3, not Day 1.
+ */
+export function feedbackDue(s: Store = load(), day?: number): number | null {
+  const days = day === undefined ? [...FEEDBACK_DAYS].reverse() : FEEDBACK_DAYS.filter((d) => d === day);
+  return days.find((d) => s.done[d] && !s.feedback[d]) ?? null;
+}
+
+/** answering (or skipping) one checkpoint closes any older unanswered ones, so we never ask about stale days */
+function closeOlder(s: Store, day: number, at: string) {
+  for (const d of FEEDBACK_DAYS) if (d < day && s.done[d] && !s.feedback[d]) s.feedback[d] = { skipped: true, at };
+}
+
+export function saveFeedback(day: number, stars: number, comment: string, lang: "en" | "hi") {
+  const s = load();
+  const text = comment.trim().slice(0, 1000);
+  const at = new Date().toISOString();
+  s.feedback[day] = { stars, comment: text || undefined, at };
+  closeOlder(s, day, at);
+  if (s.profile) s.queue.push({ kind: "feedback", body: { device_id: s.profile.deviceId, after_day: day, stars, comment: text || null, lang } });
+  save(s);
+  void flushQueue();
+}
+
+export function skipFeedback(day: number) {
+  const s = load();
+  const at = new Date().toISOString();
+  s.feedback[day] = { skipped: true, at };
+  closeOlder(s, day, at);
+  save(s);
 }
 
 /** Tick (or untick) a day's real-world mission. */
@@ -166,7 +202,7 @@ export async function flushQueue() {
     let s = load();
     while (s.queue.length) {
       const item = s.queue[0];
-      const res = await fetch(item.kind === "join" ? "/api/join" : "/api/respond", {
+      const res = await fetch(`/api/${item.kind}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(item.body),

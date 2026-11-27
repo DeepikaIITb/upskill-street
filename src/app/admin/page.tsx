@@ -9,7 +9,62 @@ import { istLabel, unlockTime } from "@/lib/schedule";
 import type { DayStats } from "@/lib/stats";
 
 type AdminDay = { day: number; stats: DayStats; lines?: string[] };
-type AdminData = { configured?: boolean; users: number; unlocked: number; days: AdminDay[] };
+type FeedbackDay = { day: number; count: number; avg: number; dist: number[]; comments: { stars: number; comment: string; lang: string }[] };
+type AdminData = { configured?: boolean; users: number; unlocked: number; days: AdminDay[]; feedback?: FeedbackDay[] };
+
+/** Star ratings and comments people left after Day 1, 3, 7 and 14. */
+function FeedbackPanel({ items }: { items: FeedbackDay[] }) {
+  const [open, setOpen] = useState(items[0]?.day ?? 1);
+  const cur = items.find((f) => f.day === open);
+  return (
+    <section>
+      <Label>Feedback after Day 1, 3, 7 and 14</Label>
+      <div className="mt-3 grid grid-cols-4 gap-2">
+        {items.map((f) => (
+          <button
+            key={f.day}
+            type="button"
+            onClick={() => setOpen(f.day)}
+            aria-pressed={open === f.day}
+            className={`rounded-2xl border-2 px-2 py-2.5 text-center ${open === f.day ? "border-slate bg-paper" : "border-line"}`}
+          >
+            <span className="label block text-[0.58rem] text-muted">Day {f.day}</span>
+            <span className="headline block text-[1.5rem] text-coral-ink">{f.count ? f.avg.toFixed(1) : "–"}</span>
+            <span className="block text-[0.72rem] text-muted">
+              {f.count} {f.count === 1 ? "rating" : "ratings"}
+            </span>
+          </button>
+        ))}
+      </div>
+      {cur && cur.count > 0 && (
+        <div className="mt-4">
+          <ol className="flex flex-col gap-1">
+            {[5, 4, 3, 2, 1].map((n) => (
+              <li key={n} className="grid grid-cols-[3rem_1fr_2.5rem] items-center gap-2 text-sm">
+                <span className="text-coral">{"★".repeat(n)}</span>
+                <span className="h-3 overflow-hidden rounded-full bg-slate/15">
+                  <span className="block h-full rounded-full bg-coral" style={{ width: `${pct(cur.dist[n - 1], cur.count)}%` }} />
+                </span>
+                <span className="text-right font-mono text-slate">{cur.dist[n - 1]}</span>
+              </li>
+            ))}
+          </ol>
+          {cur.comments.length > 0 && (
+            <ul className="mt-4 flex flex-col gap-2">
+              {cur.comments.map((c, i) => (
+                <li key={i} lang={c.lang} className="rounded-2xl border-2 border-line px-3.5 py-2.5 text-[0.95rem] leading-snug text-slate">
+                  <span className="mr-1.5 text-coral">{"★".repeat(c.stars)}</span>
+                  {c.comment}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+      {cur && cur.count === 0 && <p className="mt-3 text-sm text-muted">No feedback for Day {cur.day} yet.</p>}
+    </section>
+  );
+}
 
 const KEY = "us:admin";
 const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
@@ -153,6 +208,8 @@ function Dashboard({ data, onRefresh, busy }: { data: AdminData; onRefresh: () =
         <Stat n={day1} label="Did Day 1" />
         <Stat n={data.unlocked} label={`Day open / ${TOTAL_DAYS}`} />
       </div>
+
+      {data.feedback && data.feedback.length > 0 && <FeedbackPanel items={data.feedback} />}
 
       {/* drop-off */}
       <section>
