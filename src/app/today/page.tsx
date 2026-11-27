@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Tilt } from "@/components/Depth";
 import { FizzSays } from "@/components/Fizz";
+import { LangSheet } from "@/components/Lang";
 import { Mission } from "@/components/Mission";
 import { Stage } from "@/components/Model";
 import { Accent, Badge, ButtonLink, Screen, TopBar } from "@/components/ui";
@@ -114,7 +115,7 @@ export default function Today() {
     <Screen stage={stage}>
       <TopBar
         right={
-          <Link href="/progress" className="label inline-flex min-h-11 items-center px-1 text-muted underline decoration-coral underline-offset-4">
+          <Link href="/progress" className="label inline-flex min-h-11 items-center px-1 whitespace-nowrap text-muted max-[420px]:px-0 max-[420px]:tracking-[0.1em]! underline decoration-coral underline-offset-4">
             My street
           </Link>
         }
@@ -156,7 +157,7 @@ export default function Today() {
         </div>
         {next && !restingThisVisit && cta && !cta.ghost && (
           <ul className="mt-3 flex flex-wrap gap-2" aria-label="Today's lesson includes">
-            {getDay(next)?.tech && <li className="rounded-full border-2 border-[#F08A6B]/50 bg-[#1B232C] px-3 py-0.5 font-mono text-[0.75rem] font-bold text-[#F08A6B]">⚙ 1 tech word</li>}
+            {getDay(next)?.tech && <li className="rounded-full border-2 border-[#F08A6B]/50 bg-[#1B232C] px-3 py-0.5 font-mono text-[0.75rem] font-bold text-[#F08A6B]">⚙ Word of the day</li>}
             {getDay(next)?.target && (
               <li className="rounded-full border-2 border-slate px-3 py-0.5 text-[0.8rem] font-semibold text-slate">🎯 {getDay(next)!.target!.minutes}-min mission</li>
             )}
@@ -170,6 +171,8 @@ export default function Today() {
       <FizzSays className="mt-auto" width={130} mood={finished || status.doneToday ? "happy" : "idle"}>
         {fizz}
       </FizzSays>
+
+      <LangSheet />
 
       {cta && (
         <ButtonLink href={cta.href} variant={cta.ghost ? "ghost" : "primary"} className="mt-5 shrink-0">

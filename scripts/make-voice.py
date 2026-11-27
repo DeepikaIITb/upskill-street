@@ -76,9 +76,10 @@ def slides(course):
         for k, c in enumerate(d["cards"], start=1):
             yield f"d{n}-{k}", join_sentences(c["heading"], c["body"])
         if d.get("tech"):
-            # "Under the hood" slide comes right after the cards (must match script() in Know.tsx)
+            # "Word of the day" slide comes right after the cards (must match script() in Know.tsx)
             k = len(d["cards"]) + 1
-            yield f"d{n}-{k}", join_sentences("Under the hood", d["tech"]["term"], d["tech"]["body"])
+            t = d["tech"]
+            yield f"d{n}-{k}", join_sentences("Word of the day", t["term"], f"That means: {t['full']}", t["body"])
     yield "end", END_LINE
 
 
@@ -259,7 +260,8 @@ def record(lang, course, k):
         lead = (len(fx) + len(gap)) / SR
         audio = np.concatenate([fx, gap, voice, np.zeros(int(0.1 * SR))])
         to_mp3(audio, mp3)
-        clips[key] = {"text": text, "dur": round(len(audio) / SR, 2), "env": loudness(voice, lead)}
+        # lead = when the voice starts (after the sound effect); the app's transcript keys off it
+        clips[key] = {"text": text, "dur": round(len(audio) / SR, 2), "lead": round(lead, 3), "env": loudness(voice, lead)}
         if say != text:
             clips[key]["said"] = say
         print(f"  [{lang}] recorded", key, f"{clips[key]['dur']}s")

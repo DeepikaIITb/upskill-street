@@ -72,7 +72,11 @@ python scripts/make-voice.py
 
 The first run downloads the voice model (about 120 MB, kept out of GitHub). After that it only re-records slides whose text changed. Then commit the new files in `public/audio/`. Slides containing `TODO` are skipped.
 
-**Hindi.** Fizz can also narrate in Hindi. In the story player, the **EN / हिं** button switches the voice, and the app remembers the choice. Phones set to Hindi start in Hindi. The on-screen text stays English.
+**Hindi.** Fizz can narrate in English or Hindi. People choose one when they join. Anyone who joined before this existed is asked once, on the Today screen. The round **EN / हिं** button in the top bar switches the language on every screen. The card text stays English.
+
+**Transcript.** While Fizz talks, a caption bar under the story shows the words in the chosen language, and they light up as they're spoken. The **CC** button turns it on or off, and the app remembers that choice.
+
+**Word of the day.** The narration says the word, then "That means: …", then the explanation. Tapping the word on the result screen, or in "Your AI dictionary" on My street, opens the full explanation with a ▶ Listen button. In Hindi mode the explanation appears in Hindi too.
 
 The Hindi lines live in `content/voice-hi.json`, one entry per slide, and record into `public/audio/hi/`. Each entry has:
 - `en`: the exact English the line translates.

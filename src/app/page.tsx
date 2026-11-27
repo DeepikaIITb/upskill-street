@@ -5,10 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { Chip, Orbit } from "@/components/Depth";
 import { Fizz } from "@/components/Fizz";
 import { Stage, Still } from "@/components/Model";
+import { LangChoice, LangToggle } from "@/components/Lang";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Accent, Badge, Button, Headline, Logo, QuoteBand, Screen } from "@/components/ui";
 import { COURSE } from "@/lib/course";
 import { createProfile, load } from "@/lib/progress";
+import { getVoiceLang, setVoiceLang, type VoiceLang } from "@/lib/voice";
 
 // the real tech terms from the course, scrolling past like a street sign
 const TERMS = COURSE.days.flatMap((d) => (d.tech ? [d.tech.term] : []));
@@ -22,12 +24,16 @@ export default function Welcome() {
   const [flat, setFlat] = useState("");
   const [ready, setReady] = useState(false);
   const [sheet, setSheet] = useState(false);
+  const [lang, setLang] = useState<VoiceLang | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
 
   // already joined on this phone? straight to Today
   useEffect(() => {
     if (load().profile) router.replace("/today");
-    else setReady(true);
+    else {
+      setLang(getVoiceLang());
+      setReady(true);
+    }
   }, [router]);
 
   useEffect(() => {
@@ -36,7 +42,8 @@ export default function Welcome() {
 
   function start(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim() || !lang) return;
+    setVoiceLang(lang);
     createProfile(name, flat);
     router.push("/today");
   }
@@ -60,6 +67,7 @@ export default function Welcome() {
       <header className="flex shrink-0 items-start justify-between">
         <div className="flex items-center gap-1">
           <Logo href="/" />
+          <LangToggle />
           <ThemeToggle />
         </div>
         <Badge value="3" label="Min daily" size={84} className="stamp-in mt-1" />
@@ -135,7 +143,9 @@ export default function Welcome() {
                 <input maxLength={12} value={flat} onChange={(e) => setFlat(e.target.value)} placeholder="B-402" className={input} />
               </label>
             </div>
-            <Button type="submit" className="mt-5" disabled={!name.trim()}>
+            <p className="label mt-5 mb-2 text-[0.65rem] text-muted">Fizz speaks in</p>
+            <LangChoice value={lang} onChange={setLang} />
+            <Button type="submit" className="mt-5" disabled={!name.trim() || !lang}>
               Let&apos;s go
             </Button>
           </form>

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Confetti } from "@/components/Confetti";
 import { FizzSays } from "@/components/Fizz";
 import { Still } from "@/components/Model";
+import { WordSheet } from "@/components/WordSheet";
 import { Mission } from "@/components/Mission";
 import { Accent, Badge, Button, ButtonLink, Headline, Label } from "@/components/ui";
 import { TOTAL_DAYS, type Day } from "@/lib/course";
@@ -214,6 +215,7 @@ export function See({
   onPreviewAgain?: () => void;
 }) {
   const s = useDayStats(day.day);
+  const [word, setWord] = useState(false);
   const mood = correct === false ? "oops" : "happy";
   const status = getStatus();
   const canDoMore = !revisit && status.next && !status.restingThisVisit;
@@ -273,16 +275,22 @@ export function See({
         </div>
 
         {day.tech && (
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-slate bg-[#1B232C] px-3.5 py-2.5 text-[#F1E6D0] shadow-stamp">
+          <button
+            type="button"
+            onClick={() => setWord(true)}
+            className="squish flex items-center gap-3 rounded-2xl border-2 border-slate bg-[#1B232C] px-3.5 py-2.5 text-left text-[#F1E6D0] shadow-stamp"
+          >
             <Still name="chip" size={44} tone="dark" className="-my-1.5" />
-            <p className="min-w-0 text-[0.9rem] leading-tight">
-              <span className="label block text-[0.56rem] opacity-70">Tech word unlocked</span>
+            <span className="min-w-0 flex-1 text-[0.9rem] leading-tight">
+              <span className="label block text-[0.56rem] opacity-70">Word of the day unlocked</span>
               <span className="font-mono font-bold text-[#F08A6B]">{day.tech.term}</span> <span className="opacity-85">· {day.tech.full}</span>
-            </p>
-          </div>
+            </span>
+            <span className="label shrink-0 rounded-full bg-[#F08A6B] px-2.5 py-1 text-[0.56rem] text-[#1B232C]">Explain ›</span>
+          </button>
         )}
 
         {!preview && day.target && <Mission day={day} compact />}
+        {word && day.tech && <WordSheet day={day} onClose={() => setWord(false)} />}
       </div>
 
       <FizzSays className="mt-auto pt-1" width={64} mood={mood}>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { LangToggle } from "./Lang";
 import { ThemeToggle } from "./ThemeToggle";
 
 /**
@@ -26,7 +27,7 @@ export function Screen({ children, className = "", stage }: { children: ReactNod
 
 export function Logo({ href = "/today" }: { href?: string }) {
   return (
-    <Link href={href} className="label inline-flex min-h-11 items-center gap-2 text-slate">
+    <Link href={href} className="label inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-slate max-[420px]:gap-1.5 max-[420px]:tracking-[0.1em]!">
       <span aria-hidden className="text-coral text-base leading-none">◆</span>
       Upskill Street
     </Link>
@@ -35,10 +36,11 @@ export function Logo({ href = "/today" }: { href?: string }) {
 
 export function TopBar({ right }: { right?: ReactNode }) {
   return (
-    <header className="mb-3 flex shrink-0 items-center justify-between gap-2">
+    <header className="mb-3 flex shrink-0 items-center justify-between gap-1.5">
       <Logo />
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5">
         {right}
+        <LangToggle />
         <ThemeToggle />
       </div>
     </header>

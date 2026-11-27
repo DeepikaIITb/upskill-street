@@ -6,40 +6,38 @@ import { useEffect, useState } from "react";
 import { FizzSays } from "@/components/Fizz";
 import { Model, Stage } from "@/components/Model";
 import { Accent, Badge, Headline, Label, Screen, TopBar } from "@/components/ui";
-import { BADGES, COURSE, getDay, isGraded, TOTAL_DAYS, type Tech } from "@/lib/course";
+import { BADGES, COURSE, getDay, isGraded, TOTAL_DAYS, type Day } from "@/lib/course";
 import { shareBadge } from "@/lib/badgeImage";
 import { useStore } from "@/lib/useStore";
+import { WordSheet } from "@/components/WordSheet";
 
 type TileState = "done" | "next" | "missed" | "locked";
 
-/** A tech word as a 3D card: tap to flip between the word and what it means. Locked until that day is done. */
-function WordCard({ tech, day, unlocked }: { tech: Tech; day: number; unlocked: boolean }) {
-  const [flipped, setFlipped] = useState(false);
+/** A word of the day as a card; tap it for the full explanation (and Fizz saying it). Locked until that day is done. */
+function WordCard({ day, unlocked, onOpen }: { day: Day; unlocked: boolean; onOpen: () => void }) {
+  const tech = day.tech!;
   if (!unlocked)
     return (
       <li className="grid h-20 place-items-center rounded-2xl border-2 border-dashed border-line text-center">
         <span className="label text-[0.58rem] text-muted">
-          Day {day}
+          Day {day.day}
           <span className="mt-0.5 block font-mono text-base tracking-[0.3em] text-muted/60">???</span>
         </span>
       </li>
     );
   return (
-    <li className="h-20 [perspective:700px]">
+    <li className="h-20">
       <button
         type="button"
-        onClick={() => setFlipped((f) => !f)}
-        aria-label={`${tech.term}: ${tech.full}. ${flipped ? tech.body : "Tap to see what it means."}`}
-        className="relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d]"
-        style={{ transform: flipped ? "rotateY(180deg)" : undefined }}
+        onClick={onOpen}
+        aria-label={`${tech.term}: ${tech.full}. Tap for the full explanation.`}
+        className="squish flex h-full w-full flex-col justify-between rounded-2xl border-2 border-slate bg-[#1B232C] p-2.5 text-left shadow-stamp"
       >
-        <span className="absolute inset-0 flex flex-col justify-between rounded-2xl border-2 border-slate bg-[#1B232C] p-2.5 text-left shadow-stamp [backface-visibility:hidden]">
-          <span className="label text-[0.52rem] text-[#F1E6D0]/60">Day {day}</span>
-          <span className={`font-mono leading-tight font-bold text-[#F08A6B] ${tech.term.length > 11 ? "text-[0.68rem]" : "text-[0.8rem]"}`}>{tech.term}</span>
+        <span className="label flex w-full justify-between text-[0.52rem] text-[#F1E6D0]/60">
+          Day {day.day}
+          <span aria-hidden className="text-[0.8rem] text-[#F08A6B]">›</span>
         </span>
-        <span className="absolute inset-0 flex items-center rounded-2xl border-2 border-slate bg-paper p-2.5 text-left shadow-stamp [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <span className="font-serif text-[0.82rem] leading-tight font-bold text-slate italic">{tech.full}</span>
-        </span>
+        <span className={`font-mono leading-tight font-bold text-[#F08A6B] ${tech.term.length > 11 ? "text-[0.68rem]" : "text-[0.8rem]"}`}>{tech.term}</span>
       </button>
     </li>
   );
@@ -103,6 +101,7 @@ function BadgeChip({ spec, earned, daysLeft, name }: { spec: (typeof BADGES)[num
 export default function Progress() {
   const router = useRouter();
   const snap = useStore();
+  const [openWord, setOpenWord] = useState<number | null>(null);
 
   useEffect(() => {
     if (snap && !snap.store.profile) router.replace("/");
@@ -150,7 +149,7 @@ export default function Progress() {
     <Screen stage={stage}>
       <TopBar
         right={
-          <Link href="/today" className="label inline-flex min-h-11 items-center px-1 text-muted underline decoration-coral underline-offset-4">
+          <Link href="/today" className="label inline-flex min-h-11 items-center px-1 whitespace-nowrap text-muted max-[420px]:px-0 max-[420px]:tracking-[0.1em]! underline decoration-coral underline-offset-4">
             Today
           </Link>
         }
@@ -206,12 +205,12 @@ export default function Progress() {
         <div className="flex items-baseline justify-between">
           <Label>Your AI dictionary</Label>
           <span className="font-mono text-xs text-muted">
-            {words.filter((d) => store.done[d.day]).length}/{words.length} · tap to flip
+            {words.filter((d) => store.done[d.day]).length}/{words.length} · tap to learn
           </span>
         </div>
         <ul className="mt-2 grid grid-cols-3 gap-2">
           {words.map((d) => (
-            <WordCard key={d.day} tech={d.tech!} day={d.day} unlocked={!!store.done[d.day]} />
+            <WordCard key={d.day} day={d} unlocked={!!store.done[d.day]} onOpen={() => setOpenWord(d.day)} />
           ))}
         </ul>
       </section>
@@ -226,6 +225,7 @@ export default function Progress() {
       <FizzSays className="pt-2" width={120} mood={status.streak.count >= 3 ? "happy" : "idle"}>
         {fizzLine}
       </FizzSays>
+      {openWord && getDay(openWord)?.tech && <WordSheet day={getDay(openWord)!} onClose={() => setOpenWord(null)} />}
     </Screen>
   );
 }

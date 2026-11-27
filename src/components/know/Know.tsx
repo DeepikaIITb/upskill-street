@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Fizz } from "@/components/Fizz";
 import { Cube, Sphere } from "@/components/Depth";
 import type { Card, Tech } from "@/lib/course";
-import { clipUrl, joinSentences, loadVoice, mouthAt, setSoundPref, setVoiceLangPref, soundPref, VOICE_LANGS, voiceLangPref, type VoiceLang, type VoiceManifest } from "@/lib/voice";
+import { captionsPref, clipUrl, joinSentences, loadVoice, mouthAt, setCaptionsPref, setSoundPref, soundPref, techScript, useVoiceLang, type Clip, type VoiceManifest } from "@/lib/voice";
 
 // fixed colours (not theme-driven) so the story looks the same in light and dark
 const STYLES = [
@@ -16,7 +16,7 @@ const STYLES = [
 
 type Slide = { kind: "cover" } | { kind: "card"; card: Card; n: number } | { kind: "tech"; tech: Tech } | { kind: "end" };
 
-// the "Under the hood" slide: a dark terminal look, same in light and dark mode
+// the "Word of the day" slide: a dark terminal look, same in light and dark mode
 const TECH_STYLE = { bg: "#1B232C", ink: "#F1E6D0", accent: "#F08A6B", shape: "#2F3E4C" };
 
 /** reading time: short slides go quicker, long ones linger */
@@ -31,7 +31,7 @@ function duration(s: Slide) {
 function script(s: Slide, day: number, title: string) {
   if (s.kind === "cover") return joinSentences(`Day ${day}`, title);
   if (s.kind === "card") return joinSentences(s.card.heading, s.card.body);
-  if (s.kind === "tech") return joinSentences("Under the hood", s.tech.term, s.tech.body);
+  if (s.kind === "tech") return techScript(s.tech);
   return "That's the idea. Your turn! Tap the button below.";
 }
 
@@ -60,8 +60,10 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
 
   // narration: one <audio> element, pre-recorded clip per slide
   const [voice, setVoice] = useState<VoiceManifest | null>(null);
-  const [lang, setLang] = useState<VoiceLang | null>(null); // read from the phone after mount
+  const [chosen] = useVoiceLang(); // the app-wide language setting (top bar)
+  const lang = chosen ?? "en";
   const [sound, setSound] = useState(true);
+  const [cc, setCc] = useState(true); // transcript under the story
   const [speaking, setSpeaking] = useState(false);
   const [needsTap, setNeedsTap] = useState(false); // phone blocked sound until the page is tapped
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -92,7 +94,7 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
     setSound(soundPref());
-    setLang(voiceLangPref());
+    setCc(captionsPref());
     const a = new Audio();
     a.preload = "auto";
     a.onplaying = () => setSpeaking(true);
@@ -121,8 +123,8 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
 
   // this language's clips (switching drops the old ones first, so a Hindi clip never runs on English timing)
   useEffect(() => {
-    if (!lang) return;
     let live = true;
+    audio.current?.pause();
     setVoice(null);
     loadVoice(lang).then((v) => live && setVoice(v));
     return () => {
@@ -150,7 +152,7 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
       a.pause();
       return;
     }
-    a.src = clipUrl(lang ?? "en", key);
+    a.src = clipUrl(lang, key);
     a.currentTime = 0;
     if (!paused || isLast) play();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -191,15 +193,9 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
     return () => cancelAnimationFrame(raf);
   }, [speaking, clip, voice]);
 
-  const switchLang = () => {
-    const next: VoiceLang = lang === "hi" ? "en" : "hi";
-    audio.current?.pause();
-    setLang(next);
-    setVoiceLangPref(next);
-    if (!sound) {
-      setSound(true); // picking a voice means they want to hear it
-      setSoundPref(true);
-    }
+  const toggleCc = () => {
+    setCc(!cc);
+    setCaptionsPref(!cc);
   };
 
   const toggleSound = () => {
@@ -315,7 +311,7 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
           {s.kind === "cover" && (
             <>
               <span className="label pop-in self-start rounded-full border-2 px-3 py-1 text-[0.7rem]" style={{ borderColor: st.ink }}>
-                Day {day} · {cardCount} ideas{tech ? " + 1 tech bit" : ""}
+                Day {day} · {cardCount} ideas{tech ? " + word of the day" : ""}
               </span>
               <h2 className="headline mt-4 text-[2.3rem] leading-[1.02]">
                 <Words text={title} />
@@ -355,17 +351,17 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
             <>
               <div className="flex items-center justify-between">
                 <span className="label pop-in rounded-full px-3 py-1 text-[0.66rem]" style={{ background: st.accent, color: "#1B232C" }}>
-                  ⚙ Under the hood
+                  ⚙ Word of the day
                 </span>
                 <span className="pop-in" style={{ animationDelay: "0.15s" }}>
                   <Fizz width={70} talking={speaking} />
                 </span>
               </div>
-              <p className="label mt-3 text-[0.62rem] opacity-70">Tech word of the day</p>
+              <p className="label mt-3 text-[0.62rem] opacity-70">Tech word · in simple words</p>
               <h2 className="mt-1 font-mono text-[1.85rem] leading-[1.05] font-bold" style={{ color: st.accent }}>
                 <span className="caret">{s.tech.term}</span>
               </h2>
-              <p className="fade-late font-serif text-[1.05rem] italic opacity-85">{s.tech.full}</p>
+              <p className="fade-late font-serif text-[1.05rem] italic opacity-85">= {s.tech.full}</p>
               <p className="fade-late mt-3 text-[1rem] leading-snug font-medium">{s.tech.body}</p>
               {s.tech.example && (
                 <pre
@@ -401,14 +397,16 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
         )}
       </div>
 
+      {/* transcript: what Fizz is saying right now, in the chosen language, words lighting up as they're spoken */}
+      {cc && narrating && clip && (
+        <Transcript key={`${lang}-${key}`} clip={clip} lang={lang} at={(t * (clip.dur * 1000 + AFTER_LINE)) / 1000} />
+      )}
+
       {/* visible controls, like a video player */}
       <div className="mt-2 flex shrink-0 items-center justify-center gap-3">
-        {lang ? (
-          <CtrlButton
-            label={`Fizz speaks ${VOICE_LANGS[lang].name}. Switch to ${VOICE_LANGS[lang === "hi" ? "en" : "hi"].name}`}
-            onClick={switchLang}
-          >
-            <span className={`font-mono font-bold ${lang === "hi" ? "text-[0.95rem]" : "text-[0.8rem]"}`}>{VOICE_LANGS[lang].short}</span>
+        {voice ? (
+          <CtrlButton label={cc ? "Hide the transcript" : "Show the transcript"} onClick={toggleCc} pressed={cc}>
+            <span className={`rounded-[5px] border-2 border-current px-[3px] font-mono text-[0.62rem] leading-[1.15] font-bold ${cc ? "" : "opacity-40"}`}>CC</span>
           </CtrlButton>
         ) : (
           <span className="w-11" aria-hidden />
@@ -431,6 +429,60 @@ export function StoryPlayer({ day, title, cards, tech, onEnd }: { day: number; t
         )}
       </div>
     </section>
+  );
+}
+
+/** split narration into caption-sized lines: sentences, with long ones broken at commas */
+function captionLines(text: string): string[] {
+  const out: string[] = [];
+  for (const sentence of text.split(/(?<=[.!?:।])\s+/)) {
+    if (sentence.length <= 90) {
+      if (sentence.trim()) out.push(sentence.trim());
+      continue;
+    }
+    let line = "";
+    for (const part of sentence.split(/(?<=,)\s+/)) {
+      if (line && line.length + part.length > 80) {
+        out.push(line);
+        line = part;
+      } else line = line ? `${line} ${part}` : part;
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+
+/**
+ * Live transcript. There are no word timestamps, so it spreads the clip's speaking time over the
+ * text by length (the recordings keep a steady pace, so this stays close), with a small pause per line.
+ */
+function Transcript({ clip, lang, at }: { clip: Clip; lang: string; at: number }) {
+  const lines = useMemo(() => captionLines(clip.said ?? clip.text), [clip]);
+  const PAUSE = 8; // a line break "costs" about this many characters of time
+  const weights = lines.map((l) => l.length + PAUSE);
+  const total = weights.reduce((a, b) => a + b, 0);
+  const lead = clip.lead ?? 0.3;
+  const p = Math.max(0, Math.min(1, (at - lead) / Math.max(0.5, clip.dur - lead - 0.1)));
+  let pos = p * total;
+  let n = 0;
+  while (n < lines.length - 1 && pos > weights[n]) pos -= weights[n++];
+  const words = lines[n].split(" ");
+  const done = at < lead ? 0 : Math.min(1, pos / lines[n].length) * lines[n].length;
+  let count = 0;
+  return (
+    <div className="mt-2 flex min-h-[3.6rem] shrink-0 items-center rounded-2xl bg-navy px-4 py-2 text-center text-[#F1E6D0] shadow-stamp" aria-hidden>
+      <p lang={lang} className={`w-full leading-snug font-medium ${lang === "hi" ? "text-[1.02rem]" : "text-[0.95rem]"}`}>
+        {words.map((w, k) => {
+          const spoken = count <= done;
+          count += w.length + 1;
+          return (
+            <span key={k} className="transition-opacity duration-150" style={{ opacity: spoken ? 1 : 0.42 }}>
+              {w}{" "}
+            </span>
+          );
+        })}
+      </p>
+    </div>
   );
 }
 
