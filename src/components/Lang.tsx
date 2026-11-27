@@ -14,10 +14,26 @@ export function LangToggle() {
     <button
       type="button"
       onClick={() => setVoiceLang(other)}
-      aria-label={`Fizz speaks ${VOICE_LANGS[now].name}. Switch to ${VOICE_LANGS[other].name}`}
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-line font-mono font-bold text-slate transition-transform active:scale-90"
+      aria-label={`Language: ${VOICE_LANGS[now].name}. Switch to ${VOICE_LANGS[other].name}`}
+      title={now === "hi" ? "Switch to English" : "हिंदी में बदलें"}
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-line font-mono font-bold text-slate transition-transform active:scale-90 sm:flex sm:w-auto sm:gap-0.5 sm:p-1"
     >
-      {ready && <span className={now === "hi" ? "text-[0.95rem]" : "text-[0.78rem]"}>{VOICE_LANGS[now].short}</span>}
+      {ready && (
+        <>
+          {/* phones: just the current language, the top bar has no room */}
+          <span className={`sm:hidden ${now === "hi" ? "text-[0.95rem]" : "text-[0.78rem]"}`}>{VOICE_LANGS[now].short}</span>
+          {/* wider screens: both options, the current one filled in, so it's obviously the language switch */}
+          {(["en", "hi"] as const).map((l) => (
+            <span
+              key={l}
+              aria-hidden
+              className={`hidden h-full items-center rounded-full px-2.5 sm:flex ${l === "hi" ? "text-[0.9rem]" : "text-[0.75rem]"} ${l === now ? "bg-slate text-beige" : "text-muted"}`}
+            >
+              {l === "hi" ? "हिंदी" : "EN"}
+            </span>
+          ))}
+        </>
+      )}
     </button>
   );
 }
