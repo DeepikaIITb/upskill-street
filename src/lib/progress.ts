@@ -25,7 +25,6 @@ export type DayResult = {
 export type Profile = {
   deviceId: string;
   firstName: string;
-  flat?: string;
   joinedAt: string;
 };
 
@@ -62,16 +61,15 @@ function randomId() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export function createProfile(firstName: string, flat?: string): Profile {
+export function createProfile(firstName: string): Profile {
   const s = load();
   const profile: Profile = {
     deviceId: s.profile?.deviceId ?? randomId(),
     firstName: firstName.trim(),
-    flat: flat?.trim() || undefined,
     joinedAt: new Date().toISOString(),
   };
   s.profile = profile;
-  s.queue.push({ kind: "join", body: { device_id: profile.deviceId, first_name: profile.firstName, flat: profile.flat ?? null } });
+  s.queue.push({ kind: "join", body: { device_id: profile.deviceId, first_name: profile.firstName } });
   save(s);
   void flushQueue();
   return profile;

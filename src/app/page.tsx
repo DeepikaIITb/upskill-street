@@ -17,7 +17,6 @@ const input =
 export default function Welcome() {
   const router = useRouter();
   const [name, setName] = useState("");
-  const [flat, setFlat] = useState("");
   const [ready, setReady] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [lang, setLang] = useState<VoiceLang | null>(null);
@@ -40,7 +39,7 @@ export default function Welcome() {
     e.preventDefault();
     if (!name.trim() || !lang) return;
     setVoiceLang(lang);
-    createProfile(name, flat);
+    createProfile(name);
     router.push("/today");
   }
 
@@ -98,16 +97,10 @@ export default function Welcome() {
               Hi! What should Fizz <Accent>call you?</Accent>
             </h2>
             <p className="mt-1 text-sm text-muted">No passwords, no sign-up. That&apos;s it.</p>
-            <div className="mt-4 grid grid-cols-[1fr_7rem] gap-2.5">
-              <label className="label text-[0.65rem] text-muted">
-                First name
-                <input ref={nameRef} required autoComplete="given-name" maxLength={30} value={name} onChange={(e) => setName(e.target.value)} placeholder="Riya" className={input} />
-              </label>
-              <label className="label text-[0.65rem] text-muted">
-                Flat (optional)
-                <input maxLength={12} value={flat} onChange={(e) => setFlat(e.target.value)} placeholder="B-402" className={input} />
-              </label>
-            </div>
+            <label className="label mt-4 block text-[0.65rem] text-muted">
+              First name
+              <input ref={nameRef} required autoComplete="given-name" maxLength={30} value={name} onChange={(e) => setName(e.target.value)} placeholder="Riya" className={input} />
+            </label>
             <p className="label mt-5 mb-2 text-[0.65rem] text-muted">Fizz speaks in</p>
             <LangChoice value={lang} onChange={setLang} />
             <Button type="submit" className="mt-5" disabled={!name.trim() || !lang}>

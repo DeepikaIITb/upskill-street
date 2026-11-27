@@ -150,7 +150,7 @@ Vercel → your project → **Settings** → **Environment Variables** → edit 
 
 ## Privacy
 
-- Stored per person: first name, optional flat number, a random device ID, and their answers. No phone numbers, emails or passwords.
+- Stored per person: first name, a random device ID, and their answers. No phone numbers, emails or passwords.
 - The database is locked (row-level security on, no public access). Only the website's server can read or write, using the secret key.
 - If someone clears their browser data, they start fresh on that phone.
 
