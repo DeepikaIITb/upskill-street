@@ -43,3 +43,6 @@ next-env.d.ts
 
 # voice model downloaded by scripts/make-voice.py
 scripts/.voice-model/
+
+.vercel
+.env*
