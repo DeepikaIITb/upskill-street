@@ -346,9 +346,15 @@ export function See({
         </>
       ) : (
         <>
-          <ButtonLink href="/today" className="mt-4 shrink-0">
-            {canDoMore ? tr(`Next: Day ${status.next}`, `अगला: दिन ${status.next}`) : tr("See you tomorrow", "कल मिलते हैं")}
-          </ButtonLink>
+          {day.day === TOTAL_DAYS ? (
+            <ButtonLink href="/done" className="cta-nudge mt-4 shrink-0">
+              {tr("See what you learned →", "देखिए आपने क्या सीखा →")}
+            </ButtonLink>
+          ) : (
+            <ButtonLink href="/today" className="mt-4 shrink-0">
+              {canDoMore ? tr(`Next: Day ${status.next}`, `अगला: दिन ${status.next}`) : tr("See you tomorrow", "कल मिलते हैं")}
+            </ButtonLink>
+          )}
           <Link href="/progress" className="label mx-auto inline-flex min-h-11 shrink-0 items-center text-muted underline decoration-coral underline-offset-4">
             {tr("My street", "मेरी स्ट्रीट")}
           </Link>

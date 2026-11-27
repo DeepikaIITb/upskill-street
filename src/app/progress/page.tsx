@@ -10,6 +10,7 @@ import { BADGES, COURSE, getDay, isGraded, TOTAL_DAYS, type Day } from "@/lib/co
 import { shareBadge } from "@/lib/badgeImage";
 import { useStore } from "@/lib/useStore";
 import { WordSheet } from "@/components/WordSheet";
+import { SkillStrip } from "@/components/Skills";
 import { useT } from "@/lib/i18n";
 
 type TileState = "done" | "next" | "missed" | "locked";
@@ -205,6 +206,8 @@ export default function Progress() {
           </ol>
         ))}
       </section>
+
+      <SkillStrip done={store.done} className="mt-6 shrink-0" />
 
       <section className="mt-6 shrink-0" aria-label={t("Your AI dictionary", "आपकी AI डिक्शनरी")}>
         <div className="flex items-baseline justify-between">

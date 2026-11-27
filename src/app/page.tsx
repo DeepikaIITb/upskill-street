@@ -5,15 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { Chip, Orbit } from "@/components/Depth";
 import { Fizz } from "@/components/Fizz";
 import { Stage, Still } from "@/components/Model";
+import { SkillPromise } from "@/components/Skills";
 import { LangChoice, LangToggle } from "@/components/Lang";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Accent, Badge, Button, Headline, Logo, QuoteBand, Screen } from "@/components/ui";
-import { COURSE } from "@/lib/course";
 import { createProfile, load } from "@/lib/progress";
 import { getVoiceLang, setVoiceLang, type VoiceLang } from "@/lib/voice";
-
-// the real tech terms from the course, scrolling past like a street sign
-const TERMS = COURSE.days.flatMap((d) => (d.tech ? [d.tech.term] : []));
 
 const input =
   "mt-1.5 h-13 w-full rounded-xl border-2 border-slate bg-paper px-4 text-lg font-sans font-normal normal-case tracking-normal text-slate placeholder:text-muted focus:outline-none focus:ring-4 focus:ring-coral/40";
@@ -59,7 +56,7 @@ export default function Welcome() {
               Upskill <Accent>Street.</Accent>
             </>
           }
-          note="14 days, 3 minutes each. One AI idea, one tiny task, one real-world mission."
+          note="14 days, 3 minutes each. By the end you'll use AI for real everyday jobs, and know when not to."
           extras={["chip", "coin", "bubble"]}
         />
       }
@@ -81,23 +78,13 @@ export default function Welcome() {
       </p>
 
       {/* what's inside: 14 days, 3 minutes, real tech terms */}
-      <ul className="stagger mt-4 flex flex-wrap gap-2" aria-label="What you get">
+      <ul className="stagger mt-3 flex flex-wrap gap-2" aria-label="What you get">
         <li className="chip3d coral">14 days</li>
-        <li className="chip3d">1 tiny mission a day</li>
-        <li className="chip3d band">real AI terms</li>
-        <li className="chip3d">🔊 English + हिंदी</li>
+        <li className="chip3d">1 mission a day</li>
+        <li className="chip3d band">EN + हिंदी</li>
       </ul>
-      <div className="marquee-stage -mx-6 mt-4 overflow-hidden py-2" aria-label={`You'll learn: ${TERMS.join(", ")}`}>
-        <div className="marquee-tilt">
-          <div aria-hidden className="marquee-track">
-            {[...TERMS, ...TERMS].map((t, i) => (
-              <span key={i} className={`chip3d !text-[0.72rem] ${i % 3 === 0 ? "coral" : i % 3 === 1 ? "" : "band"}`}>
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* the promise: what you'll be able to do in 14 days */}
+      <SkillPromise className="rise-in mt-4 shrink-0" />
 
       {/* hero: big Fizz behind the band, like the poster, with ideas orbiting in 3D */}
       <div className="relative mt-auto flex min-h-0 shrink justify-end">
@@ -110,11 +97,11 @@ export default function Welcome() {
         </span>
         <div className="relative z-0 -mb-16 mr-1">
           <Orbit
-            radius={125}
+            radius={108}
             centerY="42%"
             items={[<Chip key="a" className="coral">AI</Chip>, <Chip key="b">{"</>"}</Chip>, <Chip key="c" className="band">✦ prompt</Chip>, <Chip key="d">tokens</Chip>]}
           >
-            <Fizz width={190} priority bubbles className="relative" />
+            <Fizz width={160} priority bubbles className="relative" />
           </Orbit>
         </div>
       </div>

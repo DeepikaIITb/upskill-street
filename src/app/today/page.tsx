@@ -51,7 +51,7 @@ export default function Today() {
     kicker = t("All done", "सब पूरा");
     title = t.hi ? <>आपने पूरी स्ट्रीट <Accent>पार कर ली.</Accent></> : <>You finished the <Accent>street.</Accent></>;
     sub = t("Grab your badge. You earned it.", "अपना बैज लीजिए. आपने कमाया है.");
-    cta = { href: "/progress", text: t("See my badges", "मेरे बैज देखें") };
+    cta = { href: "/done", text: t("See what I learned", "देखिए मैंने क्या सीखा") };
     fizz = t("14 days. You did the thing. I'm fizzing.", "14 दिन. आपने कर दिखाया. मैं तो उछल रहा हूँ.");
   } else if (!next) {
     kicker = t("Done today", "आज का हो गया");

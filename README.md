@@ -108,6 +108,15 @@ powershell -ExecutionPolicy Bypass -File scripts/blender/run.ps1 coin     # just
 
 On a Windows PC with Smart App Control turned on, only the Microsoft Store build of Blender is allowed to run: `winget install 9PP3C07GTVRH --source msstore`.
 
+### What people get out of it (the six skills)
+
+The course promises six plain skills: picking the right jobs for AI, catching its mistakes, asking the right way, everyday work, staying safe, and AI words. Each one unlocks when the days that teach it are done. They appear in three places:
+- **Welcome screen:** "In 14 days you'll be able to…"
+- **My street:** a "Skills unlocked" strip.
+- **`/done`:** the recap. It lists the skills, the missions the person actually ticked, the one line they wrote on Day 14, and their AI words, with a button to share it on WhatsApp. It opens from the Today screen after Day 14, from the Day 14 result screen, and from My street.
+
+The wording and the days for each skill are in `src/lib/skills.ts`. Change them there and all three places update.
+
 ### Changing the admin passcode
 
 Vercel → your project → **Settings** → **Environment Variables** → edit `ADMIN_PASSCODE` → then **Deployments** → **⋯** on the latest → **Redeploy**.
