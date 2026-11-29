@@ -14,7 +14,7 @@ export type SortTask = {
   type: "sort";
   prompt: string;
   items: string[];
-  /** label for each bucket, defaults to "Good fit for AI" / "Bad fit" */
+  /** label for each bucket, defaults to "Good for AI" / "Not for AI" */
   labels?: { good: string; bad: string };
 };
 export type SpotErrorTask = {

@@ -43,7 +43,7 @@
       },
       "task": {
         "type": "sort",
-        "prompt": "Tag each job. Would you hand it to AI?",
+        "prompt": "Can AI do this job well? Sort each card.",
         "items": [
           "Write a funny birthday wish for my cousin",
           "Decide if I should sign this rent agreement",

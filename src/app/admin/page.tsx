@@ -511,7 +511,7 @@ function DayDetail({ day, data }: { day: Day; data?: AdminDay }) {
     switch (t.type) {
       case "sort": {
         const right = day.answer as ("good" | "bad")[];
-        const labels = t.labels ?? { good: "Good fit", bad: "Bad fit" };
+        const labels = t.labels ?? { good: "Good for AI", bad: "Not for AI" };
         body = (
           <Bars
             total={total}

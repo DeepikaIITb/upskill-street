@@ -19,7 +19,7 @@ export function Sort({ task, onDone }: { task: SortTask; onDone: (answer: Tag[])
   const [touched, setTouched] = useState(false); // stop the swipe demo once they've interacted
   const start = useRef<number | null>(null);
   const t = useT();
-  const labels = task.labels ?? { good: t("Good fit for AI", "AI के लिए सही"), bad: t("Bad fit", "AI के लिए नहीं") };
+  const labels = task.labels ?? { good: t("Good for AI", "AI के लिए सही"), bad: t("Not for AI", "AI के लिए नहीं") };
   const i = tags.length;
   const total = task.items.length;
 
@@ -85,10 +85,20 @@ export function Sort({ task, onDone }: { task: SortTask; onDone: (answer: Tag[])
             {task.items[i]}
           </p>
           {demo && (
-            <span aria-hidden className="hand-demo absolute bottom-6 text-[2.4rem] leading-none">
+            <span aria-hidden className="hand-demo absolute bottom-12 text-[2.4rem] leading-none">
               👆
             </span>
           )}
+
+          {/* what each swipe direction means, right on the card; fades out while a stamp is showing */}
+          <div
+            aria-hidden
+            className="absolute inset-x-4 bottom-3 flex items-center justify-between gap-2 text-[0.85rem] font-semibold text-muted transition-opacity duration-150"
+            style={{ opacity: lean ? 0 : 1 }}
+          >
+            <span className="min-w-0 truncate">← {labels.bad}</span>
+            <span className="min-w-0 truncate">{labels.good} →</span>
+          </div>
 
           {/* rubber stamps */}
           <span

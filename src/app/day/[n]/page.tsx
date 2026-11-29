@@ -98,7 +98,14 @@ export default function DayPage() {
   const onStoryEnd = useCallback(() => setStoryDone(true), []);
 
   if (!day || !base || !step) return <Screen>{null}</Screen>;
-  const doLine = (t.hi ? DO_LINES_HI : DO_LINES)[day.task.type];
+  // Sort: spell out what each swipe direction means, and that there is a right answer (it isn't an opinion poll).
+  const sortLabels = day.task.type === "sort" ? (day.task.labels ?? { good: t("Good for AI", "AI के लिए सही"), bad: t("Not for AI", "AI के लिए नहीं") }) : null;
+  const doLine = sortLabels
+    ? t(
+        `Swipe right → if "${sortLabels.good}", left ← if "${sortLabels.bad}". Each card has a right answer.`,
+        `"${sortLabels.good}" हो तो दाएँ → स्वाइप, "${sortLabels.bad}" हो तो बाएँ ←. हर कार्ड का एक सही जवाब है.`,
+      )
+    : (t.hi ? DO_LINES_HI : DO_LINES)[day.task.type];
 
   const finish = (a: unknown, followup?: unknown) => {
     const c = grade(day, a);

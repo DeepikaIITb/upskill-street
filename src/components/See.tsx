@@ -131,7 +131,7 @@ function Result({ day, answer }: { day: Day; answer: unknown }) {
       const right = day.answer as ("good" | "bad")[];
       const mine = (answer as ("good" | "bad")[]) ?? [];
       const missed = t.items.findIndex((_, i) => mine[i] !== right[i]);
-      const labels = t.labels ?? { good: tr("Good fit for AI", "AI के लिए सही"), bad: tr("Bad fit", "AI के लिए नहीं") };
+      const labels = t.labels ?? { good: tr("Good for AI", "AI के लिए सही"), bad: tr("Not for AI", "AI के लिए नहीं") };
       return (
         <div className="flex flex-col gap-3">
           <Dots marks={t.items.map((_, i) => mine[i] === right[i])} />
