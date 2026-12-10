@@ -1,8 +1,9 @@
 "use client";
 
-import { COURSE, getDay, TOTAL_DAYS } from "./course";
+import { getDay, TOTAL_DAYS } from "./course";
 import { FEEDBACK_DAYS } from "./feedback";
-import { computeStreak, learningIndex, unlockedDay } from "./schedule";
+import { computeStreak, learningIndex } from "./schedule";
+import { TOPICS, type TopicId } from "./topics";
 
 /**
  * Everything lives in localStorage first, so the app works offline.
@@ -37,6 +38,8 @@ type Store = {
   missions: Record<number, string>;
   /** feedback after days 1, 3, 7, 14: given (stars) or skipped, so it's asked only once */
   feedback: Record<number, { stars: number; comment?: string; at: string } | { skipped: true; at: string }>;
+  /** the topic whose path is shown on the home screen */
+  topic?: TopicId;
 };
 
 const empty = (): Store => ({ done: {}, queue: [], visit: { started: 0, last: 0, completed: [] }, missions: {}, feedback: {} });
@@ -144,6 +147,19 @@ export function setMission(day: number, done: boolean) {
   save(s);
 }
 
+/** pick which topic's path the home screen shows */
+export function setTopic(id: TopicId) {
+  const s = load();
+  s.topic = id;
+  save(s);
+}
+
+/** the next lesson on a topic's path: the first one not done yet, or null when the topic is finished */
+export function nextIn(id: TopicId, s: Store = load()): number | null {
+  const topic = TOPICS.find((t) => t.id === id) ?? TOPICS[0];
+  return topic.days.find((d) => !s.done[d] && getDay(d)) ?? null;
+}
+
 export type Status = {
   /** highest day open for everyone right now */
   unlocked: number;
@@ -162,34 +178,25 @@ export type Status = {
 export const MAX_PER_VISIT = 2;
 
 export function getStatus(s: Store = load(), now = Date.now()): Status {
-  const unlocked = unlockedDay(COURSE.launch_date, TOTAL_DAYS, now);
-  let next: number | null = null;
-  for (let d = 1; d <= unlocked; d++) {
-    if (!s.done[d] && getDay(d)) {
-      next = d;
-      break;
-    }
-  }
+  // every lesson is open, any time; the path only suggests an order (the next one in the chosen topic)
+  const next = nextIn(s.topic ?? "ai", s);
   const today = learningIndex(now);
-  const visitActive = now - s.visit.last <= VISIT_GAP_MS;
-  const doneThisVisit = visitActive ? s.visit.completed.length : 0;
   const results = Object.values(s.done);
   return {
-    unlocked,
+    unlocked: TOTAL_DAYS,
     next,
-    isCatchUp: next !== null && next < unlocked,
-    restingThisVisit: next !== null && doneThisVisit >= MAX_PER_VISIT,
+    isCatchUp: false,
+    restingThisVisit: false,
     doneToday: results.some((r) => r.on === today),
-    completedCount: results.length,
+    // the AI course's own days (1 to 14), which drive badges, skills and the recap
+    completedCount: results.filter((r) => r.day >= 1 && r.day <= TOTAL_DAYS).length,
     streak: computeStreak(results.map((r) => r.on), today),
   };
 }
 
-/** Can this person open day n right now? (no skipping ahead) */
-export function canOpen(n: number, s: Store = load()): boolean {
-  if (s.done[n]) return true; // revisit finished days any time
-  const st = getStatus(s);
-  return st.next === n && !st.restingThisVisit;
+/** Can this person open lesson n? Yes, any lesson that exists: nothing is locked. */
+export function canOpen(n: number): boolean {
+  return !!getDay(n);
 }
 
 let flushing = false;

@@ -4,12 +4,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Fizz } from "@/components/Fizz";
 import { Stage } from "@/components/Model";
-import { SkillPromise } from "@/components/Skills";
+import { TOPICS } from "@/lib/topics";
 import { LangChoice, LangToggle } from "@/components/Lang";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Accent, Button, Headline, Logo, QuoteBand, Screen } from "@/components/ui";
 import { createProfile, load } from "@/lib/progress";
 import { getVoiceLang, setVoiceLang, type VoiceLang } from "@/lib/voice";
+import { Pointer } from "@/components/Pointer";
+import { useT } from "@/lib/i18n";
 
 const input =
   "mt-1.5 h-13 w-full rounded-xl border-2 border-slate bg-paper px-4 text-lg font-sans font-normal normal-case tracking-normal text-slate placeholder:text-muted focus:outline-none focus:ring-4 focus:ring-coral/40";
@@ -21,12 +23,16 @@ export default function Welcome() {
   const [sheet, setSheet] = useState(false);
   const [lang, setLang] = useState<VoiceLang | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  const t = useT();
 
   // already joined on this phone? straight to Today
   useEffect(() => {
     if (load().profile) router.replace("/today");
     else {
-      setLang(getVoiceLang());
+      // Hindi first: anyone who hasn't picked a language sees Hindi (the top button switches to English)
+      const l = getVoiceLang() ?? "hi";
+      setVoiceLang(l);
+      setLang(l);
       setReady(true);
     }
   }, [router]);
@@ -48,13 +54,13 @@ export default function Welcome() {
       stage={
         <Stage
           model="sign"
-          kicker="Welcome to"
+          kicker={t("Welcome to", "आपका स्वागत है")}
           title={
             <>
               Upskill <Accent>Street.</Accent>
             </>
           }
-          note="14 days, 3 minutes each. By the end you'll use AI for real everyday jobs, and know when not to."
+          note={t("A few minutes a day. AI, your phone, and staying safe online.", "रोज़ बस कुछ मिनट. AI, फ़ोन और ऑनलाइन सुरक्षा.")}
         />
       }
     >
@@ -67,14 +73,35 @@ export default function Welcome() {
       </header>
 
       <Headline size="xl" className="mt-1 !text-[2.75rem]">
-        You&apos;re not the only one <Accent>stuck.</Accent>
+        {t.hi ? (
+          <>
+            अटकने वाले आप <Accent>अकेले नहीं.</Accent>
+          </>
+        ) : (
+          <>
+            You&apos;re not the only one <Accent>stuck.</Accent>
+          </>
+        )}
       </Headline>
       <p className="mt-3 text-lg leading-snug text-muted">
-        3 minutes a day for 14 days. In English or हिंदी.
+        {t("A few minutes a day. Any lesson, any time. In हिंदी or English.", "रोज़ बस कुछ मिनट. कोई भी पाठ, कभी भी. हिंदी में.")}
       </p>
 
       {/* the promise: what you'll be able to do in 14 days */}
-      <SkillPromise className="rise-in mt-4 shrink-0" />
+      {/* what there is to learn: one path per topic */}
+      <ul className="rise-in mt-4 flex shrink-0 flex-col gap-2" aria-label={t("Topics", "विषय")}>
+        {TOPICS.map((tp) => (
+          <li key={tp.id} className="flex items-center gap-3 rounded-2xl border-2 border-line bg-paper/60 px-3 py-2">
+            <span aria-hidden className="text-[1.6rem] leading-none">
+              {tp.emoji}
+            </span>
+            <span className="leading-tight">
+              <span className="block font-bold text-slate">{t.hi ? tp.title.hi : tp.title.en}</span>
+              <span className="text-[0.85rem] text-muted">{t.hi ? tp.line.hi : tp.line.en}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
 
       {/* Fizz sits on the band, like the poster */}
       <div className="relative mt-auto flex shrink justify-end">
@@ -82,11 +109,14 @@ export default function Welcome() {
           <Fizz width={140} priority className="relative" />
         </div>
       </div>
-      <QuoteBand className="relative z-10 shrink-0">Stop feeling behind on AI. Shorter than the lift.</QuoteBand>
+      <QuoteBand className="relative z-10 shrink-0">{t("Stop feeling behind. Shorter than a chai break.", "अब पीछे नहीं रहना. चाय ब्रेक से भी छोटा.")}</QuoteBand>
 
-      <Button className="mt-5 shrink-0" onClick={() => setSheet(true)} disabled={!ready}>
-        Start Day 1
-      </Button>
+      <div className="relative mt-5 shrink-0">
+        <Button className="cta-nudge" onClick={() => setSheet(true)} disabled={!ready}>
+          {t("Let's start", "चलिए शुरू करें")}
+        </Button>
+        {ready && !sheet && <Pointer className="right-8 -top-[3.6rem]" side="above" />}
+      </div>
 
       {sheet && (
         <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
@@ -94,17 +124,31 @@ export default function Welcome() {
           <form onSubmit={start} className="sheet relative w-full max-w-md rounded-t-3xl border-t-2 border-slate bg-beige px-6 pt-3 pb-7">
             <div aria-hidden className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate/25" />
             <h2 id="sheet-title" className="headline text-[1.7rem]">
-              Hi! What should Fizz <Accent>call you?</Accent>
+              {t.hi ? (
+                <>
+                  नमस्ते! फ़िज़ आपको <Accent>क्या बुलाए?</Accent>
+                </>
+              ) : (
+                <>
+                  Hi! What should Fizz <Accent>call you?</Accent>
+                </>
+              )}
             </h2>
-            <p className="mt-1 text-sm text-muted">No passwords, no sign-up. That&apos;s it.</p>
+            <p className="mt-1 text-sm text-muted">{t("No passwords, no sign-up. That's it.", "न पासवर्ड, न साइन अप. बस इतना ही.")}</p>
             <label className="label mt-4 block text-[0.65rem] text-muted">
-              First name
-              <input ref={nameRef} required autoComplete="given-name" maxLength={30} value={name} onChange={(e) => setName(e.target.value)} placeholder="Riya" className={input} />
+              {t("First name", "आपका नाम")}
+              <input ref={nameRef} required autoComplete="given-name" maxLength={30} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("Riya", "सुनीता")} className={input} />
             </label>
-            <p className="label mt-5 mb-2 text-[0.65rem] text-muted">Fizz speaks in</p>
-            <LangChoice value={lang} onChange={setLang} />
+            <p className="label mt-5 mb-2 text-[0.65rem] text-muted">{t("Fizz speaks in", "फ़िज़ किस भाषा में बोले")}</p>
+            <LangChoice
+              value={lang}
+              onChange={(l) => {
+                setLang(l);
+                setVoiceLang(l);
+              }}
+            />
             <Button type="submit" className="mt-5" disabled={!name.trim() || !lang}>
-              Let&apos;s go
+              {t("Let's go", "चलिए")}
             </Button>
           </form>
         </div>

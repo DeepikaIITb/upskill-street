@@ -1,5 +1,6 @@
 import course from "../../content/course.json";
 import courseHi from "../../content/course.hi.json";
+import { EXTRA } from "./topics";
 
 export type Card = { heading: string; body: string; /** one big emoji shown on the story card */ emoji?: string };
 
@@ -68,6 +69,8 @@ export type Day = {
   day: number;
   title: string;
   video_url?: string;
+  /** an interactive explainer shown instead of the story (e.g. "prompt": a pretend chat where you send your first prompt) */
+  demo?: "prompt";
   cards: Card[];
   tech?: Tech;
   task: Task;
@@ -102,9 +105,10 @@ export const TOTAL_DAYS = COURSE.total_days ?? COURSE.days.length;
  * and anything not translated stays English.
  */
 export function getDay(n: number, lang: "en" | "hi" = "en"): Day | undefined {
-  const d = COURSE.days.find((x) => x.day === n);
+  const extra = EXTRA.find((x) => x.en.day === n);
+  const d = extra?.en ?? COURSE.days.find((x) => x.day === n);
   if (!d || lang !== "hi") return d;
-  const hi = (courseHi.days as Record<string, unknown>)[String(n)];
+  const hi = extra ? extra.hi : (courseHi.days as Record<string, unknown>)[String(n)];
   return hi ? (overlay(d, hi) as Day) : d;
 }
 

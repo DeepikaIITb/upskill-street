@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Fizz } from "@/components/Fizz";
 import type { Card, Tech } from "@/lib/course";
 import { useT } from "@/lib/i18n";
+import { lessonPos } from "@/lib/topics";
 import { captionsPref, clipUrl, joinSentences, loadVoice, mouthAt, setCaptionsPref, setSoundPref, soundPref, techScript, useVoiceLang, type Clip, type VoiceManifest } from "@/lib/voice";
 
 // fixed colours (not theme-driven) so the story looks the same in light and dark
@@ -319,7 +320,7 @@ export function StoryPlayer({
           {s.kind === "cover" && (
             <>
               <span className="label pop-in self-start rounded-full border-2 px-3 py-1 text-[0.7rem]" style={{ borderColor: st.ink }}>
-                {tx(`Day ${day} · ${cardCount} ideas${tech ? " + word of the day" : ""}`, `दिन ${day} · ${cardCount} आइडिया${tech ? " + आज का शब्द" : ""}`)}
+                {tx(`Lesson ${lessonPos(day).pos} · ${cardCount} ideas${tech ? " + word of the day" : ""}`, `पाठ ${lessonPos(day).pos} · ${cardCount} आइडिया${tech ? " + आज का शब्द" : ""}`)}
               </span>
               <h2 className="headline mt-4 text-[2.3rem] leading-[1.02]">
                 <Words text={showTitle} />

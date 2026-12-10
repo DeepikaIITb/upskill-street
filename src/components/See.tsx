@@ -11,7 +11,8 @@ import { useT } from "@/lib/i18n";
 import { Mission } from "@/components/Mission";
 import { Accent, Badge, Button, ButtonLink, Headline, Label } from "@/components/ui";
 import { TOTAL_DAYS, type Day } from "@/lib/course";
-import { feedbackDue, flushQueue, getStatus } from "@/lib/progress";
+import { topicOf } from "@/lib/topics";
+import { feedbackDue, flushQueue, getStatus, nextIn } from "@/lib/progress";
 import type { DayStats } from "@/lib/stats";
 
 type StatsState = { state: "loading" } | { state: "offline" } | { state: "ok"; data: DayStats };
@@ -223,10 +224,12 @@ export function See({
   const tr = useT();
   const router = useRouter();
   const [ask, setAsk] = useState(false);
-  const nextHref = day.day === TOTAL_DAYS ? "/done" : "/today";
   const [word, setWord] = useState(false);
   const status = getStatus();
-  const canDoMore = !revisit && status.next && !status.restingThisVisit;
+  // straight on to the next lesson of this topic; the AI course's last day goes to the recap
+  const nextLesson = nextIn(topicOf(day.day).id);
+  const canDoMore = !revisit && nextLesson !== null;
+  const nextHref = day.day === TOTAL_DAYS ? "/done" : canDoMore ? `/day/${nextLesson}` : "/today";
   const sc = score(day, answer, correct, tr);
   const st = street(day, answer, followup, s, tr);
 
@@ -340,7 +343,7 @@ export function See({
             </Button>
           </div>
           <Link href="/today" className="label mx-auto inline-flex min-h-11 shrink-0 items-center text-muted underline decoration-coral underline-offset-4">
-            {tr("Back to today", "आज पर वापस")}
+            {tr("Back to my path", "अपने रास्ते पर वापस")}
           </Link>
         </>
       ) : (
@@ -353,8 +356,8 @@ export function See({
             {day.day === TOTAL_DAYS
               ? tr("See what you learned →", "देखिए आपने क्या सीखा →")
               : canDoMore
-                ? tr(`Next: Day ${status.next}`, `अगला: दिन ${status.next}`)
-                : tr("See you tomorrow", "कल मिलते हैं")}
+                ? tr("Next lesson →", "अगला पाठ →")
+                : tr("Back to my path", "अपने रास्ते पर वापस")}
           </Button>
           {ask && <FeedbackSheet day={day.day} onClose={() => router.push(nextHref)} />}
           <Link href="/progress" className="label mx-auto inline-flex min-h-11 shrink-0 items-center text-muted underline decoration-coral underline-offset-4">

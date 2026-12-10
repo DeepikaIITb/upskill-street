@@ -5,14 +5,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Stage } from "@/components/Model";
 import { Accent, Headline, Label, Screen, TopBar } from "@/components/ui";
-import { BADGES, COURSE, getDay, isGraded, TOTAL_DAYS, type Day } from "@/lib/course";
+import { BADGES, COURSE, getDay, isGraded, type Day } from "@/lib/course";
 import { shareBadge } from "@/lib/badgeImage";
 import { useStore } from "@/lib/useStore";
+import { nextIn } from "@/lib/progress";
+import { TOPICS } from "@/lib/topics";
 import { WordSheet } from "@/components/WordSheet";
 import { SkillStrip } from "@/components/Skills";
 import { useT } from "@/lib/i18n";
 
-type TileState = "done" | "next" | "missed" | "locked";
+type TileState = "done" | "next" | "open";
 
 /** A learned word as a small pill; tap it for the full explanation (and Fizz saying it). */
 function WordPill({ day, onOpen }: { day: Day; onOpen: () => void }) {
@@ -32,29 +34,20 @@ function WordPill({ day, onOpen }: { day: Day; onOpen: () => void }) {
   );
 }
 
-function Tile({ n, state }: { n: number; state: TileState }) {
+function Tile({ day, pos, state }: { day: number; pos: number; state: TileState }) {
   const t = useT();
-  const base = "relative mx-auto grid h-10 w-10 place-items-center rounded-full font-mono text-[0.8rem] font-bold [@media(max-height:800px)]:h-9 [@media(max-height:800px)]:w-9";
   const label = t.hi
-    ? `दिन ${n}, ${{ done: "पूरा", next: "अभी खुला है", missed: "छूट गया, पूरा कीजिए", locked: "बंद" }[state]}`
-    : `Day ${n}, ${{ done: "done", next: "open now", missed: "missed, catch up", locked: "locked" }[state]}`;
+    ? `पाठ ${pos}, ${{ done: "पूरा", next: "अगला", open: "खुला है" }[state]}`
+    : `Lesson ${pos}, ${{ done: "done", next: "next", open: "open" }[state]}`;
   const look = {
-    done: `sphere sphere-coral text-white shadow-stamp ${n % 2 ? "-rotate-6" : "rotate-6"} after:absolute after:inset-[3px] after:rounded-full after:border after:border-dashed after:border-white/80`,
+    done: "sphere sphere-coral text-white shadow-stamp",
     next: "pulse border-2 border-coral bg-paper text-coral-ink",
-    missed: "border-2 border-dashed border-muted text-slate",
-    locked: "bg-slate/[0.07] text-muted",
+    open: "border-2 border-slate/40 bg-paper text-slate",
   }[state];
-
-  if (state === "locked")
-    return (
-      <li aria-label={label} className={`${base} ${look}`}>
-        {n}
-      </li>
-    );
   return (
     <li>
-      <Link href={`/day/${n}`} aria-label={label} className={`${base} ${look} transition-transform active:scale-90`}>
-        {n}
+      <Link href={`/day/${day}`} aria-label={label} className={`mx-auto grid h-9 w-9 place-items-center rounded-full font-mono text-[0.78rem] font-bold transition-transform active:scale-90 ${look}`}>
+        {state === "done" ? "✓" : pos}
       </Link>
     </li>
   );
@@ -114,17 +107,16 @@ export default function Progress() {
   const missions = Object.keys(store.missions).length;
   const words = COURSE.days.filter((d) => d.tech).map((d) => getDay(d.day, t.lang)!); // shown in the learner's language
 
-  const tileState = (n: number): TileState => {
-    if (store.done[n]) return "done";
-    if (n > status.unlocked || !getDay(n)) return "locked";
-    return n === status.next ? "next" : "missed";
-  };
+  // every lesson across all topics: the big number counts these
+  const allDays = TOPICS.flatMap((tp) => tp.days).filter((d) => getDay(d));
+  const allDone = allDays.filter((d) => store.done[d]).length;
+  const allTotal = allDays.length;
 
   const stage = (
     <Stage
       model="rocket"
       kicker={t("Your street", "आपकी स्ट्रीट")}
-      title={doneCount >= TOTAL_DAYS ? t("Lift-off. All 14 done.", "उड़ान भर ली. सारे 14 पूरे.") : t(`${doneCount} of ${TOTAL_DAYS} days done.`, `${TOTAL_DAYS} में से ${doneCount} दिन पूरे.`)}
+      title={allDone >= allTotal ? t("Lift-off. Every lesson done.", "उड़ान भर ली. सारे पाठ पूरे.") : t(`${allDone} of ${allTotal} lessons done.`, `${allTotal} में से ${allDone} पाठ पूरे.`)}
       note={t(`${missions} ${missions === 1 ? "mission" : "missions"} ticked · ${words.filter((d) => store.done[d.day]).length} tech words learned`, `${missions} मिशन पूरे · ${words.filter((d) => store.done[d.day]).length} टेक शब्द सीखे`)}
     />
   );
@@ -142,20 +134,20 @@ export default function Progress() {
       <div className="flex shrink-0 items-start justify-between gap-3">
         <div>
           <Label>{t("Your street", "आपकी स्ट्रीट")}</Label>
-          <p className="mt-1 flex items-end gap-2" aria-label={t(`${doneCount} of ${TOTAL_DAYS} days done`, `${TOTAL_DAYS} में से ${doneCount} दिन पूरे`)}>
-            <span className="headline text-[3.4rem] leading-[0.8] text-coral-ink [@media(max-height:800px)]:text-[2.8rem]">{doneCount}</span>
-            <span className="headline mb-1 text-2xl text-muted">/ {TOTAL_DAYS}</span>
+          <p className="mt-1 flex items-end gap-2" aria-label={t(`${allDone} of ${allTotal} lessons done`, `${allTotal} में से ${allDone} पाठ पूरे`)}>
+            <span className="headline text-[3.4rem] leading-[0.8] text-coral-ink [@media(max-height:800px)]:text-[2.8rem]">{allDone}</span>
+            <span className="headline mb-1 text-2xl text-muted">/ {allTotal}</span>
           </p>
           <Headline size="md" className="mt-1.5">
-            {doneCount >= TOTAL_DAYS ? (
+            {allDone >= allTotal ? (
               t.hi ? <>आप तो <Accent>लेजेंड हैं.</Accent></> : <>Legend <Accent>status.</Accent></>
-            ) : doneCount === 0 ? (
+            ) : allDone === 0 ? (
               t.hi ? <>आपकी स्ट्रीट <Accent>यहाँ से शुरू.</Accent></> : <>Your street starts <Accent>here.</Accent></>
             ) : t.hi ? (
-              <>बस {TOTAL_DAYS - doneCount} <Accent>और बाक़ी.</Accent></>
+              <>बस {allTotal - allDone} <Accent>और बाक़ी.</Accent></>
             ) : (
               <>
-                {TOTAL_DAYS - doneCount} more to <Accent>go.</Accent>
+                {allTotal - allDone} more to <Accent>go.</Accent>
               </>
             )}
           </Headline>
@@ -167,16 +159,28 @@ export default function Progress() {
       </div>
 
       <div className="mt-3 flex min-h-0 flex-1 flex-col justify-center gap-4 [@media(max-height:800px)]:gap-3">
-      <section className="shrink-0" aria-label={t("14 day map", "14 दिन का नक्शा")}>
-        {[0, 1].map((w) => (
-          <ol key={w} aria-label={t(`Week ${w + 1}`, `हफ़्ता ${w + 1}`)} className={`grid grid-cols-7 gap-1 ${w ? "mt-1.5" : ""}`}>
-            {Array.from({ length: 7 }, (_, i) => w * 7 + i + 1)
-              .filter((n) => n <= TOTAL_DAYS)
-              .map((n) => (
-                <Tile key={n} n={n} state={tileState(n)} />
-              ))}
-          </ol>
-        ))}
+      <section className="shrink-0 space-y-2.5" aria-label={t("Your paths", "आपके रास्ते")}>
+        {TOPICS.map((tp) => {
+          const days = tp.days.filter((d) => getDay(d));
+          const next = nextIn(tp.id, store);
+          return (
+            <div key={tp.id}>
+              <p className="flex items-baseline justify-between text-[0.9rem] font-bold text-slate">
+                <span>
+                  <span aria-hidden>{tp.emoji}</span> {t.hi ? tp.title.hi : tp.title.en}
+                </span>
+                <span className="font-mono text-xs font-normal text-muted">
+                  {days.filter((d) => store.done[d]).length}/{days.length}
+                </span>
+              </p>
+              <ol className="mt-1 grid grid-cols-8 gap-1">
+                {days.map((d, i) => (
+                  <Tile key={d} day={d} pos={i + 1} state={store.done[d] ? "done" : d === next ? "next" : "open"} />
+                ))}
+              </ol>
+            </div>
+          );
+        })}
       </section>
 
       <SkillStrip done={store.done} className="shrink-0" />
@@ -195,7 +199,7 @@ export default function Progress() {
               <WordPill key={d.day} day={d} onOpen={() => setOpenWord(d.day)} />
             ))}
         </ul>
-        {words.every((d) => !store.done[d.day]) && <p className="mt-1 text-[0.92rem] text-muted">{t("Finish Day 1 to learn your first word.", "पहला शब्द सीखने के लिए दिन 1 पूरा कीजिए.")}</p>}
+        {words.every((d) => !store.done[d.day]) && <p className="mt-1 text-[0.92rem] text-muted">{t("Finish an AI lesson to learn your first word.", "पहला शब्द सीखने के लिए AI का एक पाठ पूरा कीजिए.")}</p>}
       </section>
 
       <section className="grid shrink-0 grid-cols-2 gap-2" aria-label={t("Badges", "बैज")}>

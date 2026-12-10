@@ -1,5 +1,4 @@
-import { COURSE, getDay, TOTAL_DAYS } from "@/lib/course";
-import { unlockedDay } from "@/lib/schedule";
+import { getDay } from "@/lib/course";
 import { grade, validAnswer } from "@/lib/stats";
 import { db, notConfigured } from "@/lib/supabaseServer";
 
@@ -11,7 +10,6 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const day = getDay(Number(body?.day));
   if (!ID.test(body?.device_id ?? "") || !day) return Response.json({ error: "bad request" }, { status: 400 });
-  if (day.day > unlockedDay(COURSE.launch_date, TOTAL_DAYS)) return Response.json({ error: "not open yet" }, { status: 400 });
   if (!validAnswer(day, body.answer)) return Response.json({ error: "bad answer" }, { status: 400 });
 
   let followup = body.followup ?? null;

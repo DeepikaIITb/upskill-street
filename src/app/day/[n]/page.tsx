@@ -4,12 +4,15 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FizzSays } from "@/components/Fizz";
 import { StoryPlayer, VideoPlayer } from "@/components/know/Know";
+import { PromptDemo } from "@/components/know/PromptDemo";
+import { Pointer } from "@/components/Pointer";
 import { See } from "@/components/See";
 import { MissionStep } from "@/components/Mission";
 import { TaskView } from "@/components/tasks/TaskView";
 import { Stage } from "@/components/Model";
 import { Accent, Button, Headline, Label, Screen, StepDots, TopBar } from "@/components/ui";
-import { getDay, TOTAL_DAYS, type TaskType } from "@/lib/course";
+import { getDay, type TaskType } from "@/lib/course";
+import { lessonPos } from "@/lib/topics";
 import { canOpen, load, recordResult } from "@/lib/progress";
 import { grade } from "@/lib/stats";
 import { useT } from "@/lib/i18n";
@@ -76,7 +79,7 @@ export default function DayPage() {
       router.replace("/");
       return;
     }
-    if (!base || !canOpen(n, s)) {
+    if (!base || !canOpen(n)) {
       router.replace("/today");
       return;
     }
@@ -142,6 +145,10 @@ export default function DayPage() {
     setStep("see");
   };
 
+  // "Learn AI · Lesson 2 of 15": where this lesson sits on its topic's path
+  const lp = lessonPos(day.day);
+  const lessonLabel = t(`${lp.topic.title.en} · Lesson ${lp.pos} of ${lp.total}`, `${lp.topic.title.hi} · पाठ ${lp.pos} / ${lp.total}`);
+
   const stepIndex = step === "know" ? 0 : step === "see" || step === "mission" ? 2 : 1;
   const hasVideo = !!day.video_url?.trim();
 
@@ -162,7 +169,7 @@ export default function DayPage() {
       <TopBar right={<StepDots step={stepIndex} />} />
       {step !== "know" && step !== "mission" && (
         <Label className="shrink-0">
-          {t(`Day ${day.day} of ${TOTAL_DAYS}`, `दिन ${day.day} / ${TOTAL_DAYS}`)}
+          {lessonLabel}
         </Label>
       )}
 
@@ -171,7 +178,7 @@ export default function DayPage() {
           {hasVideo ? (
             <>
               <Label className="shrink-0">
-                {t(`Day ${day.day} of ${TOTAL_DAYS}`, `दिन ${day.day} / ${TOTAL_DAYS}`)}
+                {lessonLabel}
               </Label>
               <Headline size="md" className="mt-1 mb-3 shrink-0">
                 {day.title}
@@ -181,6 +188,8 @@ export default function DayPage() {
                 {t("About a minute. Less than a chai cooling down.", "बस एक मिनट. चाय ठंडी होने से भी कम.")}
               </FizzSays>
             </>
+          ) : day.demo === "prompt" ? (
+            <PromptDemo key={day.day} onEnd={onStoryEnd} />
           ) : (
             <StoryPlayer key={day.day} day={day.day} title={base.title} cards={base.cards} tech={base.tech} shown={{ title: day.title, cards: day.cards, tech: day.tech }} onEnd={onStoryEnd} />
           )}
@@ -194,10 +203,14 @@ export default function DayPage() {
               </Button>
             </div>
           ) : hasVideo || storyDone ? (
-            <Button className="cta-nudge mt-3 shrink-0" onClick={() => setStep("do")}>
-              {t("Start the task →", "टास्क शुरू करें →")}
-            </Button>
-          ) : (
+            <div className="relative mt-3 shrink-0">
+              <Button className="cta-nudge" onClick={() => setStep("do")}>
+                {t("Start the task →", "टास्क शुरू करें →")}
+              </Button>
+              {/* the story is over: point at what to press next */}
+              {storyDone && <Pointer className="right-6 -top-[3.6rem]" side="above" />}
+            </div>
+          ) : day.demo ? null : (
             <Button variant="ghost" className="mt-3 shrink-0" onClick={() => setStep("do")}>
               {t("Skip to the task", "सीधे टास्क पर जाएँ")}
             </Button>
