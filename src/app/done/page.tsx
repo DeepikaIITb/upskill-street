@@ -113,7 +113,7 @@ export default function Done() {
 
       <section className="mt-4 shrink-0" aria-labelledby="can-title">
         <h2 id="can-title" className="label text-muted">
-          {t("What you can do now", "अब आप ये कर सकते हैं")}
+          {t("What you can do now", "अब आप ये कर सकती हैं")}
         </h2>
         <ul className="mt-2 grid grid-cols-2 gap-1.5">
           {skills.map(({ skill, got, total, unlocked: on }) => (

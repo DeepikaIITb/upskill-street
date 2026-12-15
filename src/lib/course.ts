@@ -9,7 +9,7 @@ export type Tech = { term: string; full: string; body: string; /** a tiny mono d
  */ example?: string };
 
 /** The day's tiny real-world mission: three short steps, done in a couple of minutes. */
-export type Target = { title: string; steps: string[]; done_when: string; minutes: number };
+export type Target = { title: string; steps: string[]; done_when: string; minutes: number; /** a prompt to copy and paste into an AI app, shown with a Copy button */ copy?: string };
 
 export type SortTask = {
   type: "sort";
@@ -132,6 +132,6 @@ export function isGraded(t: TaskType) {
 
 /** Days 7 and 14 earn a shareable badge. */
 export const BADGES = [
-  { day: 7, title: "Week one, done.", accent: "done.", lead: "Week one,", label: "DAYS IN", line: "Seven days in. I'm basically your coworker now." },
-  { day: 14, title: "Street smart.", accent: "smart.", lead: "Street", label: "DAYS DONE", line: "14 days. You didn't just learn AI, you made it a habit." },
+  { day: 7, title: "Week one, done.", titleHi: "पहला हफ़्ता पूरा.", accent: "done.", lead: "Week one,", label: "DAYS IN", line: "Seven days in. I'm basically your neighbour now." },
+  { day: 14, title: "Street smart.", titleHi: "स्ट्रीट की स्मार्ट.", accent: "smart.", lead: "Street", label: "DAYS DONE", line: "14 days. You didn't just learn AI, you made it a habit." },
 ] as const;

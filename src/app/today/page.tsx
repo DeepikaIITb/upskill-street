@@ -12,7 +12,7 @@ import { Pointer } from "@/components/Pointer";
 import { Screen, TopBar } from "@/components/ui";
 import { getDay, TOTAL_DAYS } from "@/lib/course";
 import { learningIndex } from "@/lib/schedule";
-import { feedbackDue, nextIn, setTopic } from "@/lib/progress";
+import { feedbackDue, lessonState, nextIn, setTopic } from "@/lib/progress";
 import { TOPICS, type TopicId } from "@/lib/topics";
 import { useStore } from "@/lib/useStore";
 import { useT } from "@/lib/i18n";
@@ -23,7 +23,7 @@ const WIGGLE = [0, 20, 28, 20, 0, -20, -28, -20];
 const ROW = 118; // px per lesson on the path
 
 /**
- * Home: pick a topic, then follow its path. Every lesson is open; the hand points at the next one.
+ * Home: pick a topic, then follow its path. One new lesson opens each day; the hand points at the next one.
  */
 export default function Home() {
   const router = useRouter();
@@ -50,6 +50,7 @@ export default function Home() {
   const name = store.profile!.firstName;
   const topic = TOPICS.find((x) => x.id === topicId) ?? TOPICS[0];
   const next = nextIn(topic.id, store);
+  const nextReady = next !== null && lessonState(next, store) === "open";
   const doneIn = (days: number[]) => days.filter((d) => store.done[d]).length;
   const aiFinished = status.completedCount >= TOTAL_DAYS;
 
@@ -59,7 +60,9 @@ export default function Home() {
     .map((r) => r.day);
   const missionDay = todays.length ? todays[todays.length - 1] : null;
 
-  const fizz = next
+  const fizz = next && !nextReady
+    ? t(`Today's lesson is done, ${name}. See you tomorrow! The next one opens at 7 am.`, `आज का पाठ हो गया, ${name}. कल मिलते हैं! अगला पाठ सुबह 7 बजे खुलेगा.`)
+    : next
     ? store.done[topic.days[0]]
       ? t(`Welcome back, ${name}. Pick up where you left off.`, `फिर से स्वागत है, ${name}. जहाँ छोड़ा था, वहीं से शुरू कीजिए.`)
       : t(`Hi ${name}! Tap the first circle to begin.`, `नमस्ते ${name}! शुरू करने के लिए पहले गोले पर टैप कीजिए.`)
@@ -70,7 +73,7 @@ export default function Home() {
       model="coin"
       kicker={t("Your streak", "लगातार दिन")}
       title={t(`${status.streak.count} ${status.streak.count === 1 ? "day" : "days"} in a row.`, `लगातार ${status.streak.count} दिन.`)}
-      note={t("Any lesson, any day. Just keep going.", "कोई भी पाठ, कभी भी. बस चलते रहिए.")}
+      note={t("One lesson a day. Just keep going.", "रोज़ एक पाठ. बस चलते रहिए.")}
     />
   );
 
@@ -94,7 +97,7 @@ export default function Home() {
           <p className="label text-muted">{t("What do you want to learn?", "क्या सीखना है?")}</p>
           {status.streak.count > 0 && <p className="label text-[0.65rem] text-muted">🔥 {t(`${status.streak.count} in a row`, `लगातार ${status.streak.count}`)}</p>}
         </div>
-        <div role="tablist" aria-label={t("Topics", "विषय")} className="-mx-6 mt-2 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none]">
+        <div role="tablist" aria-label={t("Topics", "विषय")} className="mt-2 grid grid-cols-3 gap-2 pb-1">
           {TOPICS.map((tp) => {
             const on = tp.id === topic.id;
             const n = doneIn(tp.days);
@@ -105,13 +108,13 @@ export default function Home() {
                 aria-selected={on}
                 type="button"
                 onClick={() => setTopic(tp.id)}
-                className={`squish flex shrink-0 items-center gap-2 rounded-2xl border-2 border-slate px-3 py-2 text-left ${on ? "bg-slate text-beige shadow-sticker" : "bg-paper text-slate"}`}
+                className={`squish flex min-w-0 flex-col items-start gap-1 rounded-2xl border-2 border-slate px-2.5 py-2 text-left ${on ? "bg-slate text-beige shadow-sticker" : "bg-paper text-slate"}`}
               >
                 <span aria-hidden className="text-[1.6rem] leading-none">
                   {tp.emoji}
                 </span>
                 <span className="leading-tight">
-                  <span className="block text-[1rem] font-bold whitespace-nowrap">{t.hi ? tp.title.hi : tp.title.en}</span>
+                  <span className="block text-[0.95rem] leading-tight font-bold">{t.hi ? tp.title.hi : tp.title.en}</span>
                   <span className={`font-mono text-[0.7rem] ${on ? "opacity-80" : "text-muted"}`}>
                     {n}/{tp.days.length} {n === tp.days.length ? "✓" : ""}
                   </span>
@@ -155,26 +158,41 @@ export default function Home() {
             const lesson = getDay(d, t.lang);
             if (!lesson) return null;
             const done = !!store.done[d];
-            const isNext = d === next;
+            const state = lessonState(d, store);
+            const locked = state === "tomorrow" || state === "later";
+            const isNext = d === next && !locked;
             const p = pts[i];
+            const circle = `relative grid h-16 w-16 place-items-center rounded-full font-mono text-[1.15rem] font-bold transition-transform ${
+              done
+                ? "sphere sphere-coral text-white shadow-stamp active:scale-90"
+                : isNext
+                  ? "target-glow border-[3px] border-coral bg-paper text-coral-ink shadow-sticker active:scale-90"
+                  : "border-2 border-dashed border-slate/40 bg-paper text-slate/60"
+            }`;
             return (
               <li key={d} className="absolute flex w-40 -translate-x-1/2 flex-col items-center" style={{ left: `${p.x}%`, top: p.y - 32 }}>
+                {locked ? (
+                  <span
+                    aria-label={`${t(`Lesson ${i + 1}`, `पाठ ${i + 1}`)}: ${lesson.title}. ${state === "tomorrow" ? t("Opens tomorrow", "कल खुलेगा") : t("Locked", "अभी बंद है")}`}
+                    className={circle}
+                  >
+                    {state === "tomorrow" ? "🌙" : "🔒"}
+                  </span>
+                ) : (
                 <Link
                   ref={isNext ? nextRef : undefined}
                   href={`/day/${d}`}
-                  aria-label={`${t(`Lesson ${i + 1}`, `पाठ ${i + 1}`)}: ${lesson.title}. ${done ? t("Done", "पूरा") : isNext ? t("Start here", "यहाँ से शुरू") : t("Open", "खुला है")}`}
-                  className={`relative grid h-16 w-16 place-items-center rounded-full font-mono text-[1.15rem] font-bold transition-transform active:scale-90 ${
-                    done
-                      ? "sphere sphere-coral text-white shadow-stamp"
-                      : isNext
-                        ? "target-glow border-[3px] border-coral bg-paper text-coral-ink shadow-sticker"
-                        : "border-2 border-slate/40 bg-paper text-slate"
-                  }`}
+                  aria-label={`${t(`Lesson ${i + 1}`, `पाठ ${i + 1}`)}: ${lesson.title}. ${done ? t("Done", "पूरा") : t("Start here", "यहाँ से शुरू")}`}
+                  className={circle}
                 >
-                  {done ? "✓" : isNext ? "▶" : i + 1}
+                  {done ? "✓" : "▶"}
                   {/* beside the circle (not below it), so the lesson's name stays readable */}
                   {isNext && <Pointer className={p.x > 50 ? "top-[0.4rem] right-[3.9rem] rotate-[70deg]" : "top-[0.4rem] left-[3.9rem] -rotate-[70deg]"} flip={p.x > 50} />}
                 </Link>
+                )}
+                {state === "tomorrow" && (
+                  <span className="label mt-1 rounded-full bg-slate px-2 py-0.5 text-[0.58rem] text-beige">{t("Opens tomorrow", "कल खुलेगा")}</span>
+                )}
                 {/* only the first lesson has room above it for a label; further down, the label would cover the lesson before, so the hand alone points */}
                 {isNext && i === 0 && (
                   <span aria-hidden className="pop-in absolute -top-[2.6rem] rounded-xl bg-slate px-3 py-1.5 text-[0.95rem] font-bold whitespace-nowrap text-beige shadow-stamp">

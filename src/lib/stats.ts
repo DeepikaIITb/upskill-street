@@ -105,3 +105,23 @@ export function grade(day: Day, answer: unknown): boolean | null {
   }
   return answer === day.answer;
 }
+
+/**
+ * How many parts of a graded task were right: sort items, quiz questions, or the one pick.
+ * The single source for every "x/y correct" in the app, so the result screen and My street always agree.
+ * null for ungraded tasks (try it, poll, reflect).
+ */
+export function pointsOf(day: Day, answer: unknown): { right: number; total: number } | null {
+  const t = day.task;
+  if (t.type === "sort") {
+    const key = day.answer as ("good" | "bad")[];
+    const mine = Array.isArray(answer) ? answer : [];
+    return { right: t.items.filter((_, i) => mine[i] === key[i]).length, total: t.items.length };
+  }
+  if (t.type === "quiz") {
+    const mine = Array.isArray(answer) ? answer : [];
+    return { right: t.questions.filter((q, i) => mine[i] === q.answer).length, total: t.questions.length };
+  }
+  if (t.type === "spot_error" || t.type === "pick_prompt") return { right: answer === day.answer ? 1 : 0, total: 1 };
+  return null;
+}

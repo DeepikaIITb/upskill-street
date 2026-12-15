@@ -10,8 +10,8 @@
       "video_url": "",
       "cards": [
         {
-          "heading": "Think of it as a fast intern",
-          "body": "AI is great at first drafts. Messy notes into a tidy email, a long page into five bullets, a blank page into ten ideas.",
+          "heading": "Think of it as a fast helper",
+          "body": "AI is great at first drafts. Messy points into a tidy WhatsApp message, a long notice into five points, a blank page into ten ideas.",
           "emoji": "🧑‍💻"
         },
         {
@@ -21,7 +21,7 @@
         },
         {
           "heading": "It can't see your world",
-          "body": "Your company's numbers, what your boss meant in that meeting, a file you never shared. If you didn't give it, it doesn't know it.",
+          "body": "Your family's plans, what the teacher meant in her note, a bill you never shared. If you didn't give it, it doesn't know it.",
           "emoji": "🙈"
         },
         {
@@ -48,7 +48,7 @@
           "Write a funny birthday wish for my cousin",
           "Decide if I should sign this rent agreement",
           "Suggest 10 names for our society's WhatsApp group",
-          "Tell me what my manager meant in yesterday's meeting",
+          "Tell me what my child's teacher really meant in her note",
           "Sort my messy grocery list by shop section",
           "Pick the right medicine dose for my dad"
         ]
@@ -62,7 +62,7 @@
         "bad"
       ],
       "explanation": "The good fits are easy for you to check and boring to write. The bad ones need facts AI can't see, or cost a lot if it's wrong.",
-      "fizz_line": "AI is a great intern. You're still the manager.",
+      "fizz_line": "AI is a great helper. You still decide.",
       "target": {
         "title": "Hand AI one boring job",
         "steps": [
@@ -71,7 +71,8 @@
           "Type: \"Turn this into a short, polite message\""
         ],
         "done_when": "You have a message you could send.",
-        "minutes": 2
+        "minutes": 2,
+        "copy": "Turn these points into a short, polite WhatsApp message: [paste your points]"
       }
     },
     {
@@ -124,7 +125,7 @@
       "target": {
         "title": "Quiz AI on something you know",
         "steps": [
-          "Ask AI one question about your job or hometown",
+          "Ask AI one question about your kitchen, neighbourhood or hometown",
           "Read the answer slowly",
           "Find one detail that's wrong, vague or missing"
         ],
@@ -139,12 +140,12 @@
       "cards": [
         {
           "heading": "Vague in, vague out",
-          "body": "\"Write an email\" gives AI almost nothing. It fills the gaps with generic guesses.",
+          "body": "\"Write a message\" gives AI almost nothing. It fills the gaps with generic guesses.",
           "emoji": "🌫️"
         },
         {
           "heading": "1. Role",
-          "body": "Tell it who to be. \"You're my assistant\" or \"You're a friendly HR person\" sets the tone.",
+          "body": "Tell it who to be. \"You're my friend\" or \"You're a kind grandmother\" sets the tone.",
           "emoji": "🎭"
         },
         {
@@ -154,7 +155,7 @@
         },
         {
           "heading": "3. Format",
-          "body": "Say what it should look like. Five lines? Three bullets? A table? Casual or formal?",
+          "body": "Say what it should look like. Five lines? Three points? A list? Casual or polite?",
           "emoji": "📐"
         }
       ],
@@ -166,24 +167,25 @@
       },
       "task": {
         "type": "pick_prompt",
-        "prompt": "Which prompt gets the better email?",
+        "prompt": "Which prompt gets the better message?",
         "options": [
-          "Write an email about the meeting.",
-          "You're my assistant. Write a 5-line email to my team moving Friday's meeting to Monday 11 am. Friendly tone, one line on why."
+          "Write a message about the kitty party.",
+          "You're my friendly helper. Write a 4-line WhatsApp message to my kitty party group moving Friday's party to Sunday 4 pm at my place. Cheerful tone, one line on why."
         ]
       },
       "answer": 1,
-      "explanation": "Prompt B has all three parts: a role (assistant), a clear task (move the meeting, with the new time) and a format (5 lines, friendly). Prompt A leaves AI guessing.",
+      "explanation": "Prompt B has all three parts: who to be (a friendly helper), a clear task (move the party, with the new time and place) and a format (4 lines, cheerful). Prompt A leaves AI guessing.",
       "fizz_line": "Role, task, format. Like ordering chai: who, how strong, how much sugar.",
       "target": {
         "title": "Write one 3-part prompt",
         "steps": [
           "Pick a real message you need today",
-          "Start with a role: \"You're my assistant\"",
+          "Start with who it should be: \"You're my helper\"",
           "Add the task and the format (\"3 lines, friendly\")"
         ],
         "done_when": "Your prompt has a role, a task and a format.",
-        "minutes": 2
+        "minutes": 2,
+        "copy": "You're my helper. Write a 3-line WhatsApp message to [who] about [what]. Friendly tone."
       }
     },
     {
@@ -193,7 +195,7 @@
       "cards": [
         {
           "heading": "AI starts from zero",
-          "body": "It doesn't know your city, budget, team or deadline. Every detail you leave out, it guesses.",
+          "body": "It doesn't know your city, budget, family or timings. Every detail you leave out, it guesses.",
           "emoji": "0️⃣"
         },
         {
@@ -222,7 +224,7 @@
       },
       "answer": null,
       "explanation": "Good rewrites add who it's for, how many, budget, place and the format you want back. Each detail is one less thing AI has to guess.",
-      "fizz_line": "More context, fewer surprises. Same as briefing a new colleague.",
+      "fizz_line": "More context, fewer surprises. Like giving a guest clear directions.",
       "target": {
         "title": "Add 3 details to one ask",
         "steps": [
@@ -274,8 +276,8 @@
           "Good question! Here's how altitude affects cooking.",
           "At sea level, water boils at about 100°C.",
           "Higher up, air pressure is lower, so water boils at a lower temperature.",
-          "That means pasta cooks faster in the mountains.",
-          "So you may need a few extra minutes in the hills."
+          "That means dal cooks faster in the mountains.",
+          "So you may need a few extra whistles in the hills."
         ]
       },
       "answer": 3,
@@ -294,7 +296,7 @@
     },
     {
       "day": 6,
-      "title": "The trick most people miss: let AI interview you",
+      "title": "The trick most people miss: let AI ask you first",
       "video_url": "",
       "cards": [
         {
@@ -329,14 +331,15 @@
       "explanation": "Letting AI ask first turns a generic draft into one that sounds like you. Use it for speeches, plans, bios, anything personal.",
       "fizz_line": "Let it ask the questions. You just answer them.",
       "target": {
-        "title": "Let AI interview you once",
+        "title": "Let AI ask you first, once",
         "steps": [
-          "Pick one small real task (a bio, a plan, a note)",
+          "Pick one small real task (a birthday plan, the week's meals, a note)",
           "Add: \"Ask me 3 questions first. Wait for my answers.\"",
           "Answer them in the same chat"
         ],
         "done_when": "You've answered its questions and got a draft.",
-        "minutes": 3
+        "minutes": 3,
+        "copy": "Help me plan [your task]. Ask me 3 questions first. Wait for my answers."
       }
     },
     {
@@ -379,10 +382,11 @@
             "q": "Which job is the best fit for AI?",
             "options": [
               "Choosing a medicine dose",
-              "Turning notes into a tidy email",
+              "Turning rough points into a tidy WhatsApp message",
               "Deciding whether to sign a lease"
             ],
-            "answer": 1
+            "answer": 1,
+            "why": "It's easy to check and boring to write. Medicine and a lease cost a lot if they're wrong."
           },
           {
             "q": "AI sounds very sure. That means:",
@@ -391,16 +395,18 @@
               "Nothing. Check what matters",
               "It looked it up for you"
             ],
-            "answer": 1
+            "answer": 1,
+            "why": "AI sounds just as sure when it's guessing, so check names, numbers and dates."
           },
           {
-            "q": "The 3-part prompt is:",
+            "q": "A good 3-part prompt says:",
             "options": [
-              "Role, task, format",
+              "Who to be, the task, the format",
               "Please, thanks, emoji",
               "Short, shorter, shortest"
             ],
-            "answer": 0
+            "answer": 0,
+            "why": "Who it should be, what the job is, and what the answer should look like."
           },
           {
             "q": "Fastest way to check a key fact?",
@@ -409,7 +415,8 @@
               "Check one trusted source",
               "Trust it if it has numbers"
             ],
-            "answer": 1
+            "answer": 1,
+            "why": "The same AI can be wrong twice. One trusted source settles it."
           }
         ]
       },
@@ -417,9 +424,9 @@
         "type": "poll",
         "prompt": "What will you try with AI next week?",
         "options": [
-          "Emails and messages",
-          "Summaries of long stuff",
-          "Planning my week",
+          "Messages and wishes",
+          "Summaries of long notices",
+          "Planning my week and meals",
           "Ideas and brainstorming"
         ]
       },
@@ -449,7 +456,7 @@
         },
         {
           "heading": "Use blanks",
-          "body": "Put the parts that change in [brackets]: \"Summarise [text] for [who] in [3] bullets.\"",
+          "body": "Put the parts that change in [brackets]: \"Make a shopping list from [recipe] for [4] people.\"",
           "emoji": "📝"
         },
         {
@@ -468,27 +475,28 @@
         "type": "pick_prompt",
         "prompt": "Which one is a reusable template?",
         "options": [
-          "Summarise [paste text] for [who it's for] in [3] bullets. End with one action item.",
-          "Summarise the email Rahul sent this morning about the vendor delays."
+          "Turn this recipe into a shopping list for [number] people, sorted by shop section: [paste recipe]",
+          "Make a shopping list for the paneer recipe my sister sent this morning."
         ]
       },
       "answer": 0,
-      "explanation": "Prompt A has blanks you fill in each time, so it works for any email, report or article. Prompt B only works once.",
+      "explanation": "Prompt A has blanks you fill in each time, so it works for any recipe. Prompt B only works once.",
       "fizz_line": "Write it once, use it forever. Lazy, but the smart kind.",
       "target": {
         "title": "Save your first template",
         "steps": [
-          "Copy: Summarise [text] for [who] in 3 bullets.",
+          "Copy the prompt below",
           "Paste it into your notes app",
           "Name the note \"AI prompts\""
         ],
         "done_when": "The template is saved and easy to find.",
-        "minutes": 1
+        "minutes": 1,
+        "copy": "Turn this recipe into a shopping list for [number] people, sorted by shop section: [paste recipe]"
       }
     },
     {
       "day": 9,
-      "title": "AI for email: fast drafts, your facts",
+      "title": "AI for messages: fast drafts, your facts",
       "video_url": "",
       "cards": [
         {
@@ -498,7 +506,7 @@
         },
         {
           "heading": "It loves to add things",
-          "body": "AI often adds details to make an email sound complete. Some of them you never said.",
+          "body": "AI often adds details to make a message sound complete. Some of them you never said.",
           "emoji": "➕"
         },
         {
@@ -516,17 +524,17 @@
       "task": {
         "type": "spot_error",
         "prompt": "Tap the line AI made up.",
-        "question": "Your notes: review moves to Thu, need slides from Asha.",
+        "question": "Your notes: parents' meeting moves to Thu, need the picnic form from Asha.",
         "lines": [
-          "Hi team,",
-          "Quick update: the review is moving to Thursday.",
-          "Asha, could you please share the slides before then?",
-          "As agreed, the budget is approved, so we can go ahead.",
+          "Hi everyone,",
+          "Quick update: the parents' meeting is moving to Thursday.",
+          "Asha, could you please share the picnic form before then?",
+          "As agreed, the school has waived the picnic fee, so we can go ahead.",
           "Thanks!"
         ]
       },
       "answer": 3,
-      "explanation": "Your notes never mentioned a budget. AI added it to make the email feel complete. Sending it could cause a real mix-up.",
+      "explanation": "Your notes never mentioned a fee. AI added it to make the message feel complete. Sending it to the class group could cause a real mix-up.",
       "fizz_line": "AI writes the words. You own the facts.",
       "target": {
         "title": "Draft one message, then check it",
@@ -546,17 +554,17 @@
       "cards": [
         {
           "heading": "Shrink long stuff",
-          "body": "Paste a long email or document and ask for 3 bullets plus any dates or deadlines.",
+          "body": "Paste a long school notice or society circular and ask for 3 points plus any dates.",
           "emoji": "🗜️"
         },
         {
           "heading": "Say who's reading",
-          "body": "\"For my boss who has 30 seconds\" gets a very different summary from \"for me\".",
+          "body": "\"For the family group, in 3 lines\" gets a very different summary from \"for me\".",
           "emoji": "👔"
         },
         {
           "heading": "Plan with your real limits",
-          "body": "Give it your deadlines, fixed plans and energy levels. Ask it to flag clashes.",
+          "body": "Give it your fixed things: school times, cooking, visits, your energy. Ask it to flag clashes.",
           "emoji": "🗓️"
         }
       ],
@@ -569,7 +577,7 @@
       "task": {
         "type": "try_it",
         "prompt": "Try it in any AI tool, then rate it.",
-        "try_prompt": "Help me plan next week. My fixed things: [add deadlines, meetings, family plans]. I want to exercise 3 times. Make a simple day-by-day plan in a table and flag anything that clashes.",
+        "try_prompt": "Help me plan next week. My fixed things: [add school times, tuition, visits, family plans]. I want 30 minutes for myself on 3 days. Make a simple day-by-day plan in a table and flag anything that clashes.",
         "rate_label": "How useful was the plan?"
       },
       "answer": null,
@@ -578,12 +586,13 @@
       "target": {
         "title": "Shrink one long thing",
         "steps": [
-          "Copy a long message, email or article",
+          "Copy a long school notice, society circular or message",
           "Ask: \"3 bullets, plus any dates or deadlines\"",
           "Skim it against the original"
         ],
         "done_when": "You got 3 bullets you can trust.",
-        "minutes": 2
+        "minutes": 2,
+        "copy": "Give me 3 short points from this, plus any dates or deadlines: [paste the notice]"
       }
     },
     {
@@ -623,7 +632,7 @@
         "items": [
           "Suggest 5 fun themes for the society Diwali party",
           "Get today's exact share price before you trade",
-          "Sign off a report you haven't read",
+          "Sign a school form you haven't read",
           "Turn a recipe into a shopping list",
           "Confirm the exact last date to file your income tax",
           "Make an angry message to the landlord sound calm"
@@ -666,9 +675,9 @@
           "emoji": "🔐"
         },
         {
-          "heading": "Work has its own rules",
-          "body": "Check your company's AI policy before you paste client or internal documents.",
-          "emoji": "🏢"
+          "heading": "Family groups count too",
+          "body": "Screenshots of family or school WhatsApp groups show other people's names and numbers. Crop or blur them first.",
+          "emoji": "📱"
         },
         {
           "heading": "Swap in fake details",
@@ -751,7 +760,7 @@
         "prompt": "How do you keep up with AI news?",
         "options": [
           "Honestly, I don't",
-          "Colleagues and WhatsApp",
+          "Friends and WhatsApp",
           "Newsletters or videos",
           "I try new tools myself"
         ]
@@ -782,7 +791,7 @@
         },
         {
           "heading": "Pick one thing",
-          "body": "Not the fanciest. The one you actually use: emails, summaries, plans or ideas.",
+          "body": "Not the fanciest. The one you actually use: messages, summaries, plans or ideas.",
           "emoji": "☝️"
         },
         {
@@ -801,7 +810,7 @@
         "type": "reflect",
         "prompt": "One thing you now do with AI. Keep it to one line.",
         "placeholder": "I now use AI to...",
-        "example": "I now paste my meeting notes and ask for a 5-line summary with action items."
+        "example": "I now paste the school notice and ask for the dates and what to send."
       },
       "answer": null,
       "explanation": "Small, boring, repeated: that's how a habit sticks. Your line joins the street's list, without your name.",

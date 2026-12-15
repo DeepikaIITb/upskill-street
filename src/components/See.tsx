@@ -8,12 +8,12 @@ import { Still } from "@/components/Model";
 import { WordSheet } from "@/components/WordSheet";
 import { FeedbackSheet } from "@/components/FeedbackSheet";
 import { useT } from "@/lib/i18n";
-import { Mission } from "@/components/Mission";
+import { Mission, useMissionDone } from "@/components/Mission";
 import { Accent, Badge, Button, ButtonLink, Headline, Label } from "@/components/ui";
 import { TOTAL_DAYS, type Day } from "@/lib/course";
 import { topicOf } from "@/lib/topics";
-import { feedbackDue, flushQueue, getStatus, nextIn } from "@/lib/progress";
-import type { DayStats } from "@/lib/stats";
+import { feedbackDue, flushQueue, getStatus, lessonState, nextIn, nextOpening } from "@/lib/progress";
+import { pointsOf, type DayStats } from "@/lib/stats";
 
 type StatsState = { state: "loading" } | { state: "offline" } | { state: "ok"; data: DayStats };
 
@@ -91,19 +91,11 @@ function street(day: Day, answer: unknown, followup: unknown, s: StatsState, tr:
 }
 
 function score(day: Day, answer: unknown, correct: boolean | null, tr: Tr): { value: string; label: string } {
-  const t = day.task;
-  if (t.type === "sort") {
-    const right = day.answer as ("good" | "bad")[];
-    const mine = (answer as ("good" | "bad")[]) ?? [];
-    return { value: `${t.items.filter((_, i) => mine[i] === right[i]).length}/${t.items.length}`, label: tr("Correct", "सही") };
-  }
-  if (t.type === "quiz") {
-    const mine = (answer as number[]) ?? [];
-    return { value: `${t.questions.filter((q, i) => mine[i] === q.answer).length}/${t.questions.length}`, label: tr("Correct", "सही") };
-  }
-  if (t.type === "try_it" && typeof answer === "number") return { value: `${answer}/5`, label: tr("Your rating", "आपकी रेटिंग") };
+  const p = pointsOf(day, answer);
+  if (p && p.total > 1) return { value: `${p.right}/${p.total}`, label: tr("Correct", "सही") };
+  if (day.task.type === "try_it" && typeof answer === "number") return { value: `${answer}/5`, label: tr("Your rating", "आपकी रेटिंग") };
   if (correct === true) return { value: "✓", label: tr("Spot on", "बिल्कुल सही") };
-  if (correct === false) return { value: "✕", label: tr("Next time", "अगली बार") };
+  if (correct === false) return { value: "✓", label: tr("Learned", "सीख लिया") };
   return { value: "✓", label: tr("Done", "हो गया") };
 }
 
@@ -226,23 +218,32 @@ export function See({
   const [ask, setAsk] = useState(false);
   const [word, setWord] = useState(false);
   const status = getStatus();
-  // straight on to the next lesson of this topic; the AI course's last day goes to the recap
+  const missionDone = useMissionDone(day.day);
+  // straight on to the next lesson of this topic only if it's already open; new lessons open one a day
   const nextLesson = nextIn(topicOf(day.day).id);
-  const canDoMore = !revisit && nextLesson !== null;
+  const nextOpen = nextLesson !== null && lessonState(nextLesson) === "open";
+  const canDoMore = !revisit && nextOpen;
+  const seeYouTomorrow = !revisit && !preview && nextLesson !== null && !nextOpen;
   const nextHref = day.day === TOTAL_DAYS ? "/done" : canDoMore ? `/day/${nextLesson}` : "/today";
   const sc = score(day, answer, correct, tr);
   const st = street(day, answer, followup, s, tr);
 
+  // lead with what she finished, never with what she missed
   let title: React.ReactNode;
   if (tr.hi) {
     if (correct === true) title = <>बिल्कुल <Accent>सही!</Accent></>;
-    else if (correct === false) title = <>बस <Accent>थोड़ा सा चूके.</Accent></>;
+    else if (missionDone && day.target) title = <>पाठ और मिशन, <Accent>दोनों पूरे!</Accent></>;
+    else if (correct === false) title = <>पाठ <Accent>पूरा. शाबाश!</Accent></>;
     else if (day.task.type === "try_it") title = <>बहुत <Accent>बढ़िया.</Accent></>;
     else title = <>शेयर करने के लिए <Accent>शुक्रिया.</Accent></>;
   } else if (correct === true) title = <>Nailed <Accent>it.</Accent></>;
-  else if (correct === false) title = <>So <Accent>close.</Accent></>;
+  else if (missionDone && day.target) title = <>Lesson and mission, <Accent>both done!</Accent></>;
+  else if (correct === false) title = <>Lesson <Accent>done. Well done!</Accent></>;
   else if (day.task.type === "try_it") title = <>Nice <Accent>one.</Accent></>;
   else title = <>Thanks for <Accent>sharing.</Accent></>;
+
+  const opens = nextOpening();
+  const opensToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(opens) === new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 
   return (
     <div className="mt-1 flex min-h-0 flex-1 flex-col">
@@ -348,6 +349,13 @@ export function See({
         </>
       ) : (
         <>
+          {seeYouTomorrow && (
+            <p className="rise-in mt-4 shrink-0 rounded-2xl border-2 border-slate bg-paper px-4 py-3 text-center text-[1.05rem] leading-snug font-bold text-slate">
+              {opensToday
+                ? tr("See you at 7 am 👋 Your next lesson opens then.", "सुबह 7 बजे मिलते हैं 👋 तब अगला पाठ खुलेगा.")
+                : tr("See you tomorrow 👋 Your next lesson opens at 7 am.", "कल मिलते हैं 👋 अगला पाठ सुबह 7 बजे खुलेगा.")}
+            </p>
+          )}
           {/* after Day 1, 3, 7 and 14 the button first asks for quick feedback, then moves on */}
           <Button
             className={`mt-4 shrink-0 ${day.day === TOTAL_DAYS ? "cta-nudge" : ""}`}

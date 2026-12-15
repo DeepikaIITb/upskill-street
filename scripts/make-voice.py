@@ -75,7 +75,8 @@ def join_sentences(*parts: str) -> str:
 def slides(course):
     for d in course["days"]:
         n = d["day"]
-        yield f"d{n}-0", join_sentences(f"Day {n}", d["title"])
+        # the title only (must match script() in Know.tsx): lessons are numbered by their place on a path
+        yield f"d{n}-0", join_sentences(d["title"])
         for k, c in enumerate(d["cards"], start=1):
             yield f"d{n}-{k}", join_sentences(c["heading"], c["body"])
         if d.get("tech"):

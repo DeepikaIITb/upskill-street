@@ -93,7 +93,7 @@ export function FeedbackSheet({ day, onClose }: { day: number; onClose: () => vo
                 maxLength={1000}
                 onChange={(e) => setText(e.target.value)}
                 rows={3}
-                placeholder={last ? t("What will you keep using? What should we change?", "आप आगे क्या इस्तेमाल करते रहेंगे? हमें क्या बदलना चाहिए?") : t("What did you like? What was confusing?", "क्या अच्छा लगा? क्या समझ नहीं आया?")}
+                placeholder={last ? t("What will you keep using? What should we change?", "आप आगे क्या इस्तेमाल करती रहेंगी? हमें क्या बदलना चाहिए?") : t("What did you like? What was confusing?", "क्या अच्छा लगा? क्या समझ नहीं आया?")}
                 className="mt-1.5 w-full resize-none rounded-2xl border-2 border-slate bg-paper p-3.5 text-[1rem] leading-snug text-slate placeholder:text-muted focus:ring-4 focus:ring-coral/40 focus:outline-none"
               />
             </label>

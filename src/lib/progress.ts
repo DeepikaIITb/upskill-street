@@ -3,7 +3,7 @@
 import { getDay, TOTAL_DAYS } from "./course";
 import { FEEDBACK_DAYS } from "./feedback";
 import { computeStreak, learningIndex } from "./schedule";
-import { TOPICS, type TopicId } from "./topics";
+import { topicOf, TOPICS, type TopicId } from "./topics";
 
 /**
  * Everything lives in localStorage first, so the app works offline.
@@ -178,7 +178,7 @@ export type Status = {
 export const MAX_PER_VISIT = 2;
 
 export function getStatus(s: Store = load(), now = Date.now()): Status {
-  // every lesson is open, any time; the path only suggests an order (the next one in the chosen topic)
+  // the next lesson on the chosen topic's path (it may only open tomorrow: see lessonState)
   const next = nextIn(s.topic ?? "ai", s);
   const today = learningIndex(now);
   const results = Object.values(s.done);
@@ -194,9 +194,31 @@ export function getStatus(s: Store = load(), now = Date.now()): Status {
   };
 }
 
-/** Can this person open lesson n? Yes, any lesson that exists: nothing is locked. */
-export function canOpen(n: number): boolean {
-  return !!getDay(n);
+/**
+ * One new lesson a day, per topic. A lesson opens when the one before it on its path is done,
+ * and that one was finished on an earlier learning date (dates turn over at 7 am IST).
+ * Finished lessons always stay open for review. The first lesson of each path is open from the start.
+ */
+export function lessonState(n: number, s: Store = load(), now = Date.now()): "done" | "open" | "tomorrow" | "later" {
+  if (s.done[n]) return "done";
+  const path = topicOf(n).days.filter((d) => getDay(d));
+  const i = path.indexOf(n);
+  if (i <= 0) return "open";
+  const prev = s.done[path[i - 1]];
+  if (!prev) return "later";
+  return prev.on < learningIndex(now) ? "open" : "tomorrow";
+}
+
+/** Can this person open lesson n? Yes if it exists and is done or open today. */
+export function canOpen(n: number, s: Store = load()): boolean {
+  if (!getDay(n)) return false;
+  const st = lessonState(n, s);
+  return st === "done" || st === "open";
+}
+
+/** when the next locked lesson opens: 7 am IST on the next learning date */
+export function nextOpening(now = Date.now()): Date {
+  return new Date((learningIndex(now) + 1) * 86_400_000 + 90 * 60_000);
 }
 
 let flushing = false;

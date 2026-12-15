@@ -32,7 +32,7 @@ const DO_LINES: Record<TaskType, string> = {
 const DO_LINES_HI: Record<TaskType, string> = {
   sort: "हर कार्ड को बाएँ या दाएँ स्वाइप कीजिए. बटन भी काम करते हैं.",
   spot_error: "जो लाइन झूठ बोल रही है उस पर टैप कीजिए 👆 फिर पक्का कीजिए.",
-  pick_prompt: "जो आप भेजेंगे उस पर टैप कीजिए, फिर पक्का कीजिए.",
+  pick_prompt: "जो आप भेजेंगी उस पर टैप कीजिए, फिर पक्का कीजिए.",
   try_it: "कॉपी कीजिए, किसी भी AI app में ट्राई कीजिए, फिर रेटिंग दीजिए.",
   poll: "जो आप पर सबसे ज़्यादा फ़िट बैठे, उस पर टैप कीजिए. कोई ग़लत जवाब नहीं.",
   reflect: "एक लाइन लिखिए, फिर शेयर दबाइए. ग्रामर के नंबर नहीं कटेंगे.",
@@ -155,13 +155,13 @@ export default function DayPage() {
   // laptop stage follows the three steps: learn (chat bubble) → do (target) → see (coin)
   const stage =
     step === "know" ? (
-      <Stage model="bubble" kicker={t(`Day ${day.day} · 1 idea`, `दिन ${day.day} · 1 आइडिया`)} title={day.title} note={day.tech ? t(`Word of the day: ${day.tech.term}`, `आज का शब्द: ${day.tech.term}`) : undefined} />
+      <Stage model="bubble" kicker={t(`Lesson ${lp.pos} · 1 idea`, `पाठ ${lp.pos} · 1 आइडिया`)} title={day.title} note={day.tech ? t(`Word of the day: ${day.tech.term}`, `आज का शब्द: ${day.tech.term}`) : undefined} />
     ) : step === "mission" ? (
-      <Stage model="target" kicker={t(`Day ${day.day} · your mission`, `दिन ${day.day} · आपका मिशन`)} title={day.target?.title ?? ""} note={t("Do it today. It only takes a couple of minutes.", "आज ही कीजिए. बस दो मिनट लगेंगे.")} />
+      <Stage model="target" kicker={t(`Lesson ${lp.pos} · your mission`, `पाठ ${lp.pos} · आपका मिशन`)} title={day.target?.title ?? ""} note={t("Do it today. It only takes a couple of minutes.", "आज ही कीजिए. बस दो मिनट लगेंगे.")} />
     ) : step === "see" ? (
-      <Stage model="coin" kicker={t(`Day ${day.day} · done`, `दिन ${day.day} · पूरा`)} title={t.hi ? <>स्ट्रीट पर एक <Accent>और दिन.</Accent></> : <>Another one on the <Accent>street.</Accent></>} note={day.target ? t(`Mission: ${day.target.title}`, `मिशन: ${day.target.title}`) : undefined} />
+      <Stage model="coin" kicker={t(`Lesson ${lp.pos} · done`, `पाठ ${lp.pos} · पूरा`)} title={t.hi ? <>स्ट्रीट पर एक <Accent>और दिन.</Accent></> : <>Another one on the <Accent>street.</Accent></>} note={day.target ? t(`Mission: ${day.target.title}`, `मिशन: ${day.target.title}`) : undefined} />
     ) : (
-      <Stage model="target" kicker={t(`Day ${day.day} · your turn`, `दिन ${day.day} · आपकी बारी`)} title={t("One quick task.", "एक छोटा सा टास्क.")} note={t("No wrong way to try. Fizz has your back.", "ट्राई करने का कोई ग़लत तरीक़ा नहीं. फ़िज़ आपके साथ है.")} />
+      <Stage model="target" kicker={t(`Lesson ${lp.pos} · your turn`, `पाठ ${lp.pos} · आपकी बारी`)} title={t("One quick task.", "एक छोटा सा टास्क.")} note={t("No wrong way to try. Fizz has your back.", "ट्राई करने का कोई ग़लत तरीक़ा नहीं. फ़िज़ आपके साथ है.")} />
     );
 
   return (

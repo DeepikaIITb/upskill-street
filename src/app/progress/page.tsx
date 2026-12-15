@@ -5,16 +5,17 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Stage } from "@/components/Model";
 import { Accent, Headline, Label, Screen, TopBar } from "@/components/ui";
-import { BADGES, COURSE, getDay, isGraded, type Day } from "@/lib/course";
+import { BADGES, getDay, type Day } from "@/lib/course";
 import { shareBadge } from "@/lib/badgeImage";
 import { useStore } from "@/lib/useStore";
-import { nextIn } from "@/lib/progress";
-import { TOPICS } from "@/lib/topics";
+import { lessonState, nextIn } from "@/lib/progress";
+import { pointsOf } from "@/lib/stats";
+import { lessonPos, TOPICS } from "@/lib/topics";
 import { WordSheet } from "@/components/WordSheet";
 import { SkillStrip } from "@/components/Skills";
 import { useT } from "@/lib/i18n";
 
-type TileState = "done" | "next" | "open";
+type TileState = "done" | "next" | "open" | "locked";
 
 /** A learned word as a small pill; tap it for the full explanation (and Fizz saying it). */
 function WordPill({ day, onOpen }: { day: Day; onOpen: () => void }) {
@@ -37,13 +38,22 @@ function WordPill({ day, onOpen }: { day: Day; onOpen: () => void }) {
 function Tile({ day, pos, state }: { day: number; pos: number; state: TileState }) {
   const t = useT();
   const label = t.hi
-    ? `पाठ ${pos}, ${{ done: "पूरा", next: "अगला", open: "खुला है" }[state]}`
-    : `Lesson ${pos}, ${{ done: "done", next: "next", open: "open" }[state]}`;
+    ? `पाठ ${pos}, ${{ done: "पूरा", next: "अगला", open: "खुला है", locked: "बाद में खुलेगा" }[state]}`
+    : `Lesson ${pos}, ${{ done: "done", next: "next", open: "open", locked: "opens later" }[state]}`;
   const look = {
     done: "sphere sphere-coral text-white shadow-stamp",
     next: "pulse border-2 border-coral bg-paper text-coral-ink",
     open: "border-2 border-slate/40 bg-paper text-slate",
+    locked: "border-2 border-dashed border-slate/30 bg-paper text-slate/50",
   }[state];
+  if (state === "locked")
+    return (
+      <li>
+        <span aria-label={label} className={`mx-auto grid h-9 w-9 place-items-center rounded-full font-mono text-[0.78rem] font-bold ${look}`}>
+          {pos}
+        </span>
+      </li>
+    );
   return (
     <li>
       <Link href={`/day/${day}`} aria-label={label} className={`mx-auto grid h-9 w-9 place-items-center rounded-full font-mono text-[0.78rem] font-bold transition-transform active:scale-90 ${look}`}>
@@ -61,10 +71,10 @@ function BadgeChip({ spec, earned, daysLeft, name }: { spec: (typeof BADGES)[num
       <span
         className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-mono text-[0.8rem] font-bold ${earned ? "bg-coral text-white" : "border-2 border-dashed border-muted text-muted"}`}
       >
-        {spec.day}
+        {lessonPos(spec.day).pos}
       </span>
       <span className="min-w-0 text-left">
-        <span className="block font-serif text-[0.92rem] font-bold italic leading-tight text-slate">{spec.title}</span>
+        <span className="block font-serif text-[0.92rem] font-bold italic leading-tight text-slate">{t(spec.title, spec.titleHi)}</span>
         <span className="label mt-0.5 block text-[0.52rem] leading-tight text-muted">{msg || (earned ? t("Tap to share on WhatsApp", "WhatsApp पर शेयर करने के लिए टैप करें") : t(`Unlocks in ${daysLeft} ${daysLeft === 1 ? "day" : "days"}`, `${daysLeft} दिन में खुलेगा`))}</span>
       </span>
     </>
@@ -98,14 +108,21 @@ export default function Progress() {
 
   const { store, status } = snap;
   const name = store.profile!.firstName;
-  const doneCount = status.completedCount;
-  const graded = Object.values(store.done).filter((r) => {
-    const d = getDay(r.day);
-    return d && isGraded(d.task.type);
-  });
-  const right = graded.filter((r) => r.correct === true).length;
+  // every "x/y correct" comes from the same scorer as the result screen: parts right out of parts asked
+  const pts = Object.values(store.done)
+    .map((r) => {
+      const d = getDay(r.day);
+      return d ? pointsOf(d, r.answer) : null;
+    })
+    .filter((p): p is { right: number; total: number } => !!p);
+  const right = pts.reduce((a, p) => a + p.right, 0);
+  const asked = pts.reduce((a, p) => a + p.total, 0);
   const missions = Object.keys(store.missions).length;
-  const words = COURSE.days.filter((d) => d.tech).map((d) => getDay(d.day, t.lang)!); // shown in the learner's language
+  // the AI path in its own order (the starter lesson first), in the learner's language
+  const aiPath = TOPICS.find((tp) => tp.id === "ai")!.days;
+  const words = aiPath.filter((d) => getDay(d)?.tech).map((d) => getDay(d, t.lang)!);
+  // lessons on the AI path still to do before a badge's lesson, that one included
+  const lessonsLeft = (badgeDay: number) => aiPath.slice(0, aiPath.indexOf(badgeDay) + 1).filter((d) => !store.done[d]).length;
 
   // every lesson across all topics: the big number counts these
   const allDays = TOPICS.flatMap((tp) => tp.days).filter((d) => getDay(d));
@@ -152,7 +169,7 @@ export default function Progress() {
             )}
           </Headline>
           <p className="mt-1.5 font-mono text-xs text-muted">
-            {right}/{graded.length} {t("spot on", "सही")} · 🎯 {missions} {t(missions === 1 ? "mission" : "missions", "मिशन")}
+            {right}/{asked} {t("answers right", "जवाब सही")} · 🎯 {missions} {t(missions === 1 ? "mission" : "missions", "मिशन")}
             {status.streak.count > 0 && <> · 🔥 {t(`${status.streak.count} in a row`, `लगातार ${status.streak.count}`)}</>}
           </p>
         </div>
@@ -175,7 +192,7 @@ export default function Progress() {
               </p>
               <ol className="mt-1 grid grid-cols-8 gap-1">
                 {days.map((d, i) => (
-                  <Tile key={d} day={d} pos={i + 1} state={store.done[d] ? "done" : d === next ? "next" : "open"} />
+                  <Tile key={d} day={d} pos={i + 1} state={store.done[d] ? "done" : lessonState(d, store) !== "open" ? "locked" : d === next ? "next" : "open"} />
                 ))}
               </ol>
             </div>
@@ -204,7 +221,7 @@ export default function Progress() {
 
       <section className="grid shrink-0 grid-cols-2 gap-2" aria-label={t("Badges", "बैज")}>
         {BADGES.map((b) => (
-          <BadgeChip key={b.day} spec={b} earned={!!store.done[b.day]} daysLeft={Math.max(1, b.day - doneCount)} name={name} />
+          <BadgeChip key={b.day} spec={b} earned={!!store.done[b.day]} daysLeft={Math.max(1, lessonsLeft(b.day))} name={name} />
         ))}
       </section>
       </div>

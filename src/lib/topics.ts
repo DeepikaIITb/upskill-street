@@ -1,8 +1,8 @@
 import type { Day } from "./course";
 
 /**
- * Topics: separate paths a learner can pick from, Duolingo style. Every lesson is open any time;
- * the path only suggests an order. Lessons keep one global number (it's the key for progress,
+ * Topics: separate paths a learner can pick from, Duolingo style. Each path opens one new lesson
+ * a day (see lessonState in progress.ts), so the course stays a few minutes a day. Lessons keep one global number (it's the key for progress,
  * the database and audio), but on screen they're shown as "Lesson 2 of 5" within their topic.
  *
  * Number ranges (the database accepts 1 to 60):
@@ -80,9 +80,9 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
         type: "quiz",
         prompt: "Three quick ones about prompts.",
         questions: [
-          { q: "You want a recipe from AI. Where do you write it?", options: ["In the typing box at the bottom", "In the phone's Settings", "In the Play Store"], answer: 0 },
-          { q: "Which one is a prompt?", options: ["The ChatGPT app icon", "\"Tell me an easy aloo paratha recipe in 5 steps\"", "AI's reply"], answer: 1 },
-          { q: "In which language can you write a prompt?", options: ["Only English", "Hindi too, and you can even speak it"], answer: 1 },
+          { q: "You want a recipe from AI. Where do you write it?", options: ["In the typing box at the bottom", "In the phone's Settings", "In the Play Store"], answer: 0, why: "Every AI app has a typing box at the bottom, just like a WhatsApp chat." },
+          { q: "Which one is a prompt?", options: ["The ChatGPT app icon", "\"Tell me an easy aloo paratha recipe in 5 steps\"", "AI's reply"], answer: 1, why: "A prompt is the message you send to AI. The icon is just the app, and the reply comes from AI." },
+          { q: "In which language can you write a prompt?", options: ["Only English", "Hindi too, and you can even speak it"], answer: 1, why: "AI understands Hindi. You can type it or tap the mic and speak." },
         ],
       },
       answer: null,
@@ -92,6 +92,7 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
         title: "Send your first prompt",
         steps: ["Open any AI app (ChatGPT, Gemini, or Meta AI in WhatsApp)", "In the bottom box type: \"Suggest 3 easy dinners for tonight\"", "Press send ➤ and read the reply"],
         done_when: "AI has replied to your prompt.",
+        copy: "Suggest 3 easy dinners for tonight",
         minutes: 2,
       },
     },
@@ -105,23 +106,24 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
       ],
       tech: {
         full: "AI को दिया गया आपका निर्देश",
-        body: "AI app में आप जो भी लिखते या बोलते हैं. कोई सवाल, कोई काम, कोई गुज़ारिश. AI उसे पढ़ता है और जवाब देता है.",
+        body: "AI app में आप जो भी लिखती या बोलती हैं. कोई सवाल, कोई काम, कोई गुज़ारिश. AI उसे पढ़ता है और जवाब देता है.",
         example: "आप  → \"रात के खाने के 3 आसान सुझाव दो\"\n        ↑ यही प्रॉम्प्ट है\nAI   → 1. खिचड़ी  2. पोहा  3. उपमा",
       },
       task: {
         prompt: "प्रॉम्प्ट पर तीन छोटे सवाल.",
         questions: [
-          { q: "आपको AI से रेसिपी पूछनी है. कहाँ लिखेंगे?", options: ["सबसे नीचे वाले लिखने के डिब्बे में", "फ़ोन की सेटिंग में", "Play Store में"] },
-          { q: "इनमें से प्रॉम्प्ट कौन सा है?", options: ["ChatGPT ऐप का निशान", "\"आलू पराठे की आसान विधि 5 स्टेप में बताओ\"", "AI का जवाब"] },
-          { q: "प्रॉम्प्ट किस भाषा में लिख सकते हैं?", options: ["सिर्फ़ अंग्रेज़ी में", "हिंदी में भी, और बोलकर भी"] },
+          { q: "आपको AI से रेसिपी पूछनी है. कहाँ लिखेंगे?", options: ["सबसे नीचे वाले लिखने के डिब्बे में", "फ़ोन की सेटिंग में", "Play Store में"], why: "हर AI app में सबसे नीचे लिखने का डिब्बा होता है, बिल्कुल WhatsApp चैट जैसा." },
+          { q: "इनमें से प्रॉम्प्ट कौन सा है?", options: ["ChatGPT ऐप का निशान", "\"आलू पराठे की आसान विधि 5 स्टेप में बताओ\"", "AI का जवाब"], why: "प्रॉम्प्ट वो मैसेज है जो आप AI को भेजती हैं. निशान तो बस app है, और जवाब AI देता है." },
+          { q: "प्रॉम्प्ट किस भाषा में लिख सकते हैं?", options: ["सिर्फ़ अंग्रेज़ी में", "हिंदी में भी, और बोलकर भी"], why: "AI हिंदी समझता है. लिखकर पूछिए, या माइक दबाकर बोलिए." },
         ],
       },
-      explanation: "प्रॉम्प्ट बस वो बात है जो आप AI से कहते हैं, नीचे वाले डिब्बे में लिखकर या माइक से बोलकर. हिंदी बिल्कुल चलेगी.",
-      fizz_line: "प्रॉम्प्ट तो आप सालों से लिख रहे हैं. अब AI भी पढ़ता है.",
+      explanation: "प्रॉम्प्ट बस वो बात है जो आप AI से कहती हैं, नीचे वाले डिब्बे में लिखकर या माइक से बोलकर. हिंदी बिल्कुल चलेगी.",
+      fizz_line: "प्रॉम्प्ट तो आप सालों से लिख रही हैं. अब AI भी पढ़ता है.",
       target: {
         title: "अपना पहला प्रॉम्प्ट भेजिए",
         steps: ["कोई भी AI app खोलिए (ChatGPT, Gemini या WhatsApp का Meta AI)", "नीचे के डिब्बे में लिखिए: \"आज रात के खाने के 3 आसान सुझाव दो\"", "भेजिए ➤ और जवाब पढ़िए"],
         done_when: "AI ने आपके प्रॉम्प्ट का जवाब दे दिया.",
+        copy: "आज रात के खाने के 3 आसान सुझाव दो",
       },
     },
   },
@@ -140,9 +142,9 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
         type: "quiz",
         prompt: "Three quick ones.",
         questions: [
-          { q: "You want to see your daughter while you talk. Which icon?", options: ["📹 camera", "📞 phone", "📎 clip"], answer: 0 },
-          { q: "Where are these icons?", options: ["Top right of the chat", "In Settings", "In the Gallery"], answer: 0 },
-          { q: "How do you end the call?", options: ["Tap the red button", "Turn the phone off"], answer: 0 },
+          { q: "You want to see your daughter while you talk. Which icon?", options: ["📹 camera", "📞 phone", "📎 clip"], answer: 0, why: "The camera 📹 starts a video call. The phone 📞 is for voice only." },
+          { q: "Where are these icons?", options: ["Top right of the chat", "In Settings", "In the Gallery"], answer: 0, why: "Both call icons sit at the top right of the person's chat." },
+          { q: "How do you end the call?", options: ["Tap the red button", "Turn the phone off"], answer: 0, why: "The red button cuts the call. No need to switch the phone off." },
         ],
       },
       answer: null,
@@ -160,9 +162,9 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
       task: {
         prompt: "तीन छोटे सवाल.",
         questions: [
-          { q: "बात करते समय बेटी को देखना है. कौन सा निशान?", options: ["📹 कैमरा", "📞 फ़ोन", "📎 पिन"] },
-          { q: "ये निशान कहाँ मिलेंगे?", options: ["चैट में ऊपर दाईं ओर", "सेटिंग में", "गैलरी में"] },
-          { q: "कॉल कैसे बंद करेंगे?", options: ["लाल बटन दबाकर", "फ़ोन बंद करके"] },
+          { q: "बात करते समय बेटी को देखना है. कौन सा निशान?", options: ["📹 कैमरा", "📞 फ़ोन", "📎 पिन"], why: "कैमरा 📹 से वीडियो कॉल होती है. फ़ोन 📞 से सिर्फ़ आवाज़ वाली कॉल." },
+          { q: "ये निशान कहाँ मिलेंगे?", options: ["चैट में ऊपर दाईं ओर", "सेटिंग में", "गैलरी में"], why: "दोनों कॉल वाले निशान उसी की चैट में ऊपर दाईं ओर होते हैं." },
+          { q: "कॉल कैसे बंद करेंगे?", options: ["लाल बटन दबाकर", "फ़ोन बंद करके"], why: "लाल बटन दबाते ही कॉल कट जाती है. फ़ोन बंद करने की ज़रूरत नहीं." },
         ],
       },
       explanation: "जिससे बात करनी है उसकी चैट खोलिए, ऊपर 📹 दबाइए, और बंद करने के लिए लाल बटन.",
@@ -183,8 +185,8 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
         type: "quiz",
         prompt: "Two quick ones.",
         questions: [
-          { q: "Typing is slow. What can you do?", options: ["Tap 🎤 on the keyboard and speak", "Stop sending messages"], answer: 0 },
-          { q: "The phone wrote what you said. Now?", options: ["Read it once, then send", "Send without looking"], answer: 0 },
+          { q: "Typing is slow. What can you do?", options: ["Tap 🎤 on the keyboard and speak", "Stop sending messages"], answer: 0, why: "The 🎤 on the keyboard writes down what you say." },
+          { q: "The phone wrote what you said. Now?", options: ["Read it once, then send", "Send without looking"], answer: 0, why: "Sometimes a word comes out wrong, so read it once first." },
         ],
       },
       answer: null,
@@ -202,8 +204,8 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
       task: {
         prompt: "दो छोटे सवाल.",
         questions: [
-          { q: "टाइप करने में देर लगती है. क्या करें?", options: ["कीबोर्ड पर 🎤 दबाकर बोलें", "मैसेज भेजना छोड़ दें"] },
-          { q: "फ़ोन ने आपकी बात लिख दी. अब?", options: ["एक बार पढ़कर भेजें", "बिना देखे भेज दें"] },
+          { q: "टाइप करने में देर लगती है. क्या करें?", options: ["कीबोर्ड पर 🎤 दबाकर बोलें", "मैसेज भेजना छोड़ दें"], why: "कीबोर्ड का 🎤 आपकी बोली हुई बात लिख देता है." },
+          { q: "फ़ोन ने आपकी बात लिख दी. अब?", options: ["एक बार पढ़कर भेजें", "बिना देखे भेज दें"], why: "कभी कभी कोई शब्द ग़लत लिख जाता है, इसलिए एक बार पढ़ लीजिए." },
         ],
       },
       explanation: "कीबोर्ड का 🎤 आपकी आवाज़ को लिखाई में बदल देता है. भेजने से पहले एक बार पढ़ लीजिए.",
@@ -261,8 +263,8 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
         type: "quiz",
         prompt: "Two quick ones.",
         questions: [
-          { q: "Where are all your photos?", options: ["Gallery or Photos app", "Calculator", "Contacts"], answer: 0 },
-          { q: "To send a photo to your sister:", options: ["Open it, tap Share, pick WhatsApp", "Take a photo of the screen with another phone"], answer: 0 },
+          { q: "Where are all your photos?", options: ["Gallery or Photos app", "Calculator", "Contacts"], answer: 0, why: "Every photo you take or receive is kept in the Gallery or Photos app." },
+          { q: "To send a photo to your sister:", options: ["Open it, tap Share, pick WhatsApp", "Take a photo of the screen with another phone"], answer: 0, why: "Share sends the real photo straight to WhatsApp, clear and quick." },
         ],
       },
       answer: null,
@@ -273,15 +275,15 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
     hi: {
       title: "कोई भी फ़ोटो जल्दी ढूँढिए",
       cards: [
-        { heading: "फ़ोटो गैलरी में रहती हैं", body: "जो भी फ़ोटो आप खींचते हैं या WhatsApp पर आती है, वो गैलरी या Photos ऐप 🖼️ में मिलती है." },
+        { heading: "फ़ोटो गैलरी में रहती हैं", body: "जो भी फ़ोटो आप खींचती हैं या WhatsApp पर आती है, वो गैलरी या Photos ऐप 🖼️ में मिलती है." },
         { heading: "एक शब्द से खोजिए", body: "Google Photos में ऊपर खोज वाले डिब्बे में \"केक\" या \"मंदिर\" जैसा शब्द लिखिए, वो फ़ोटो ढूँढ देगा." },
         { heading: "एक टैप में भेजिए", body: "फ़ोटो खोलिए, शेयर दबाइए, WhatsApp चुनिए, व्यक्ति चुनिए. हो गया." },
       ],
       task: {
         prompt: "दो छोटे सवाल.",
         questions: [
-          { q: "आपकी सारी फ़ोटो कहाँ हैं?", options: ["गैलरी या Photos ऐप में", "कैलकुलेटर में", "कॉन्टैक्ट्स में"] },
-          { q: "बहन को फ़ोटो भेजनी है:", options: ["फ़ोटो खोलें, शेयर दबाएँ, WhatsApp चुनें", "दूसरे फ़ोन से स्क्रीन की फ़ोटो खींचें"] },
+          { q: "आपकी सारी फ़ोटो कहाँ हैं?", options: ["गैलरी या Photos ऐप में", "कैलकुलेटर में", "कॉन्टैक्ट्स में"], why: "आपकी खींची या आई हुई हर फ़ोटो गैलरी या Photos ऐप में रहती है." },
+          { q: "बहन को फ़ोटो भेजनी है:", options: ["फ़ोटो खोलें, शेयर दबाएँ, WhatsApp चुनें", "दूसरे फ़ोन से स्क्रीन की फ़ोटो खींचें"], why: "शेयर दबाने से असली फ़ोटो सीधे WhatsApp पर चली जाती है, साफ़ और जल्दी." },
         ],
       },
       explanation: "गैलरी या Photos में सब कुछ है. एक शब्द से खोजिए, फिर शेयर से भेजिए.",
@@ -319,7 +321,7 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
       ],
       task: {
         prompt: "सुरक्षित या ख़तरा? हर कार्ड छाँटिए.",
-        items: ["फ़ोन करने वाला कहता है वो बैंक से है और OTP माँगता है", "अपने ही ऐप में पेमेंट करते समय OTP आप ख़ुद डालते हैं", "WhatsApp पर कोई कहता है \"ग़लती से OTP चला गया, बता दो\"", "आप OTP पढ़ते हैं और किसी को नहीं बताते"],
+        items: ["फ़ोन करने वाला कहता है वो बैंक से है और OTP माँगता है", "अपने ही ऐप में पेमेंट करते समय OTP आप ख़ुद डालती हैं", "WhatsApp पर कोई कहता है \"ग़लती से OTP चला गया, बता दो\"", "आप OTP पढ़ती हैं और किसी को नहीं बतातीं"],
         labels: { good: "सुरक्षित", bad: "ख़तरा" },
       },
       explanation: "OTP सिर्फ़ आपके लिए है, आपके अपने ऐप में, आपके हाथ से. जो भी माँगे, वो चोरी की कोशिश है.",
@@ -339,8 +341,8 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
         type: "quiz",
         prompt: "Two important ones.",
         questions: [
-          { q: "A buyer for your old sofa says: \"I've sent a request, enter your PIN to get the money.\" What happens if you do?", options: ["Money comes to you", "Money goes from you to them"], answer: 1 },
-          { q: "When do you enter your UPI PIN?", options: ["Only when you are paying someone", "Whenever money is coming in"], answer: 0 },
+          { q: "A buyer for your old sofa says: \"I've sent a request, enter your PIN to get the money.\" What happens if you do?", options: ["Money comes to you", "Money goes from you to them"], answer: 1, why: "Entering your PIN always sends money out. To receive money you never need it." },
+          { q: "When do you enter your UPI PIN?", options: ["Only when you are paying someone", "Whenever money is coming in"], answer: 0, why: "The PIN is only for paying. Money coming in needs no PIN at all." },
         ],
       },
       answer: null,
@@ -357,8 +359,8 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
       task: {
         prompt: "दो ज़रूरी सवाल.",
         questions: [
-          { q: "पुराना सोफ़ा ख़रीदने वाला कहता है: \"रिक्वेस्ट भेजी है, पैसे पाने के लिए PIN डालो.\" PIN डाला तो?", options: ["पैसे आपके पास आएँगे", "पैसे आपसे उसके पास जाएँगे"] },
-          { q: "UPI PIN कब डालते हैं?", options: ["सिर्फ़ जब आप किसी को पैसे दे रहे हों", "जब भी पैसे आ रहे हों"] },
+          { q: "पुराना सोफ़ा ख़रीदने वाला कहता है: \"रिक्वेस्ट भेजी है, पैसे पाने के लिए PIN डालो.\" PIN डाला तो?", options: ["पैसे आपके पास आएँगे", "पैसे आपसे उसके पास जाएँगे"], why: "PIN डालने से पैसे हमेशा आपके खाते से जाते हैं. पैसे पाने के लिए PIN कभी नहीं लगता." },
+          { q: "UPI PIN कब डालते हैं?", options: ["सिर्फ़ जब आप किसी को पैसे दे रहे हों", "जब भी पैसे आ रहे हों"], why: "PIN सिर्फ़ पैसे देने के लिए है. पैसे आने पर कोई PIN नहीं लगता." },
         ],
       },
       explanation: "PIN डालने का मतलब हमेशा पैसा भेजना है. पैसा पाने के लिए PIN की कभी ज़रूरत नहीं.",
@@ -421,8 +423,8 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
         type: "quiz",
         prompt: "Two quick ones.",
         questions: [
-          { q: "A caller says your son is in trouble and wants money now. First step?", options: ["Cut and call your son yourself", "Send the money quickly"], answer: 0 },
-          { q: "Money was taken by a fraud. Which number?", options: ["1930", "100 only after a week"], answer: 0 },
+          { q: "A caller says your son is in trouble and wants money now. First step?", options: ["Cut and call your son yourself", "Send the money quickly"], answer: 0, why: "Fraudsters use fear and hurry. Cut the call and check with your son yourself." },
+          { q: "Money was taken by a fraud. Which number?", options: ["1930", "100 only after a week"], answer: 0, why: "1930 is the cyber fraud helpline. Call it as soon as you can." },
         ],
       },
       answer: null,
@@ -440,8 +442,8 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
       task: {
         prompt: "दो छोटे सवाल.",
         questions: [
-          { q: "फ़ोन वाला कहता है बेटा मुसीबत में है, अभी पैसे भेजो. पहला क़दम?", options: ["फ़ोन काटकर ख़ुद बेटे को फ़ोन करें", "जल्दी से पैसे भेज दें"] },
-          { q: "धोखे से पैसे कट गए. कौन सा नंबर?", options: ["1930", "हफ़्ते भर बाद 100"] },
+          { q: "फ़ोन वाला कहता है बेटा मुसीबत में है, अभी पैसे भेजो. पहला क़दम?", options: ["फ़ोन काटकर ख़ुद बेटे को फ़ोन करें", "जल्दी से पैसे भेज दें"], why: "धोखेबाज़ डर और जल्दी का फ़ायदा उठाते हैं. फ़ोन काटिए और ख़ुद बेटे से बात कीजिए." },
+          { q: "धोखे से पैसे कट गए. कौन सा नंबर?", options: ["1930", "हफ़्ते भर बाद 100"], why: "1930 साइबर धोखे की हेल्पलाइन है. जितनी जल्दी हो सके, मिलाइए." },
         ],
       },
       explanation: "धोखेबाज़ डर और जल्दी का इस्तेमाल करते हैं. फ़ोन काटिए, अपनों से पूछिए, और पैसे गए हों तो 1930 मिलाइए.",

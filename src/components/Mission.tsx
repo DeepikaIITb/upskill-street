@@ -9,7 +9,7 @@ import { load, setMission } from "@/lib/progress";
 import { Still } from "./Model";
 import { Accent, Button } from "./ui";
 
-function useMissionDone(day: number) {
+export function useMissionDone(day: number) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     const read = () => setDone(!!load().missions[day]);
@@ -27,6 +27,35 @@ function MustDo({ minutes }: { minutes: number }) {
     <div className="flex items-center justify-between gap-2 bg-coral px-4 py-1.5 text-white">
       <span className="label text-[0.62rem] font-bold">⭐ {tr("Don't skip this", "इसे मत छोड़िए")}</span>
       <span className="label text-[0.62rem]">{tr(`only ${minutes} min`, `बस ${minutes} मिनट`)}</span>
+    </div>
+  );
+}
+
+/** copies the mission's prompt, so she can paste it straight into ChatGPT, Gemini or Meta AI */
+function CopyPrompt({ text }: { text: string }) {
+  const tr = useT();
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const el = document.createElement("textarea");
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      el.remove();
+    }
+    buzz(12);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+  return (
+    <div className="mt-3 rounded-2xl border-2 border-slate/30 bg-white/70 p-3">
+      <p className="font-mono text-[0.9rem] leading-snug text-slate">{text}</p>
+      <button type="button" onClick={copy} className="squish mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-slate bg-paper text-[1rem] font-bold text-slate">
+        {copied ? tr("Copied ✓ Now paste it in the AI app", "कॉपी हो गया ✓ अब AI app में पेस्ट कीजिए") : tr("📋 Copy this prompt", "📋 ये प्रॉम्प्ट कॉपी कीजिए")}
+      </button>
     </div>
   );
 }
@@ -102,6 +131,7 @@ export function Mission({ day, compact = false, readOnly = false, className = ""
       {open && (
         <div className="rise-in px-4 pb-4">
           <Steps steps={t.steps} />
+          {t.copy && !done && <CopyPrompt text={t.copy} />}
           <p className={`mt-3 text-[0.85rem] ${done ? "text-navy/80" : "text-muted"}`}>
             <span className="label text-[0.58rem]">{tr("Done when: ", "पूरा तब: ")}</span>
             {t.done_when}
@@ -180,6 +210,7 @@ export function MissionStep({ day, onNext, preview = false }: { day: Day; onNext
         </div>
         <div className="px-4 pt-4 pb-4">
           <Steps steps={t.steps} big />
+          {t.copy && !done && <CopyPrompt text={t.copy} />}
           <p className={`mt-4 text-[0.92rem] ${done ? "text-navy/80" : "text-muted"}`}>
             <span className="label text-[0.6rem]">{tr("Done when: ", "पूरा तब: ")}</span>
             {t.done_when}
@@ -199,7 +230,7 @@ export function MissionStep({ day, onNext, preview = false }: { day: Day; onNext
           <>
             <Button onClick={mark}>{tr("I did it ✓", "मैंने कर लिया ✓")}</Button>
             <Button variant="ghost" onClick={onNext}>
-              {tr("I'll do it later · see my result →", "बाद में करूँगा · नतीजा देखें →")}
+              {tr("I'll do it later · see my result →", "बाद में · नतीजा देखें →")}
             </Button>
           </>
         )}

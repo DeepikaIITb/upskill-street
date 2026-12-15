@@ -36,12 +36,30 @@ const ASKS: Ask[] = [
 
 type Phase = "box" | "pick" | "send" | "reply" | "done";
 
+/** a greeting gets a greeting back; anything else gets an honest "a real app will answer this" */
+const GREETING = /^(नमस्ते|नमस्कार|राम राम|जय श्री कृष्ण|हेलो|हैलो|हाय|hi|hii+|hello|hey|namaste|good morning|गुड मॉर्निंग)[\s!.,🙏]*$/i;
+function pretendReply(q: string, t: (en: string, hi: string) => string) {
+  if (GREETING.test(q.trim())) return t("Namaste! 🙏 What can I help you with today?", "नमस्ते! 🙏 बताइए, आज मैं आपकी क्या मदद करूँ?");
+  return t("Got it! A real AI app will give you a full answer to this. 🙂", "ठीक है! असली AI app में इसका पूरा जवाब मिलेगा. 🙂");
+}
+
+/** the phone's own speech-to-text, where the browser has it (Chrome on Android does) */
+type Recognition = { lang: string; interimResults: boolean; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; start: () => void };
+function makeRecognition(): Recognition | null {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
+  const C = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+  return C ? new C() : null;
+}
+
 export function PromptDemo({ onEnd }: { onEnd: () => void }) {
   const t = useT();
   const [phase, setPhase] = useState<Phase>("box");
   const [text, setText] = useState("");
   const [sent, setSent] = useState<{ q: string; a: string } | null>(null);
   const [typingAi, setTypingAi] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [micTip, setMicTip] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const chat = useRef<HTMLDivElement>(null);
   const typer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -71,7 +89,7 @@ export function PromptDemo({ onEnd }: { onEnd: () => void }) {
     const q = text.trim();
     if (!q) return;
     const known = ASKS.find((a) => a.hi === q || a.en === q);
-    const a = known ? (t.hi ? known.replyHi : known.replyEn) : t("Good question! A real AI app will give you a full answer to this. 🙂", "बढ़िया सवाल! असली AI app में इसका पूरा जवाब मिलेगा. 🙂");
+    const a = known ? (t.hi ? known.replyHi : known.replyEn) : pretendReply(q, t);
     setSent({ q, a });
     setText("");
     input.current?.blur();
@@ -86,7 +104,36 @@ export function PromptDemo({ onEnd }: { onEnd: () => void }) {
     }, 1300);
   };
 
-  const fizzLine = {
+  /** 🎤: speak the prompt. If this browser can't listen, say how it works in a real app instead. */
+  const speak = () => {
+    const r = makeRecognition();
+    if (!r) {
+      setMicTip(true);
+      if (phase === "box") setPhase("pick");
+      return;
+    }
+    r.lang = t.hi ? "hi-IN" : "en-IN";
+    r.interimResults = true;
+    r.onresult = (e) => {
+      const said = Array.from(e.results).map((x) => x[0]?.transcript ?? "").join("");
+      setText(said);
+      if (said.trim()) setPhase("send");
+    };
+    r.onend = r.onerror = () => setListening(false);
+    setListening(true);
+    try {
+      r.start();
+    } catch {
+      setListening(false);
+      setMicTip(true);
+    }
+  };
+
+  const fizzLine = micTip && phase !== "reply" && phase !== "done"
+    ? t("In real AI apps, tap 🎤 and speak. Here, tap a line below or type.", "असली AI app में 🎤 दबाकर बोलिए. यहाँ नीचे की किसी लाइन पर टैप कीजिए या लिखिए.")
+    : listening
+      ? t("Listening… speak now.", "सुन रहे हैं… अब बोलिए.")
+      : {
     box: t("See the box at the bottom? That's where you talk to AI. Tap it.", "नीचे वाला डिब्बा दिखा? यहीं AI से बात करते हैं. इस पर टैप कीजिए."),
     pick: t("What should we ask? Tap one, or type your own.", "क्या पूछें? किसी एक पर टैप कीजिए, या ख़ुद लिखिए."),
     send: t("Now press send ➤", "अब भेजने वाला बटन ➤ दबाइए"),
@@ -174,9 +221,15 @@ export function PromptDemo({ onEnd }: { onEnd: () => void }) {
             disabled={phase === "reply"}
             className={`h-12 min-w-0 flex-1 rounded-full border-2 bg-white px-4 text-[1rem] text-[#2F3E4C] placeholder:text-[#4F5D6B] focus:outline-none ${phase === "box" ? "target-glow border-coral" : "border-slate/30"}`}
           />
-          <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[1.2rem]" title={t("Mic: speak instead of typing", "माइक: लिखने की जगह बोलिए")}>
+          <button
+            type="button"
+            onClick={speak}
+            disabled={phase === "reply"}
+            aria-label={t("Mic: speak instead of typing", "माइक: लिखने की जगह बोलिए")}
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-full text-[1.2rem] transition-transform active:scale-90 ${listening ? "target-glow bg-coral/20" : ""}`}
+          >
             🎤
-          </span>
+          </button>
           <button
             type="submit"
             disabled={!text.trim() || phase === "reply"}
@@ -195,7 +248,7 @@ export function PromptDemo({ onEnd }: { onEnd: () => void }) {
 
       {phase === "done" && (
         <div className="rise-in mt-3 shrink-0 rounded-2xl border-2 border-slate bg-paper p-3">
-          <p className="text-[1.05rem] leading-snug font-bold text-slate">{t("Prompt = what you tell AI.", "प्रॉम्प्ट = जो आप AI से कहते हैं.")}</p>
+          <p className="text-[1.05rem] leading-snug font-bold text-slate">{t("Prompt = what you tell AI.", "प्रॉम्प्ट = जो आप AI से कहती हैं.")}</p>
           <p className="mt-1 text-[0.95rem] leading-snug text-muted">
             {t(
               "This same box is at the bottom of ChatGPT, Gemini, and Meta AI in WhatsApp. Tap 🎤 to say it in Hindi.",

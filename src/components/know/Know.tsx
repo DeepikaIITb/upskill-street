@@ -30,7 +30,8 @@ function duration(s: Slide) {
 
 /** what Fizz says on each slide (must match slides() in scripts/make-voice.py) */
 function script(s: Slide, day: number, title: string) {
-  if (s.kind === "cover") return joinSentences(`Day ${day}`, title);
+  // the title only: lessons are numbered by their place on a path, so a spoken "Day N" would be wrong
+  if (s.kind === "cover") return joinSentences(title);
   if (s.kind === "card") return joinSentences(s.card.heading, s.card.body);
   if (s.kind === "tech") return techScript(s.tech);
   return "That's the idea. Your turn! Tap the button below.";

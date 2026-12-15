@@ -2,20 +2,20 @@
  "_about": "Hindi narration for Fizz. Write it the way people actually talk: everyday Hindi with the English words people use (ईमेल, चेक, सोर्स), in full, connected sentences, never headline fragments. Each slide: 'en' is the exact English it translates, 'hi' is what Fizz says. Word-of-the-day lines start with 'आज का शब्द है <word>.' (the app shows the rest as the Hindi explanation). If the English card changes, re-translate 'hi' and copy the new English into 'en', then run python scripts/make-voice.py. Write English words in Devanagari: the Hindi voice can't read Latin letters.",
  "slides": {
   "d1-0": {
-   "en": "Day 1. What AI is good (and bad) at.",
-   "hi": "आज पहला दिन है. आज हम समझेंगे कि एआई किन कामों में अच्छा है, और किन कामों में नहीं."
+   "en": "What AI is good (and bad) at.",
+   "hi": "आज हम समझेंगे कि एआई किन कामों में अच्छा है, और किन कामों में नहीं."
   },
   "d1-1": {
-   "en": "Think of it as a fast intern. AI is great at first drafts. Messy notes into a tidy email, a long page into five bullets, a blank page into ten ideas.",
-   "hi": "एआई को एक तेज़ नए सहायक की तरह समझिए. ये पहली रफ़ कॉपी बनाने में बहुत अच्छा है. जैसे बिखरे हुए नोट्स से एक साफ़ ईमेल बनाना, लंबे पेज को पाँच पॉइंट्स में बदलना, या खाली पेज पर दस नए आइडिया लिखना."
+   "en": "Think of it as a fast helper. AI is great at first drafts. Messy points into a tidy WhatsApp message, a long notice into five points, a blank page into ten ideas.",
+   "hi": "इसे एक तेज़ नया सहायक समझिए. एआई पहली रफ़ कॉपी बनाने में बहुत अच्छा है. बिखरी बातों से साफ़ व्हाट्सऐप मैसेज, लंबे नोटिस से पाँच पॉइंट्स, खाली पेज से दस आइडिया."
   },
   "d1-2": {
    "en": "It predicts words, not truth. It writes what usually comes next. That makes it fluent. Fluent is not the same as correct.",
    "hi": "एआई सच नहीं जानता, वो बस अगले शब्द का अंदाज़ा लगाता है. वो वही लिखता है जो आम तौर पर आगे आता है. इसीलिए उसकी बातें सुनने में बहुत अच्छी लगती हैं. लेकिन अच्छा लगना और सही होना, दो अलग बातें हैं."
   },
   "d1-3": {
-   "en": "It can't see your world. Your company's numbers, what your boss meant in that meeting, a file you never shared. If you didn't give it, it doesn't know it.",
-   "hi": "एआई आपकी दुनिया नहीं देख सकता. उसे आपकी कंपनी के नंबर्स नहीं पता. उसे ये नहीं पता कि मीटिंग में बॉस असल में क्या कहना चाहते थे. और जो फ़ाइल आपने उसे दी ही नहीं, वो भी उसे नहीं पता. जो आपने बताया नहीं, वो उसे मालूम नहीं."
+   "en": "It can't see your world. Your family's plans, what the teacher meant in her note, a bill you never shared. If you didn't give it, it doesn't know it.",
+   "hi": "ये आपकी दुनिया नहीं देख सकता. आपके घर के प्लान, टीचर के नोट का असली मतलब, वो बिल जो आपने दिखाया ही नहीं. जो आपने बताया नहीं, वो इसे पता नहीं."
   },
   "d1-4": {
    "en": "Big calls stay with you. Legal, medical and money decisions: use AI to prepare your questions, not to make the call.",
@@ -30,8 +30,8 @@
    "hi": "आज का शब्द है ऍल ऍल ऍम. इसका पूरा नाम है लार्ज लैंग्वेज मॉडल. ये वो इंजन है जो चैटजीपीटी, जेमिनाई और क्लॉड जैसी ऐप्स के अंदर काम करता है. इसने बहुत सारा टेक्स्ट पढ़ा है, और बस एक ही काम सीखा है, कि अगला शब्द क्या होगा. ये काम वो बार बार, बहुत तेज़ी से करता है."
   },
   "d2-0": {
-   "en": "Day 2. Why AI sounds sure even when it's wrong.",
-   "hi": "आज दूसरा दिन है. आज हम समझेंगे कि एआई ग़लत होते हुए भी इतना पक्का क्यों लगता है."
+   "en": "Why AI sounds sure even when it's wrong.",
+   "hi": "आज हम समझेंगे कि एआई ग़लत होते हुए भी इतना पक्का क्यों लगता है."
   },
   "d2-1": {
    "en": "Confidence is a writing style. AI is trained to sound fluent and helpful. It uses the same calm tone when it's right and when it's guessing.",
@@ -54,40 +54,40 @@
    "hi": "आज का शब्द है हैलुसिनेशन. इसका मतलब है, जब एआई अपने मन से बातें बना लेता है. एआई वो शब्द चुनता है जो सही लगते हैं, लेकिन वो उन्हें चेक नहीं करता. जब उसके पास असली जवाब नहीं होता, तब भी वो एक अच्छा सा जवाब लिख देता है. उसके शांत अंदाज़ का मतलब ये नहीं कि वो सही है."
   },
   "d3-0": {
-   "en": "Day 3. The 3-part prompt: role, task, format.",
-   "hi": "आज तीसरा दिन है. आज हम तीन हिस्सों वाला प्रॉम्प्ट लिखना सीखेंगे. यानी रोल, टास्क और फ़ॉर्मैट."
+   "en": "The 3-part prompt: role, task, format.",
+   "hi": "अच्छे प्रॉम्प्ट के 3 हिस्से: कौन, क्या, कैसा."
   },
   "d3-1": {
-   "en": "Vague in, vague out. \"Write an email\" gives AI almost nothing. It fills the gaps with generic guesses.",
-   "hi": "अगर आपका सवाल अधूरा होगा, तो जवाब भी अधूरा मिलेगा. सिर्फ़ इतना कहना कि एक ईमेल लिखो, एआई को लगभग कुछ नहीं बताता. फिर वो ख़ाली जगहों को अपने आम अंदाज़ों से भर देता है."
+   "en": "Vague in, vague out. \"Write a message\" gives AI almost nothing. It fills the gaps with generic guesses.",
+   "hi": "अधूरा सवाल, अधूरा जवाब. \"एक मैसेज लिखो\" कहने से एआई को लगभग कुछ नहीं मिलता. फिर वो ख़ाली जगह आम अंदाज़ों से भरता है."
   },
   "d3-2": {
-   "en": "1. Role. Tell it who to be. \"You're my assistant\" or \"You're a friendly HR person\" sets the tone.",
-   "hi": "पहला हिस्सा है रोल. एआई को बताइए कि उसे कौन बनना है. जैसे, तुम मेरे असिस्टेंट हो, या तुम एक दोस्ताना एच आर वाले हो. इससे जवाब का अंदाज़ तय होता है."
+   "en": "1. Role. Tell it who to be. \"You're my friend\" or \"You're a kind grandmother\" sets the tone.",
+   "hi": "1. कौन बनकर लिखे. बताइए कि उसे कौन बनना है. \"तुम मेरी सहेली हो\" या \"तुम एक प्यारी सी दादी हो\", इससे बात का अंदाज़ तय होता है."
   },
   "d3-3": {
    "en": "2. Task. Say exactly what you need, with the details only you know: who, what, when.",
-   "hi": "दूसरा हिस्सा है टास्क. साफ़ साफ़ बताइए कि आपको क्या चाहिए. और वो डिटेल्स भी दीजिए जो सिर्फ़ आपको पता हैं, जैसे ये किसके लिए है, क्या चाहिए, और कब तक चाहिए."
+   "hi": "2. क्या काम है. साफ़ बताइए कि क्या चाहिए, उन बातों के साथ जो सिर्फ़ आपको पता हैं: किसके लिए, क्या, कब."
   },
   "d3-4": {
-   "en": "3. Format. Say what it should look like. Five lines? Three bullets? A table? Casual or formal?",
-   "hi": "तीसरा हिस्सा है फ़ॉर्मैट. बताइए कि जवाब कैसा दिखना चाहिए. आपको पाँच लाइनें चाहिए, तीन पॉइंट्स चाहिए, या एक टेबल? और भाषा आम बोलचाल वाली हो या ऑफ़िस वाली?"
+   "en": "3. Format. Say what it should look like. Five lines? Three points? A list? Casual or polite?",
+   "hi": "3. जवाब कैसा दिखे. बताइए जवाब कैसा दिखे. पाँच लाइनें? तीन पॉइंट्स? एक लिस्ट? आम बोलचाल या तमीज़ वाली भाषा?"
   },
   "d3-5": {
    "en": "Word of the day. System prompt. That means: Hidden instructions before yours. Every AI app quietly sends the model some instructions first, like \"be helpful and polite\". When you give it a role, you add your own instructions on top.",
-   "hi": "आज का शब्द है सिस्टम प्रॉम्प्ट. इसका मतलब है वो छुपी हुई हिदायतें, जो आपके मैसेज से पहले जाती हैं. हर एआई ऐप चुपचाप मॉडल को पहले से कुछ हिदायतें देती है, जैसे मदद करना और तमीज़ से बात करना. जब आप एआई को कोई रोल देते हैं, तो आप उसके ऊपर अपनी हिदायतें जोड़ देते हैं."
+   "hi": "आज का शब्द है सिस्टम प्रॉम्प्ट. इसका मतलब है वो छुपी हुई हिदायतें, जो आपके मैसेज से पहले जाती हैं. हर एआई ऐप चुपचाप मॉडल को पहले से कुछ हिदायतें देती है, जैसे मदद करना और तमीज़ से बात करना. जब आप एआई को कोई रोल देती हैं, तो आप उसके ऊपर अपनी हिदायतें जोड़ देते हैं."
   },
   "d4-0": {
-   "en": "Day 4. Context makes answers better.",
-   "hi": "आज चौथा दिन है. आज हम देखेंगे कि पूरी जानकारी देने से एआई के जवाब कितने बेहतर हो जाते हैं."
+   "en": "Context makes answers better.",
+   "hi": "आज हम देखेंगे कि पूरी जानकारी देने से एआई के जवाब कितने बेहतर हो जाते हैं."
   },
   "d4-1": {
-   "en": "AI starts from zero. It doesn't know your city, budget, team or deadline. Every detail you leave out, it guesses.",
-   "hi": "एआई हर बार ज़ीरो से शुरू करता है. उसे आपका शहर, बजट, टीम या डेडलाइन, कुछ भी नहीं पता. आप जो भी डिटेल छोड़ देंगे, उसका वो बस अंदाज़ा लगाएगा."
+   "en": "AI starts from zero. It doesn't know your city, budget, family or timings. Every detail you leave out, it guesses.",
+   "hi": "एआई ज़ीरो से शुरू करता है. उसे आपका शहर, बजट, परिवार या समय नहीं पता. जो बात आप छोड़ेंगी, उसका वो अंदाज़ा लगाएगा."
   },
   "d4-2": {
    "en": "Add the boring details. Who it's for, how long, how much money, what you've already tried. Boring for you, gold for AI.",
-   "hi": "छोटी छोटी बोरिंग डिटेल्स भी ज़रूर बताइए. जैसे ये किसके लिए है, कितना लंबा चाहिए, बजट कितना है, और आप पहले क्या ट्राई कर चुके हैं. ये बातें आपको बोरिंग लगेंगी, लेकिन एआई के लिए ये बहुत काम की हैं."
+   "hi": "बोरिंग डिटेल्स भी डालिए. किसके लिए है, कितना लंबा, कितना बजट, आप पहले क्या ट्राई कर चुकी हैं. आपके लिए बोरिंग, एआई के लिए सोना."
   },
   "d4-3": {
    "en": "Say what to avoid. \"No jargon\", \"under 100 words\", \"nothing too formal\". Limits make answers sharper.",
@@ -98,12 +98,12 @@
    "hi": "आज का शब्द है कॉन्टेक्स्ट विंडो. इसे एआई की थोड़ी देर वाली याददाश्त समझिए. आपकी चैट में जो कुछ है, यानी आपके मैसेज, एआई के जवाब, और जो टेक्स्ट आपने पेस्ट किया, बस वही एआई अभी देख सकता है. ये याददाश्त बड़ी है, पर इसकी भी एक लिमिट है. बहुत लंबी चैट में एआई शुरुआत की बातें भूल सकता है."
   },
   "d5-0": {
-   "en": "Day 5. Fact-check an AI answer in 30 seconds.",
-   "hi": "आज पाँचवाँ दिन है. आज हम सीखेंगे कि एआई के जवाब को तीस सेकंड में कैसे चेक करें."
+   "en": "Fact-check an AI answer in 30 seconds.",
+   "hi": "आज हम सीखेंगे कि एआई के जवाब को तीस सेकंड में कैसे चेक करें."
   },
   "d5-1": {
    "en": "Check the risky bits only. Names, numbers, dates, prices, quotes and rules. That's where errors hide. Skip the filler.",
-   "hi": "पूरा जवाब चेक करने की ज़रूरत नहीं है, बस जोखिम वाले हिस्से चेक कीजिए. यानी नाम, नंबर, तारीख़, दाम, किसी की कही हुई बात, और नियम. ग़लतियाँ ज़्यादातर इन्हीं में छुपी होती हैं. बाक़ी बातें आप छोड़ सकते हैं."
+   "hi": "पूरा जवाब चेक करने की ज़रूरत नहीं है, बस जोखिम वाले हिस्से चेक कीजिए. यानी नाम, नंबर, तारीख़, दाम, किसी की कही हुई बात, और नियम. ग़लतियाँ ज़्यादातर इन्हीं में छुपी होती हैं. बाक़ी बातें आप छोड़ सकती हैं."
   },
   "d5-2": {
    "en": "Does it agree with itself? Read it once more. If line 3 and line 5 contradict each other, one of them is wrong.",
@@ -122,8 +122,8 @@
    "hi": "आज का शब्द है नॉलेज कटऑफ़. इसका मतलब है वो तारीख़, जहाँ तक एआई ने पढ़ाई की. मॉडल एक तय तारीख़ तक के टेक्स्ट से सीखता है. उसके बाद की नई बातें उसे तभी पता चलती हैं, जब ऐप इंटरनेट पर सर्च करती है. इसलिए दाम, नियम और ख़बरें पुरानी हो सकती हैं."
   },
   "d6-0": {
-   "en": "Day 6. The trick most people miss: let AI interview you.",
-   "hi": "आज छठा दिन है. आज हम एक ऐसी ट्रिक सीखेंगे जो ज़्यादातर लोग नहीं जानते. एआई को आपका इंटरव्यू लेने दीजिए."
+   "en": "The trick most people miss: let AI ask you first.",
+   "hi": "वो ट्रिक जो ज़्यादातर लोग नहीं जानते: पहले एआई को सवाल पूछने दीजिए."
   },
   "d6-1": {
    "en": "Don't know what to tell it? Then don't. Ask AI to ask you the questions first, and answer them one by one.",
@@ -131,7 +131,7 @@
   },
   "d6-2": {
    "en": "Why it works. It pulls out the context you'd forget to give. You end up with a much more specific answer.",
-   "hi": "ये तरीक़ा इसलिए काम करता है, क्योंकि एआई वो सारी बातें पूछ लेता है जो आप बताना भूल जाते. और आख़िर में आपको कहीं ज़्यादा सही और काम का जवाब मिलता है."
+   "hi": "ये क्यों काम करता है. ये वो बातें निकाल लेता है जो आप बताना भूल जातीं. और जवाब कहीं ज़्यादा सटीक मिलता है."
   },
   "d6-3": {
    "en": "Works in any AI tool. No special feature needed. Just add: \"Before you start, ask me 5 questions. Wait for my answers.\".",
@@ -139,11 +139,11 @@
   },
   "d6-4": {
    "en": "Word of the day. Multi-turn chat. That means: How a conversation works. The AI doesn't really remember. Each time you reply, the app sends the whole chat back to it. That's why answering its questions in the same chat works, and a new chat starts blank.",
-   "hi": "आज का शब्द है मल्टी टर्न चैट. इसका मतलब है कि बातचीत असल में कैसे चलती है. एआई सच में कुछ याद नहीं रखता. हर बार जब आप जवाब देते हैं, तो ऐप पूरी चैट फिर से एआई को भेजती है. इसीलिए एक ही चैट में सवाल जवाब करना काम करता है, और नई चैट हमेशा ख़ाली से शुरू होती है."
+   "hi": "आज का शब्द है मल्टी टर्न चैट. इसका मतलब है कि बातचीत असल में कैसे चलती है. एआई सच में कुछ याद नहीं रखता. हर बार जब आप जवाब देती हैं, तो ऐप पूरी चैट फिर से एआई को भेजती है. इसीलिए एक ही चैट में सवाल जवाब करना काम करता है, और नई चैट हमेशा ख़ाली से शुरू होती है."
   },
   "d7-0": {
-   "en": "Day 7. Week one recap.",
-   "hi": "आज सातवाँ दिन है. आज हम पहले हफ़्ते की सारी बातें एक बार फिर से याद करेंगे."
+   "en": "Week one recap.",
+   "hi": "आज हम पहले हफ़्ते की सारी बातें एक बार फिर से याद करेंगे."
   },
   "d7-1": {
    "en": "Good fit, bad fit. Easy to check and boring to write? Hand it over. Costly if wrong? You decide.",
@@ -155,47 +155,47 @@
   },
   "d7-3": {
    "en": "Role, task, format. Plus the boring details. The more context you give, the less it guesses.",
-   "hi": "तीसरी बात, प्रॉम्प्ट में रोल, टास्क और फ़ॉर्मैट बताइए, और साथ में छोटी छोटी डिटेल्स भी. आप जितनी ज़्यादा जानकारी देंगे, एआई उतना कम अंदाज़ा लगाएगा."
+   "hi": "तीसरी बात, प्रॉम्प्ट में रोल, टास्क और फ़ॉर्मैट बताइए, और साथ में छोटी छोटी डिटेल्स भी. आप जितनी ज़्यादा जानकारी देंगी, एआई उतना कम अंदाज़ा लगाएगा."
   },
   "d7-4": {
    "en": "Let it ask. Stuck? Ask AI to interview you first.",
-   "hi": "चौथी बात, एआई को सवाल पूछने दीजिए. अगर आप कहीं अटक जाएँ, तो एआई से कहिए कि पहले वो आपका इंटरव्यू ले."
+   "hi": "उसे पूछने दीजिए. अटक गईं? एआई से कहिए कि पहले वो आपसे सवाल पूछे."
   },
   "d7-5": {
    "en": "Word of the day. Token. That means: The pieces AI reads. AI doesn't read whole words. It reads small chunks called tokens. Short common words are one token, long ones get split. Limits and prices in AI tools are counted in tokens.",
    "hi": "आज का शब्द है टोकन. इसका मतलब है वो छोटे टुकड़े, जिन्हें एआई पढ़ता है. एआई पूरे शब्द नहीं पढ़ता, वो शब्दों के छोटे छोटे टुकड़े पढ़ता है. छोटे और आम शब्द एक टोकन होते हैं, और लंबे शब्द कई टुकड़ों में बँट जाते हैं. एआई ऐप्स में लिमिट और दाम, टोकन में ही गिने जाते हैं."
   },
   "d8-0": {
-   "en": "Day 8. Save prompts you'll reuse.",
-   "hi": "आज आठवाँ दिन है. आज हम सीखेंगे कि बार बार काम आने वाले प्रॉम्प्ट कैसे सेव करें."
+   "en": "Save prompts you'll reuse.",
+   "hi": "आज हम सीखेंगे कि बार बार काम आने वाले प्रॉम्प्ट कैसे सेव करें."
   },
   "d8-1": {
    "en": "Stop retyping. If you ask for the same kind of thing every week, write the prompt once and keep it.",
-   "hi": "हर बार एक ही चीज़ टाइप करना बंद कीजिए. अगर आप हर हफ़्ते एक ही तरह का काम माँगते हैं, तो उसका प्रॉम्प्ट एक बार अच्छे से लिखिए और सेव कर लीजिए."
+   "hi": "बार बार टाइप करना बंद. अगर हर हफ़्ते एक ही तरह की चीज़ माँगती हैं, तो प्रॉम्प्ट एक बार लिखिए और सेव कर लीजिए."
   },
   "d8-2": {
-   "en": "Use blanks. Put the parts that change in [brackets]: \"Summarise [text] for [who] in [3] bullets.\".",
-   "hi": "प्रॉम्प्ट में ख़ाली जगह छोड़िए. जो हिस्से हर बार बदलते हैं, उन्हें ब्रैकेट में लिखिए. जैसे: इस टेक्स्ट को, इस इंसान के लिए, तीन पॉइंट्स में समझाओ. फिर हर बार बस ब्रैकेट वाले हिस्से बदल दीजिए."
+   "en": "Use blanks. Put the parts that change in [brackets]: \"Make a shopping list from [recipe] for [4] people.\".",
+   "hi": "ख़ाली जगह छोड़िए. जो हिस्से बदलते हैं उन्हें [ब्रैकेट] में रखिए: \"[रेसिपी] से [4] लोगों के लिए सामान की लिस्ट बनाओ.\"."
   },
   "d8-3": {
    "en": "Keep them handy. A notes app or a chat to yourself works. Copy, fill the blanks, paste.",
-   "hi": "अपने सेव किए हुए प्रॉम्प्ट हमेशा पास रखिए. आप इन्हें नोट्स ऐप में, या ख़ुद को भेजे मैसेज में रख सकते हैं. फिर बस कॉपी कीजिए, ख़ाली जगह भरिए, और पेस्ट कर दीजिए."
+   "hi": "अपने सेव किए हुए प्रॉम्प्ट हमेशा पास रखिए. आप इन्हें नोट्स ऐप में, या ख़ुद को भेजे मैसेज में रख सकती हैं. फिर बस कॉपी कीजिए, ख़ाली जगह भरिए, और पेस्ट कर दीजिए."
   },
   "d8-4": {
    "en": "Word of the day. Few-shot prompting. That means: Show, don't just tell. Give AI one or two examples of what you want, then ask for more. It copies the pattern: the length, the tone, the layout. Often better than a long description.",
    "hi": "आज का शब्द है फ़्यू शॉट प्रॉम्प्टिंग. इसका मतलब है, सिर्फ़ बताइए मत, उदाहरण देकर दिखाइए. एआई को एक या दो उदाहरण दीजिए कि आपको क्या चाहिए, और फिर वैसे ही और माँगिए. एआई उसी तरीक़े की नक़ल करता है, यानी वही लंबाई, वही अंदाज़, और वही बनावट. ये तरीक़ा अक्सर लंबा समझाने से ज़्यादा अच्छा काम करता है."
   },
   "d9-0": {
-   "en": "Day 9. AI for email: fast drafts, your facts.",
-   "hi": "आज नौवाँ दिन है. आज हम ईमेल लिखने के लिए एआई का इस्तेमाल सीखेंगे. पहली रफ़ कॉपी एआई जल्दी बना देगा, लेकिन सही जानकारी आपकी होगी."
+   "en": "AI for messages: fast drafts, your facts.",
+   "hi": "एआई से मैसेज: रफ़ कॉपी जल्दी, सही बातें आपकी."
   },
   "d9-1": {
    "en": "Give it your notes. Paste your rough points and say who it's for. Let AI handle the polite wording.",
    "hi": "एआई को अपने नोट्स दीजिए. अपने रफ़ पॉइंट्स पेस्ट कीजिए, और बताइए कि ईमेल किसके लिए है. अच्छे और तमीज़ वाले शब्दों में लिखने का काम एआई पर छोड़ दीजिए."
   },
   "d9-2": {
-   "en": "It loves to add things. AI often adds details to make an email sound complete. Some of them you never said.",
-   "hi": "ध्यान रखिए, एआई को अपनी तरफ़ से बातें जोड़ना पसंद है. ईमेल को पूरा दिखाने के लिए वो अक्सर ऐसी डिटेल्स जोड़ देता है, जो आपने कभी कही ही नहीं."
+   "en": "It loves to add things. AI often adds details to make a message sound complete. Some of them you never said.",
+   "hi": "इसे बातें जोड़ना पसंद है. मैसेज को पूरा दिखाने के लिए एआई अक्सर बातें जोड़ देता है. उनमें से कुछ आपने कभी कही ही नहीं."
   },
   "d9-3": {
    "en": "Read before you send. Check every date, name, number and promise. If you didn't say it, delete it.",
@@ -206,28 +206,28 @@
    "hi": "आज का शब्द है टेम्परेचर. इसे एआई का हटकर लिखने वाला डायल समझिए. एआई हर शब्द चुनते समय थोड़ा सा अलग अलग चुनता है. इसीलिए एक ही प्रॉम्प्ट हर बार अलग रफ़ कॉपी देता है. अगर एक रफ़ कॉपी पसंद नहीं आई, तो फिर से पूछिए, या दोबारा बनाने वाला बटन दबाइए."
   },
   "d10-0": {
-   "en": "Day 10. Summaries and planning.",
-   "hi": "आज दसवाँ दिन है. आज हम एआई से लंबी बातों का छोटा सार बनवाना, और प्लानिंग करना सीखेंगे."
+   "en": "Summaries and planning.",
+   "hi": "लंबी बातों का छोटा सार, और हफ़्ते की प्लानिंग."
   },
   "d10-1": {
-   "en": "Shrink long stuff. Paste a long email or document and ask for 3 bullets plus any dates or deadlines.",
-   "hi": "लंबी चीज़ों को छोटा करवाइए. कोई लंबा ईमेल या डॉक्यूमेंट पेस्ट कीजिए, और एआई से तीन पॉइंट्स में उसका सार माँगिए. साथ में ये भी कहिए, कि अगर कोई तारीख़ या डेडलाइन हो, तो वो भी बताए."
+   "en": "Shrink long stuff. Paste a long school notice or society circular and ask for 3 points plus any dates.",
+   "hi": "लंबी चीज़ों को छोटा कीजिए. स्कूल का कोई लंबा नोटिस या सोसाइटी का सर्कुलर पेस्ट कीजिए और 3 पॉइंट्स माँगिए, साथ में कोई तारीख़ हो तो वो भी."
   },
   "d10-2": {
-   "en": "Say who's reading. \"For my boss who has 30 seconds\" gets a very different summary from \"for me\".",
-   "hi": "ये भी बताइए कि ये सार पढ़ेगा कौन. मेरे बॉस के लिए जिनके पास सिर्फ़ तीस सेकंड हैं, और मेरे अपने लिए, इन दोनों के लिए सार बिल्कुल अलग होगा."
+   "en": "Say who's reading. \"For the family group, in 3 lines\" gets a very different summary from \"for me\".",
+   "hi": "बताइए पढ़ेगा कौन. \"फ़ैमिली ग्रुप के लिए, 3 लाइन में\" और \"मेरे लिए\", इन दोनों के लिए सार बिल्कुल अलग होगा."
   },
   "d10-3": {
-   "en": "Plan with your real limits. Give it your deadlines, fixed plans and energy levels. Ask it to flag clashes.",
-   "hi": "प्लानिंग करते समय अपनी असली लिमिट बताइए. अपनी डेडलाइन, पहले से तय प्लान, और आपके पास कितनी एनर्जी है, ये सब बताइए. और एआई से कहिए कि जहाँ चीज़ें आपस में टकराती हैं, वो आपको बताए."
+   "en": "Plan with your real limits. Give it your fixed things: school times, cooking, visits, your energy. Ask it to flag clashes.",
+   "hi": "अपनी असली लिमिट के साथ प्लान कीजिए. अपनी तय चीज़ें बताइए: स्कूल का समय, खाना बनाना, किसी के घर जाना, और आपकी एनर्जी. कहिए कि जहाँ टकराव हो, वो बताए."
   },
   "d10-4": {
    "en": "Word of the day. Reasoning mode. That means: Let it think in steps. Many AI apps now have a \"think\" or \"reasoning\" option. The AI works through the problem step by step before it answers. Slower, but better for plans, maths and clashes.",
    "hi": "आज का शब्द है रीज़निंग मोड. इसका मतलब है, एआई को एक एक क़दम करके सोचने देना. आजकल कई एआई ऐप्स में थिंक या रीज़निंग का ऑप्शन होता है. इसमें एआई जवाब देने से पहले सवाल को एक एक क़दम करके सुलझाता है. इसमें थोड़ा ज़्यादा समय लगता है, लेकिन प्लानिंग और हिसाब किताब के लिए ये बेहतर है."
   },
   "d11-0": {
-   "en": "Day 11. When not to use AI.",
-   "hi": "आज ग्यारहवाँ दिन है. आज हम समझेंगे कि कब एआई का इस्तेमाल नहीं करना चाहिए."
+   "en": "When not to use AI.",
+   "hi": "आज हम समझेंगे कि कब एआई का इस्तेमाल नहीं करना चाहिए."
   },
   "d11-1": {
    "en": "When it must be exactly right. Live prices, legal deadlines, official rules. Go to the official source.",
@@ -239,15 +239,15 @@
   },
   "d11-3": {
    "en": "When you can't check it. If you can't tell whether the answer is right, AI can't help you safely yet.",
-   "hi": "और जब आप जवाब चेक न कर सकें, तब भी रुकिए. अगर आप ये नहीं बता सकते कि जवाब सही है या ग़लत, तो अभी एआई आपकी ठीक से मदद नहीं कर सकता."
+   "hi": "और जब आप जवाब चेक न कर सकें, तब भी रुकिए. अगर आप ये नहीं बता सकतीं कि जवाब सही है या ग़लत, तो अभी एआई आपकी ठीक से मदद नहीं कर सकता."
   },
   "d11-4": {
    "en": "Word of the day. Grounding. That means: Answering from real sources. AI is more reliable when it answers from text you give it or pages it searched, not from memory. Tools that show sources are grounding the answer. Still open the source.",
    "hi": "आज का शब्द है ग्राउंडिंग. इसका मतलब है, असली सोर्स से जवाब देना. एआई तब ज़्यादा भरोसेमंद होता है, जब वो आपके दिए टेक्स्ट से, या सर्च किए गए पेज से जवाब देता है, अपनी याददाश्त से नहीं. जो ऐप्स जवाब के साथ सोर्स दिखाती हैं, वो ग्राउंडिंग कर रही हैं. फिर भी सोर्स को ख़ुद खोलकर ज़रूर देखिए."
   },
   "d12-0": {
-   "en": "Day 12. Privacy basics: what not to paste.",
-   "hi": "आज बारहवाँ दिन है. आज हम प्राइवेसी की ज़रूरी बातें सीखेंगे, यानी एआई में क्या पेस्ट नहीं करना चाहिए."
+   "en": "Privacy basics: what not to paste.",
+   "hi": "आज हम प्राइवेसी की ज़रूरी बातें सीखेंगे, यानी एआई में क्या पेस्ट नहीं करना चाहिए."
   },
   "d12-1": {
    "en": "Treat it like a public place. Don't paste anything you wouldn't say out loud in a crowded lift.",
@@ -258,8 +258,8 @@
    "hi": "ये चीज़ें कभी भी पेस्ट मत कीजिए. पासवर्ड, ओटीपी, आधार नंबर, पैन नंबर, बैंक या कार्ड की डिटेल्स, और किसी दूसरे इंसान की पर्सनल जानकारी."
   },
   "d12-3": {
-   "en": "Work has its own rules. Check your company's AI policy before you paste client or internal documents.",
-   "hi": "ऑफ़िस के काम के अपने अलग नियम होते हैं. किसी क्लाइंट का या कंपनी का अंदर का डॉक्यूमेंट पेस्ट करने से पहले, अपनी कंपनी की एआई पॉलिसी ज़रूर देख लीजिए."
+   "en": "Family groups count too. Screenshots of family or school WhatsApp groups show other people's names and numbers. Crop or blur them first.",
+   "hi": "फ़ैमिली ग्रुप भी गिनती में हैं. फ़ैमिली या स्कूल के व्हाट्सऐप ग्रुप के स्क्रीनशॉट में दूसरों के नाम और नंबर होते हैं. पहले उन्हें काट दीजिए या छुपा दीजिए."
   },
   "d12-4": {
    "en": "Swap in fake details. Replace names and numbers with made-up ones. AI still helps, and nothing real leaks.",
@@ -270,8 +270,8 @@
    "hi": "आज का शब्द है ट्रेनिंग डेटा. इसका मतलब है वो डेटा, जिससे आगे आने वाले एआई मॉडल सीखते हैं. कुछ एआई ऐप्स आपकी चैट से अपने मॉडल को बेहतर बना सकती हैं, जब तक आप ये सेटिंग बंद न करें. ये सेटिंग ऐप की सेटिंग्स में, डेटा या प्राइवेसी वाले हिस्से में मिलती है. ऑफ़िस वाले अकाउंट के नियम अक्सर अलग होते हैं."
   },
   "d13-0": {
-   "en": "Day 13. What changed recently.",
-   "hi": "आज तेरहवाँ दिन है. आज हम देखेंगे कि एआई में हाल ही में क्या बदला है."
+   "en": "What changed recently.",
+   "hi": "आज हम देखेंगे कि एआई में हाल ही में क्या बदला है."
   },
   "d13-3": {
    "en": "You don't need to keep up with everything. Try one new thing a month. That's plenty.",
@@ -282,16 +282,16 @@
    "hi": "आज का शब्द है मल्टीमोडल एआई. इसका मतलब है ऐसा एआई, जो फ़ोटो, आवाज़ और फ़ाइलें भी समझ सकता है. आजकल ज़्यादातर एआई ऐप्स फ़ोटो देख सकती हैं, आपकी आवाज़ सुन सकती हैं, और पीडीएफ़ पढ़ सकती हैं. किसी मेन्यू, बिल या समझ में न आने वाले लेबल की फ़ोटो लीजिए, और उसके बारे में पूछिए. बस वही नियम याद रखिए, कुछ भी पर्सनल मत डालिए."
   },
   "d14-0": {
-   "en": "Day 14. Share one thing you now do with AI.",
-   "hi": "आज चौदहवाँ और आख़िरी दिन है. आज आप एक ऐसी चीज़ शेयर करेंगे, जो अब आप एआई से करते हैं."
+   "en": "Share one thing you now do with AI.",
+   "hi": "एक चीज़ शेयर कीजिए जो अब आप एआई से करती हैं."
   },
   "d14-1": {
    "en": "Look back. Two weeks ago, AI might have felt like something for other people. Now you have a habit.",
    "hi": "एक बार पीछे मुड़कर देखिए. दो हफ़्ते पहले शायद एआई आपको दूसरों के काम की चीज़ लगता था. अब ये आपकी एक आदत बन चुका है."
   },
   "d14-2": {
-   "en": "Pick one thing. Not the fanciest. The one you actually use: emails, summaries, plans or ideas.",
-   "hi": "अब एक चीज़ चुनिए. सबसे शानदार चीज़ नहीं, बल्कि वो जो आप सच में इस्तेमाल करते हैं. जैसे ईमेल लिखना, लंबी बात का सार बनाना, प्लानिंग करना, या नए आइडिया सोचना."
+   "en": "Pick one thing. Not the fanciest. The one you actually use: messages, summaries, plans or ideas.",
+   "hi": "एक चीज़ चुनिए. सबसे शानदार नहीं. वो जो आप सच में इस्तेमाल करती हैं: मैसेज, सार, प्लान या आइडिया."
   },
   "d14-3": {
    "en": "Pass it on. A neighbour's tip is often more useful than any course. Share yours.",

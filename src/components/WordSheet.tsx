@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getDay, type Day } from "@/lib/course";
+import { lessonPos } from "@/lib/topics";
 import { useT } from "@/lib/i18n";
 import { clipUrl, loadVoice, techKey, techScript, useVoiceLang, type Clip } from "@/lib/voice";
 
@@ -60,7 +61,7 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
       <button aria-label="Close" className="fade-in absolute inset-0 bg-navy/45" onClick={onClose} />
       <div className="sheet relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border-t-2 border-slate bg-[#1B232C] px-6 pt-3 pb-7 text-[#F1E6D0]">
         <div aria-hidden className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[#F1E6D0]/25" />
-        <p className="label text-[0.62rem] text-[#F1E6D0]/70">⚙ {tx(`Word of the day · Day ${day.day}`, `आज का शब्द · दिन ${day.day}`)}</p>
+        <p className="label text-[0.62rem] text-[#F1E6D0]/70">⚙ {tx(`Word of the day · Lesson ${lessonPos(day.day).pos}`, `आज का शब्द · पाठ ${lessonPos(day.day).pos}`)}</p>
         <h2 id="word-title" className="mt-1 font-mono text-[2rem] leading-tight font-bold text-[#F08A6B]">
           {t.term}
         </h2>
@@ -84,7 +85,7 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
             </button>
           )}
           <button type="button" onClick={onClose} className="squish min-h-12 flex-1 rounded-full border-2 border-[#F1E6D0]/60 font-bold">
-            {tx("Got it", "समझ गया")}
+            {tx("Got it", "ठीक है")}
           </button>
         </div>
       </div>
