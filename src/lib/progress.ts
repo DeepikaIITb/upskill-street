@@ -3,7 +3,7 @@
 import { getDay, TOTAL_DAYS } from "./course";
 import { FEEDBACK_DAYS } from "./feedback";
 import { computeStreak, learningIndex } from "./schedule";
-import { topicOf, TOPICS, type TopicId } from "./topics";
+import { topicOf, topicsFor, TOPICS, type TopicId, type Track } from "./topics";
 
 /**
  * Everything lives in localStorage first, so the app works offline.
@@ -40,6 +40,8 @@ type Store = {
   feedback: Record<number, { stars: number; comment?: string; at: string } | { skipped: true; at: string }>;
   /** the topic whose path is shown on the home screen */
   topic?: TopicId;
+  /** which product they chose: "home" (Ghar ka AI) or "work" (AI at Work). Older stores have none: treat as home. */
+  track?: Track;
 };
 
 const empty = (): Store => ({ done: {}, queue: [], visit: { started: 0, last: 0, completed: [] }, missions: {}, feedback: {} });
@@ -64,8 +66,12 @@ function randomId() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export function createProfile(firstName: string): Profile {
+export function createProfile(firstName: string, track?: Track): Profile {
   const s = load();
+  if (track) {
+    s.track = track;
+    s.topic = topicsFor(track)[0].id;
+  }
   const profile: Profile = {
     deviceId: s.profile?.deviceId ?? randomId(),
     firstName: firstName.trim(),
@@ -154,6 +160,25 @@ export function setTopic(id: TopicId) {
   save(s);
 }
 
+/** the track this person is on (home for anyone who joined before tracks existed) */
+export function trackOf(s: Store = load()): Track {
+  return s.track ?? "home";
+}
+
+/** the topic shown on the home screen, kept inside the person's track */
+export function currentTopic(s: Store = load()): TopicId {
+  const topics = topicsFor(trackOf(s));
+  return topics.find((t) => t.id === s.topic)?.id ?? topics[0].id;
+}
+
+/** switch between Ghar ka AI and AI at Work; progress on both is kept */
+export function setTrack(track: Track) {
+  const s = load();
+  s.track = track;
+  s.topic = topicsFor(track)[0].id;
+  save(s);
+}
+
 /** the next lesson on a topic's path: the first one not done yet, or null when the topic is finished */
 export function nextIn(id: TopicId, s: Store = load()): number | null {
   const topic = TOPICS.find((t) => t.id === id) ?? TOPICS[0];
@@ -179,7 +204,7 @@ export const MAX_PER_VISIT = 2;
 
 export function getStatus(s: Store = load(), now = Date.now()): Status {
   // the next lesson on the chosen topic's path (it may only open tomorrow: see lessonState)
-  const next = nextIn(s.topic ?? "ai", s);
+  const next = nextIn(currentTopic(s), s);
   const today = learningIndex(now);
   const results = Object.values(s.done);
   return {

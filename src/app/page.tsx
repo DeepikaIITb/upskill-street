@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Fizz } from "@/components/Fizz";
 import { Stage } from "@/components/Model";
-import { TOPICS } from "@/lib/topics";
+import { isTrack, topicsFor, TRACKS, type Track } from "@/lib/topics";
 import { LangChoice, LangToggle } from "@/components/Lang";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Accent, Button, Headline, Logo, QuoteBand, Screen } from "@/components/ui";
@@ -22,6 +22,8 @@ export default function Welcome() {
   const [ready, setReady] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [lang, setLang] = useState<VoiceLang | null>(null);
+  // two products on one app: Ghar ka AI (home) and AI at Work (work). A landing link can preselect one: /?track=work
+  const [track, setTrack] = useState<Track>("home");
   const nameRef = useRef<HTMLInputElement>(null);
   const t = useT();
 
@@ -29,8 +31,11 @@ export default function Welcome() {
   useEffect(() => {
     if (load().profile) router.replace("/today");
     else {
-      // Hindi first: anyone who hasn't picked a language sees Hindi (the top button switches to English)
-      const l = getVoiceLang() ?? "hi";
+      const fromLink = new URLSearchParams(window.location.search).get("track");
+      const tr: Track = isTrack(fromLink) ? fromLink : "home";
+      setTrack(tr);
+      // Hindi first for home, English first for work, unless they already picked a language (the top button switches)
+      const l = getVoiceLang() ?? TRACKS.find((x) => x.id === tr)!.lang;
       setVoiceLang(l);
       setLang(l);
       setReady(true);
@@ -45,7 +50,7 @@ export default function Welcome() {
     e.preventDefault();
     if (!name.trim() || !lang) return;
     setVoiceLang(lang);
-    createProfile(name);
+    createProfile(name, track);
     router.push("/today");
   }
 
@@ -60,7 +65,11 @@ export default function Welcome() {
               Upskill <Accent>Street.</Accent>
             </>
           }
-          note={t("A few minutes a day. AI, your phone, and staying safe online.", "रोज़ बस कुछ मिनट. AI, फ़ोन और ऑनलाइन सुरक्षा.")}
+          note={
+            track === "work"
+              ? t("A few minutes a weekday. Use AI well at work.", "हफ़्ते के दिनों में बस कुछ मिनट. काम में AI का सही इस्तेमाल.")
+              : t("A few minutes a day. AI, your phone, and staying safe online.", "रोज़ बस कुछ मिनट. AI, फ़ोन और ऑनलाइन सुरक्षा.")
+          }
         />
       }
     >
@@ -87,10 +96,31 @@ export default function Welcome() {
         {t("A few minutes a day. Any lesson, any time. In हिंदी or English.", "रोज़ बस कुछ मिनट. कोई भी पाठ, कभी भी. हिंदी में.")}
       </p>
 
-      {/* the promise: what you'll be able to do in 14 days */}
-      {/* what there is to learn: one path per topic */}
-      <ul className="rise-in mt-4 flex shrink-0 flex-col gap-2" aria-label={t("Topics", "विषय")}>
-        {TOPICS.map((tp) => (
+      {/* which product: for home or for work */}
+      <div role="radiogroup" aria-label={t("Learn AI for", "AI किसके लिए सीखें")} className="mt-4 grid shrink-0 grid-cols-2 gap-2">
+        {TRACKS.map((tk) => {
+          const on = tk.id === track;
+          return (
+            <button
+              key={tk.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => setTrack(tk.id)}
+              className={`flex items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors ${on ? "border-slate bg-coral/15" : "border-line bg-paper/60"}`}
+            >
+              <span aria-hidden className="text-[1.5rem] leading-none">
+                {tk.emoji}
+              </span>
+              <span className="font-bold leading-tight text-slate">{t.hi ? tk.title.hi : tk.title.en}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* what there is to learn on this track: one path per topic */}
+      <ul className="rise-in mt-3 flex shrink-0 flex-col gap-2" aria-label={t("Topics", "विषय")}>
+        {topicsFor(track).map((tp) => (
           <li key={tp.id} className="flex items-center gap-3 rounded-2xl border-2 border-line bg-paper/60 px-3 py-2">
             <span aria-hidden className="text-[1.6rem] leading-none">
               {tp.emoji}

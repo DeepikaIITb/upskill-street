@@ -8,9 +8,9 @@ import { Accent, Headline, Label, Screen, TopBar } from "@/components/ui";
 import { BADGES, getDay, type Day } from "@/lib/course";
 import { shareBadge } from "@/lib/badgeImage";
 import { useStore } from "@/lib/useStore";
-import { lessonState, nextIn } from "@/lib/progress";
+import { lessonState, nextIn, trackOf } from "@/lib/progress";
 import { pointsOf } from "@/lib/stats";
-import { lessonPos, TOPICS } from "@/lib/topics";
+import { lessonPos, TOPICS, topicsFor } from "@/lib/topics";
 import { WordSheet } from "@/components/WordSheet";
 import { SkillStrip } from "@/components/Skills";
 import { useT } from "@/lib/i18n";
@@ -118,14 +118,18 @@ export default function Progress() {
   const right = pts.reduce((a, p) => a + p.right, 0);
   const asked = pts.reduce((a, p) => a + p.total, 0);
   const missions = Object.keys(store.missions).length;
-  // the AI path in its own order (the starter lesson first), in the learner's language
+  // only the paths of the product they're on: Ghar ka AI (home) or AI at Work (work)
+  const track = trackOf(store);
+  const topics = topicsFor(track);
+  // the AI path in its own order (the starter lesson first): badges are earned on it
   const aiPath = TOPICS.find((tp) => tp.id === "ai")!.days;
-  const words = aiPath.filter((d) => getDay(d)?.tech).map((d) => getDay(d, t.lang)!);
+  // tech words from every path on this track, in path order, in the learner's language
+  const words = topics.flatMap((tp) => tp.days).filter((d) => getDay(d)?.tech).map((d) => getDay(d, t.lang)!);
   // lessons on the AI path still to do before a badge's lesson, that one included
   const lessonsLeft = (badgeDay: number) => aiPath.slice(0, aiPath.indexOf(badgeDay) + 1).filter((d) => !store.done[d]).length;
 
-  // every lesson across all topics: the big number counts these
-  const allDays = TOPICS.flatMap((tp) => tp.days).filter((d) => getDay(d));
+  // every lesson across this track's topics: the big number counts these
+  const allDays = topics.flatMap((tp) => tp.days).filter((d) => getDay(d));
   const allDone = allDays.filter((d) => store.done[d]).length;
   const allTotal = allDays.length;
 
@@ -177,7 +181,7 @@ export default function Progress() {
 
       <div className="mt-3 flex min-h-0 flex-1 flex-col justify-center gap-4 [@media(max-height:800px)]:gap-3">
       <section className="shrink-0 space-y-2.5" aria-label={t("Your paths", "आपके रास्ते")}>
-        {TOPICS.map((tp) => {
+        {topics.map((tp) => {
           const days = tp.days.filter((d) => getDay(d));
           const next = nextIn(tp.id, store);
           return (
@@ -219,11 +223,14 @@ export default function Progress() {
         {words.every((d) => !store.done[d.day]) && <p className="mt-1 text-[0.92rem] text-muted">{t("Finish an AI lesson to learn your first word.", "पहला शब्द सीखने के लिए AI का एक पाठ पूरा कीजिए.")}</p>}
       </section>
 
-      <section className="grid shrink-0 grid-cols-2 gap-2" aria-label={t("Badges", "बैज")}>
-        {BADGES.map((b) => (
-          <BadgeChip key={b.day} spec={b} earned={!!store.done[b.day]} daysLeft={Math.max(1, lessonsLeft(b.day))} name={name} />
-        ))}
-      </section>
+      {/* the 7 and 14 badges belong to the home AI path, so they show on that track only */}
+      {track === "home" && (
+        <section className="grid shrink-0 grid-cols-2 gap-2" aria-label={t("Badges", "बैज")}>
+          {BADGES.map((b) => (
+            <BadgeChip key={b.day} spec={b} earned={!!store.done[b.day]} daysLeft={Math.max(1, lessonsLeft(b.day))} name={name} />
+          ))}
+        </section>
+      )}
       </div>
 
       {openWord && getDay(openWord)?.tech && <WordSheet day={getDay(openWord, t.lang)!} onClose={() => setOpenWord(null)} />}

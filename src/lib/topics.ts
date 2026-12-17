@@ -1,4 +1,6 @@
 import type { Day } from "./course";
+import { HOME } from "./home";
+import { WORK } from "./work";
 
 /**
  * Topics: separate paths a learner can pick from, Duolingo style. Each path opens one new lesson
@@ -8,13 +10,43 @@ import type { Day } from "./course";
  * Number ranges (the database accepts 1 to 60):
  *   AI: 15 (the starter lesson "What is a prompt?") then the original days 1 to 14
  *   Phone basics: 21 to 24
- *   Online safety: 31 to 34
+ *   Kitchen and home: 16 to 19
+ *   Online safety: 31 to 35
+ *   AI at Work: 41 to 55
+ *
+ * Topics belong to one of two tracks (two products on one app):
+ *   home: "Ghar ka AI", Hindi first, for households
+ *   work: "AI at Work", English first, for working professionals
  */
 
-export type TopicId = "ai" | "phone" | "safety";
+export type Track = "home" | "work";
+
+export const TRACKS: { id: Track; emoji: string; title: { en: string; hi: string }; line: { en: string; hi: string }; lang: "en" | "hi" }[] = [
+  {
+    id: "home",
+    emoji: "🏠",
+    title: { en: "For home", hi: "घर के लिए" },
+    line: { en: "Everyday AI for the kitchen, kids and staying safe.", hi: "रसोई, बच्चों की पढ़ाई और धोखे से बचाव में रोज़ का AI." },
+    lang: "hi",
+  },
+  {
+    id: "work",
+    emoji: "💼",
+    title: { en: "For work", hi: "काम के लिए" },
+    line: { en: "Use AI well for emails, meetings, reports and planning.", hi: "ईमेल, मीटिंग, रिपोर्ट और प्लानिंग में AI का सही इस्तेमाल." },
+    lang: "en",
+  },
+];
+
+export function isTrack(x: unknown): x is Track {
+  return x === "home" || x === "work";
+}
+
+export type TopicId = "ai" | "home" | "phone" | "safety" | "work";
 
 export type Topic = {
   id: TopicId;
+  track: Track;
   emoji: string;
   title: { en: string; hi: string };
   line: { en: string; hi: string };
@@ -25,13 +57,23 @@ export type Topic = {
 export const TOPICS: Topic[] = [
   {
     id: "ai",
+    track: "home",
     emoji: "🤖",
     title: { en: "Learn AI", hi: "AI सीखिए" },
     line: { en: "Ask AI for help with everyday jobs.", hi: "रोज़ के कामों में AI से मदद लेना." },
     days: [15, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
   },
   {
+    id: "home",
+    track: "home",
+    emoji: "🍲",
+    title: { en: "AI at home", hi: "रसोई और घर में AI" },
+    line: { en: "Recipes, the week's menu, kids' homework, the home budget.", hi: "रेसिपी, हफ़्ते का मेन्यू, बच्चों की पढ़ाई, घर का हिसाब." },
+    days: [16, 17, 18, 19],
+  },
+  {
     id: "phone",
+    track: "home",
     emoji: "📱",
     title: { en: "Phone basics", hi: "फ़ोन की आसान बातें" },
     line: { en: "Video calls, speaking instead of typing, bigger text.", hi: "वीडियो कॉल, बोलकर लिखना, बड़े अक्षर." },
@@ -39,12 +81,26 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "safety",
+    track: "home",
     emoji: "🛡️",
     title: { en: "Stay safe online", hi: "ऑनलाइन धोखे से बचाव" },
     line: { en: "OTP, UPI PIN, fake calls and links.", hi: "OTP, UPI PIN, नकली कॉल और लिंक." },
-    days: [31, 32, 33, 34],
+    days: [31, 32, 33, 34, 35],
+  },
+  {
+    id: "work",
+    track: "work",
+    emoji: "💼",
+    title: { en: "AI at Work", hi: "काम में AI" },
+    line: { en: "15 short lessons: ask well, do real work, build a habit.", hi: "15 छोटे पाठ: सही पूछना, असली काम, रोज़ की आदत." },
+    days: [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   },
 ];
+
+/** the topics of one track, in order */
+export function topicsFor(track: Track): Topic[] {
+  return TOPICS.filter((t) => t.track === track);
+}
 
 export function topicOf(day: number): Topic {
   return TOPICS.find((t) => t.days.includes(day)) ?? TOPICS[0];
@@ -451,4 +507,7 @@ export const EXTRA: { en: Day; hi: unknown }[] = [
       target: { title: "1930 फ़ोन में सेव कीजिए", steps: ["कॉन्टैक्ट्स खोलिए", "नया जोड़िए: नाम \"साइबर हेल्प\", नंबर 1930", "घर के एक सदस्य को भी बताइए"], done_when: "1930 सेव हो गया." },
     },
   },
+  ...HOME,
+  // AI at Work is English only for now: no Hindi overlay, so Hindi mode shows these in English
+  ...WORK.map((en) => ({ en, hi: null })),
 ];

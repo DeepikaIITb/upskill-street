@@ -12,8 +12,8 @@ import { Pointer } from "@/components/Pointer";
 import { Screen, TopBar } from "@/components/ui";
 import { getDay, TOTAL_DAYS } from "@/lib/course";
 import { learningIndex } from "@/lib/schedule";
-import { feedbackDue, lessonState, nextIn, setTopic } from "@/lib/progress";
-import { TOPICS, type TopicId } from "@/lib/topics";
+import { currentTopic, feedbackDue, lessonState, nextIn, setTopic, setTrack, trackOf } from "@/lib/progress";
+import { TOPICS, topicsFor, TRACKS, type TopicId } from "@/lib/topics";
 import { useStore } from "@/lib/useStore";
 import { useT } from "@/lib/i18n";
 import { useVoiceLang } from "@/lib/voice";
@@ -21,6 +21,8 @@ import { useVoiceLang } from "@/lib/voice";
 /** the path winds left and right like a road (offsets in % of the column width) */
 const WIGGLE = [0, 20, 28, 20, 0, -20, -28, -20];
 const ROW = 118; // px per lesson on the path
+/** topic tabs: one row of up to 3, or two rows of 2 for four (literal classes so Tailwind keeps them) */
+const COLS: Record<number, string> = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-cols-2" };
 
 /**
  * Home: pick a topic, then follow its path. One new lesson opens each day; the hand points at the next one.
@@ -32,7 +34,7 @@ export default function Home() {
   const [chosenLang] = useVoiceLang();
   const [fbClosed, setFbClosed] = useState(false);
   const nextRef = useRef<HTMLAnchorElement>(null);
-  const topicId: TopicId = snap?.store.topic ?? "ai";
+  const topicId: TopicId = snap ? currentTopic(snap.store) : "ai";
   const ready = !!snap;
 
   useEffect(() => {
@@ -48,7 +50,10 @@ export default function Home() {
 
   const { store, status } = snap;
   const name = store.profile!.firstName;
-  const topic = TOPICS.find((x) => x.id === topicId) ?? TOPICS[0];
+  const track = trackOf(store);
+  const topics = topicsFor(track);
+  const other = TRACKS.find((x) => x.id !== track)!;
+  const topic = TOPICS.find((x) => x.id === topicId) ?? topics[0];
   const next = nextIn(topic.id, store);
   const nextReady = next !== null && lessonState(next, store) === "open";
   const doneIn = (days: number[]) => days.filter((d) => store.done[d]).length;
@@ -97,8 +102,8 @@ export default function Home() {
           <p className="label text-muted">{t("What do you want to learn?", "क्या सीखना है?")}</p>
           {status.streak.count > 0 && <p className="label text-[0.65rem] text-muted">🔥 {t(`${status.streak.count} in a row`, `लगातार ${status.streak.count}`)}</p>}
         </div>
-        <div role="tablist" aria-label={t("Topics", "विषय")} className="mt-2 grid grid-cols-3 gap-2 pb-1">
-          {TOPICS.map((tp) => {
+        <div role="tablist" aria-label={t("Topics", "विषय")} className={`mt-2 grid ${COLS[topics.length] ?? "grid-cols-3"} gap-2 pb-1`}>
+          {topics.map((tp) => {
             const on = tp.id === topic.id;
             const n = doneIn(tp.days);
             return (
@@ -124,6 +129,10 @@ export default function Home() {
           })}
         </div>
         <p className="mt-2 text-[0.95rem] text-muted">{t.hi ? topic.line.hi : topic.line.en}</p>
+        {/* the other product, one tap away; progress on both is kept */}
+        <button type="button" onClick={() => setTrack(other.id)} className="mt-1 text-[0.85rem] font-bold text-slate underline underline-offset-4">
+          {other.emoji} {other.id === "work" ? t("Switch to lessons for work", "काम वाले पाठ देखिए") : t("Switch to lessons for home", "घर वाले पाठ देखिए")}
+        </button>
       </div>
 
       {missionDay && (
