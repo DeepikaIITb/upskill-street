@@ -27,7 +27,7 @@ function WordPill({ day, onOpen }: { day: Day; onOpen: () => void }) {
         type="button"
         onClick={onOpen}
         aria-label={`${tech.term}: ${tech.full}. ${t("Tap for the full explanation.", "पूरी जानकारी के लिए टैप करें.")}`}
-        className="squish min-h-8 rounded-full bg-[#1B232C] px-2.5 font-mono text-[0.72rem] font-bold text-[#F08A6B]"
+        className="squish min-h-8 rounded-full bg-[var(--tech-bg)] px-2.5 font-mono text-[0.72rem] font-bold text-[var(--tech-accent)]"
       >
         {tech.term}
       </button>

@@ -28,10 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* set light/dark before first paint so there's no flash */}
+        {/* set light/dark and the language (which picks the poster palette) before first paint so there's no flash */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("us:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("us:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;var l=localStorage.getItem("us:voice-lang");if(l!=="en"&&l!=="hi")l=/[?&]track=work/.test(location.search)?"en":"hi";document.documentElement.lang=l}catch(e){}`,
           }}
         />
       </head>

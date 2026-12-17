@@ -17,6 +17,24 @@
   --line: rgb(47 62 76 / 0.25);
   --shadow-color: 47 62 76;
   --dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%232f3e4c' fill-opacity='0.09'/%3E%3C/svg%3E");
+  /* poster accents: English uses the cream x coral x dusty blue poster; Hindi swaps these below */
+  --coral: #e8704f;
+  --coral-soft: #f08a6b;
+  --coral-shade: #9b3b1f;
+  --coral-rgb: 232 112 79;
+  --band: #a7b8cb;
+  --navy: #2f3e4c;
+  --sig: #7e2a14;
+  /* the dark "word of the day" card */
+  --tech-bg: #1b232c;
+  --tech-ink: #f1e6d0;
+  --tech-accent: #f08a6b;
+  --tech-shape: #2f3e4c;
+  /* the four lesson story cards */
+  --s0-bg: #f3ebdc; --s0-ink: #2f3e4c; --s0-accent: #e8704f; --s0-shape: #a7b8cb;
+  --s1-bg: #a7b8cb; --s1-ink: #2f3e4c; --s1-accent: #7e2a14; --s1-shape: #f3ebdc;
+  --s2-bg: #2f3e4c; --s2-ink: #f1e6d0; --s2-accent: #f08a6b; --s2-shape: #3d5063;
+  --s3-bg: #f3ebdc; --s3-ink: #2f3e4c; --s3-accent: #c2532f; --s3-shape: #e8704f;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -38,12 +56,12 @@
   --color-paper: var(--paper);
   --color-slate: var(--ink);
   --color-muted: var(--muted);
-  --color-coral: #e8704f;
+  --color-coral: var(--coral);
   --color-coral-ink: var(--coral-ink);
   --color-coral-deep: var(--coral-deep);
-  --color-band: #a7b8cb;
-  --color-navy: #2f3e4c;
-  --color-sig: #7e2a14;
+  --color-band: var(--band);
+  --color-navy: var(--navy);
+  --color-sig: var(--sig);
   --color-good: var(--good);
   --color-line: var(--line);
 
@@ -167,8 +185,8 @@ body {
 
 /* "you are here" ring on the progress map */
 @keyframes ring-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(232 112 79 / 0.45); }
-  50% { box-shadow: 0 0 0 7px rgb(232 112 79 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--coral-rgb) / 0.45); }
+  50% { box-shadow: 0 0 0 7px rgb(var(--coral-rgb) / 0); }
 }
 .pulse { animation: ring-pulse 2.2s ease-in-out infinite; }
 
@@ -281,9 +299,9 @@ body {
 
 /* soft colour glows behind everything */
 .glow { position: absolute; border-radius: 9999px; filter: blur(60px); opacity: 0.5; animation: glow-drift 18s ease-in-out infinite; }
-.glow-a { width: 340px; height: 340px; top: -120px; right: -120px; background: #f08a6b; opacity: 0.35; }
-.glow-b { width: 300px; height: 300px; bottom: -110px; left: -120px; background: #a7b8cb; animation-delay: -6s; }
-.glow-c { width: 220px; height: 220px; top: 45%; left: 55%; background: #e8704f; opacity: 0.14; animation-delay: -11s; }
+.glow-a { width: 340px; height: 340px; top: -120px; right: -120px; background: var(--coral-soft); opacity: 0.35; }
+.glow-b { width: 300px; height: 300px; bottom: -110px; left: -120px; background: var(--band); animation-delay: -6s; }
+.glow-c { width: 220px; height: 220px; top: 45%; left: 55%; background: var(--coral); opacity: 0.14; animation-delay: -11s; }
 :root[data-theme="dark"] .glow-a { opacity: 0.22; }
 :root[data-theme="dark"] .glow-b { opacity: 0.25; background: #3d5063; }
 @keyframes glow-drift {
@@ -338,8 +356,8 @@ body {
   background: var(--paper); color: var(--ink); border: 2px solid var(--ink);
   box-shadow: 3px 4px 0 rgb(var(--shadow-color) / 0.85);
 }
-.chip3d.coral { background: #e8704f; color: #fff; border-color: #2f3e4c; }
-.chip3d.band { background: #a7b8cb; color: #2f3e4c; border-color: #2f3e4c; }
+.chip3d.coral { background: var(--coral); color: #fff; border-color: var(--navy); }
+.chip3d.band { background: var(--band); color: var(--navy); border-color: var(--navy); }
 
 /* tilt card */
 .tilt-stage { perspective: 900px; }
@@ -385,10 +403,10 @@ body {
 /* coral buttons: a chunky 3D key that presses down into its edge */
 .btn-3d {
   background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%);
-  box-shadow: 0 5px 0 #9b3b1f, 0 12px 20px -8px rgb(var(--shadow-color) / 0.55);
+  box-shadow: 0 5px 0 var(--coral-shade), 0 12px 20px -8px rgb(var(--shadow-color) / 0.55);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
-.btn-3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #9b3b1f, 0 3px 6px -2px rgb(var(--shadow-color) / 0.4); }
+.btn-3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--coral-shade), 0 3px 6px -2px rgb(var(--shadow-color) / 0.4); }
 
 /* glossy coin highlight on stamp badges */
 .coin::after {
@@ -436,12 +454,12 @@ body {
 
 /* an unfinished mission breathes a coral glow, so it can't be mistaken for small print */
 @keyframes mission-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(232 112 79 / 0.55), var(--shadow-sticker); }
-  50% { box-shadow: 0 0 0 9px rgb(232 112 79 / 0), var(--shadow-sticker); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--coral-rgb) / 0.55), var(--shadow-sticker); }
+  50% { box-shadow: 0 0 0 9px rgb(var(--coral-rgb) / 0), var(--shadow-sticker); }
 }
 .mission-glow { animation: mission-glow 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .mission-glow { animation: none; box-shadow: 0 0 0 4px rgb(232 112 79 / 0.35), var(--shadow-sticker); }
+  .mission-glow { animation: none; box-shadow: 0 0 0 4px rgb(var(--coral-rgb) / 0.35), var(--shadow-sticker); }
 }
 
 /* ---------- Blender models (components/Model.tsx) ---------- */
@@ -485,8 +503,8 @@ body {
 .tap-ring { animation: tap-ring 1.3s ease-out infinite; }
 /* where the pointer is pointing: a soft coral glow so the target stands out too */
 @keyframes target-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(232 112 79 / 0.55); }
-  50% { box-shadow: 0 0 0 9px rgb(232 112 79 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--coral-rgb) / 0.55); }
+  50% { box-shadow: 0 0 0 9px rgb(var(--coral-rgb) / 0); }
 }
 .target-glow { animation: target-glow 1.6s ease-in-out infinite; }
 
@@ -498,3 +516,56 @@ body {
   .point-tap, .tap-ring, .target-glow, .typing-dot { animation: none; }
   .tap-ring { opacity: 0; }
 }
+
+
+/* =====================================================================
+   Hindi = the pine x soft lilac x oatmeal poster (Ghar ka AI).
+   English keeps the cream x coral x dusty blue poster above.
+   Keyed on <html lang>, which the app sets from the learner's language.
+   Text pairs (WCAG contrast): oatmeal on pine 8.0:1, muted on pine 6.2:1, white on purple 6.1:1,
+   pine on oatmeal band 9.3:1, lilac accent on pine 6.3:1, purple on oatmeal band 6.3:1.
+   ===================================================================== */
+:root:lang(hi) {
+  --bg: #224c40;
+  --paper: #2b5a4c;
+  --ink: #f1e9da;
+  --muted: #c4d3ca;
+  --coral-ink: #d8cbf2;
+  --coral-deep: #e4dbf7;
+  --good: #a9dcb8;
+  --line: rgb(241 233 218 / 0.24);
+  --shadow-color: 6 24 18;
+  --dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%23f1e9da' fill-opacity='0.08'/%3E%3C/svg%3E");
+  --coral: #6f52a6;
+  --coral-soft: #b9a4e2;
+  --coral-shade: #3f2c66;
+  --coral-rgb: 111 82 166;
+  --band: #ebdcc7;
+  --navy: #173a30;
+  --sig: #5a3d8a;
+  --tech-bg: #132b24;
+  --tech-ink: #f1e9da;
+  --tech-accent: #cdb9ee;
+  --tech-shape: #224c40;
+  --s0-bg: #f1e9da; --s0-ink: #1d4337; --s0-accent: #6f52a6; --s0-shape: #d8cbf2;
+  --s1-bg: #d8cbf2; --s1-ink: #1d4337; --s1-accent: #4a3380; --s1-shape: #f1e9da;
+  --s2-bg: #224c40; --s2-ink: #f1e9da; --s2-accent: #d8cbf2; --s2-shape: #2f5f51;
+  --s3-bg: #f1e9da; --s3-ink: #1d4337; --s3-accent: #5a3d8a; --s3-shape: #b9a4e2;
+  color-scheme: dark;
+}
+:root:lang(hi)[data-theme="dark"] {
+  --bg: #132b24;
+  --paper: #1b3a31;
+  --tech-bg: #0c1d18;
+  --tech-shape: #173a30;
+}
+:root:lang(hi) .glow-b { background: #ebdcc7; opacity: 0.12; }
+:root:lang(hi) .sphere-coral { background: radial-gradient(circle at 32% 28%, #f1ebfb 0 6%, #cdb9ee 22%, #8f73c4 48%, #3f2c66 100%); }
+:root:lang(hi) .sphere-band { background: radial-gradient(circle at 32% 28%, #ffffff 0 5%, #f5ece0 22%, #ebdcc7 50%, #a8977d 100%); }
+:root:lang(hi) .sphere-navy { background: radial-gradient(circle at 32% 28%, #7fa898 0 6%, #2f5f51 30%, #173a30 60%, #08140f 100%); }
+:root:lang(hi) .ring3d > span { border-color: #8f73c4; }
+:root:lang(hi) .ring3d > span:nth-child(2) { border-color: #ebdcc7; }
+:root:lang(hi) .cube-face { border-color: #173a30; }
+/* Fizz and the 3D models: the poster's purple drink. Coral turns lilac, dusty blue turns green */
+:root:lang(hi) .fizz-liquid,
+:root:lang(hi) .model3d { filter: hue-rotate(250deg) saturate(1.05); }

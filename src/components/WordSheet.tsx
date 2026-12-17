@@ -59,10 +59,10 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="word-title">
       <button aria-label="Close" className="fade-in absolute inset-0 bg-navy/45" onClick={onClose} />
-      <div className="sheet relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border-t-2 border-slate bg-[#1B232C] px-6 pt-3 pb-7 text-[#F1E6D0]">
-        <div aria-hidden className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[#F1E6D0]/25" />
-        <p className="label text-[0.62rem] text-[#F1E6D0]/70">⚙ {tx(`Word of the day · Lesson ${lessonPos(day.day).pos}`, `आज का शब्द · पाठ ${lessonPos(day.day).pos}`)}</p>
-        <h2 id="word-title" className="mt-1 font-mono text-[2rem] leading-tight font-bold text-[#F08A6B]">
+      <div className="sheet relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border-t-2 border-slate bg-[var(--tech-bg)] px-6 pt-3 pb-7 text-[var(--tech-ink)]">
+        <div aria-hidden className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[var(--tech-ink)]/25" />
+        <p className="label text-[0.62rem] text-[var(--tech-ink)]/70">⚙ {tx(`Word of the day · Lesson ${lessonPos(day.day).pos}`, `आज का शब्द · पाठ ${lessonPos(day.day).pos}`)}</p>
+        <h2 id="word-title" className="mt-1 font-mono text-[2rem] leading-tight font-bold text-[var(--tech-accent)]">
           {t.term}
         </h2>
         <p className="font-serif text-[1.1rem] italic opacity-90">= {t.full}</p>
@@ -71,7 +71,7 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
           {t.body}
         </p>
         {t.example && (
-          <pre className="mt-4 overflow-x-auto rounded-xl border border-[#F1E6D0]/25 bg-black/30 px-3 py-2.5 font-mono text-[0.78rem] leading-[1.45] whitespace-pre">{t.example}</pre>
+          <pre className="mt-4 overflow-x-auto rounded-xl border border-[var(--tech-ink)]/25 bg-black/30 px-3 py-2.5 font-mono text-[0.78rem] leading-[1.45] whitespace-pre">{t.example}</pre>
         )}
 
         <div className="mt-5 flex gap-2.5">
@@ -79,12 +79,12 @@ export function WordSheet({ day, onClose }: { day: Day; onClose: () => void }) {
             <button
               type="button"
               onClick={listen}
-              className="squish btn-3d flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-[#F1E6D0] bg-coral font-bold text-white"
+              className="squish btn-3d flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-[var(--tech-ink)] bg-coral font-bold text-white"
             >
               {playing ? "❚❚ Stop" : l === "hi" ? "▶ सुनिए" : "▶ Listen"}
             </button>
           )}
-          <button type="button" onClick={onClose} className="squish min-h-12 flex-1 rounded-full border-2 border-[#F1E6D0]/60 font-bold">
+          <button type="button" onClick={onClose} className="squish min-h-12 flex-1 rounded-full border-2 border-[var(--tech-ink)]/60 font-bold">
             {tx("Got it", "ठीक है")}
           </button>
         </div>

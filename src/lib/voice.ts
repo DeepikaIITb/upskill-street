@@ -65,7 +65,8 @@ export function useVoiceLang(): [VoiceLang | null, boolean] {
     const sync = () => {
       const l = getVoiceLang();
       setLang(l);
-      document.documentElement.lang = l === "hi" ? "hi" : "en"; // right fonts + screen-reader voice for Hindi
+      // right fonts, screen-reader voice and the poster palette for the language; with no pick yet, keep the one set before paint
+      if (l) document.documentElement.lang = l;
     };
     sync();
     setReady(true);

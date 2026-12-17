@@ -71,7 +71,7 @@ function Layer({ depth, style, className = "", children }: { depth: number; styl
   );
 }
 
-export function Cube({ size = 44, faces = ["#E8704F", "#F08A6B", "#C2532F", "#A7B8CB", "#2F3E4C", "#F3EBDC"], speed = 16, delay = 0 }: { size?: number; faces?: string[]; speed?: number; delay?: number }) {
+export function Cube({ size = 44, faces = ["var(--coral)", "var(--coral-soft)", "var(--s3-accent)", "var(--band)", "var(--navy)", "var(--s0-bg)"], speed = 16, delay = 0 }: { size?: number; faces?: string[]; speed?: number; delay?: number }) {
   const h = size / 2;
   const t = [`rotateY(0deg)`, `rotateY(90deg)`, `rotateY(180deg)`, `rotateY(-90deg)`, `rotateX(90deg)`, `rotateX(-90deg)`];
   return (

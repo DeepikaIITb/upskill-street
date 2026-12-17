@@ -68,7 +68,7 @@ export function Fizz({
       <div className={talking ? "fizz-chatter origin-bottom" : undefined}>
         {/* key forces the reaction animation to replay when the mood changes */}
         <div key={mood} className={`relative origin-bottom fizz-${mood}`}>
-          <Image src="/fizz-body.png" alt={ALT} width={597} height={727} priority={priority} sizes={`${width}px`} className="h-auto w-full select-none" draggable={false} />
+          <Image src="/fizz-body.png" alt={ALT} width={597} height={727} priority={priority} sizes={`${width}px`} className="fizz-liquid h-auto w-full select-none" draggable={false} />
           <Face mood={mood} talking={talking} />
         </div>
       </div>

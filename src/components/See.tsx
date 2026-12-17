@@ -296,14 +296,14 @@ export function See({
           <button
             type="button"
             onClick={() => setWord(true)}
-            className="squish flex items-center gap-2.5 rounded-2xl bg-[#1B232C] px-3 py-2 text-left text-[#F1E6D0]"
+            className="squish flex items-center gap-2.5 rounded-2xl bg-[var(--tech-bg)] px-3 py-2 text-left text-[var(--tech-ink)]"
           >
             <Still name="chip" size={34} tone="dark" className="-my-1" />
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block text-[0.7rem] opacity-70">{tr("Word of the day", "आज का शब्द")}</span>
-              <span className="block truncate font-mono text-[0.92rem] font-bold text-[#F08A6B]">{day.tech.term}</span>
+              <span className="block truncate font-mono text-[0.92rem] font-bold text-[var(--tech-accent)]">{day.tech.term}</span>
             </span>
-            <span className="label shrink-0 rounded-full bg-[#F08A6B] px-2.5 py-1 text-[0.56rem] text-[#1B232C]">{tr("Explain ›", "समझाइए ›")}</span>
+            <span className="label shrink-0 rounded-full bg-[var(--tech-accent)] px-2.5 py-1 text-[0.56rem] text-[var(--tech-bg)]">{tr("Explain ›", "समझाइए ›")}</span>
           </button>
         )}
 

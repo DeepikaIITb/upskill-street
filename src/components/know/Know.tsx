@@ -7,18 +7,14 @@ import { useT } from "@/lib/i18n";
 import { lessonPos } from "@/lib/topics";
 import { captionsPref, clipUrl, joinSentences, loadVoice, mouthAt, setCaptionsPref, setSoundPref, soundPref, techScript, useVoiceLang, type Clip, type VoiceManifest } from "@/lib/voice";
 
-// fixed colours (not theme-driven) so the story looks the same in light and dark
-const STYLES = [
-  { bg: "#F3EBDC", ink: "#2F3E4C", accent: "#E8704F", shape: "#A7B8CB" },
-  { bg: "#A7B8CB", ink: "#2F3E4C", accent: "#7E2A14", shape: "#F3EBDC" },
-  { bg: "#2F3E4C", ink: "#F1E6D0", accent: "#F08A6B", shape: "#3D5063" },
-  { bg: "#F3EBDC", ink: "#2F3E4C", accent: "#C2532F", shape: "#E8704F" },
-];
+// the same in light and dark mode; the poster palette follows the language (see --s0..--s3 in globals.css)
+const card = (n: number) => ({ bg: `var(--s${n}-bg)`, ink: `var(--s${n}-ink)`, accent: `var(--s${n}-accent)`, shape: `var(--s${n}-shape)` });
+const STYLES = [card(0), card(1), card(2), card(3)];
 
 type Slide = { kind: "cover" } | { kind: "card"; card: Card; n: number } | { kind: "tech"; tech: Tech } | { kind: "end" };
 
 // the "Word of the day" slide: a dark terminal look, same in light and dark mode
-const TECH_STYLE = { bg: "#1B232C", ink: "#F1E6D0", accent: "#F08A6B", shape: "#2F3E4C" };
+const TECH_STYLE = { bg: "var(--tech-bg)", ink: "var(--tech-ink)", accent: "var(--tech-accent)", shape: "var(--tech-shape)" };
 
 /** reading time: short slides go quicker, long ones linger */
 function duration(s: Slide) {
@@ -360,7 +356,7 @@ export function StoryPlayer({
           {s.kind === "tech" && (
             <>
               <div className="flex items-center justify-between">
-                <span className="label pop-in rounded-full px-3 py-1 text-[0.66rem]" style={{ background: st.accent, color: "#1B232C" }}>
+                <span className="label pop-in rounded-full px-3 py-1 text-[0.66rem]" style={{ background: st.accent, color: "var(--tech-bg)" }}>
                   ⚙ {tx("Word of the day", "आज का शब्द")}
                 </span>
                 <span className="pop-in" style={{ animationDelay: "0.15s" }}>
@@ -480,7 +476,7 @@ function Transcript({ clip, lang, at }: { clip: Clip; lang: string; at: number }
   const done = at < lead ? 0 : Math.min(1, pos / lines[n].length) * lines[n].length;
   let count = 0;
   return (
-    <div className="mt-2 flex min-h-[4.4rem] shrink-0 items-center rounded-2xl bg-navy px-4 py-2 text-center text-[#F1E6D0] shadow-stamp" aria-hidden>
+    <div className="mt-2 flex min-h-[4.4rem] shrink-0 items-center rounded-2xl bg-navy px-4 py-2 text-center text-[var(--tech-ink)] shadow-stamp" aria-hidden>
       <p lang={lang} className={`w-full leading-snug font-medium ${lang === "hi" ? "text-[0.98rem]" : "text-[0.92rem]"}`}>
         {words.map((w, k) => {
           const spoken = count <= done;

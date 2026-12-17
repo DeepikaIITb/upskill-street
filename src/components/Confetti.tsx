@@ -1,5 +1,5 @@
 /** A one-off burst of paper confetti in the poster colours. Pure CSS, positions fixed so server and client match. */
-const COLORS = ["#E8704F", "#A7B8CB", "#2F3E4C", "#F3EBDC", "#F08A6B"];
+const COLORS = ["var(--coral)", "var(--band)", "var(--navy)", "var(--s0-bg)", "var(--coral-soft)"];
 const PIECES = Array.from({ length: 28 }, (_, k) => {
   const r = (n: number) => ((k * 9301 + n * 49297) % 233280) / 233280; // deterministic "random"
   return {
