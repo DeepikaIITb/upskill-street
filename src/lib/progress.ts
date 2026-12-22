@@ -247,7 +247,9 @@ export function nextOpening(now = Date.now()): Date {
 }
 
 let flushing = false;
+const PREVIEW_ONLY = true as boolean;
 export async function flushQueue() {
+  if (PREVIEW_ONLY) return; // never send anything to the database from this preview build
   if (flushing || typeof navigator === "undefined" || !navigator.onLine) return;
   flushing = true;
   try {
