@@ -150,7 +150,7 @@ export default function Home() {
                 key={i}
                 d={`M ${a.x} ${a.y} C ${a.x} ${a.y + ROW / 2}, ${p.x} ${p.y - ROW / 2}, ${p.x} ${p.y}`}
                 fill="none"
-                stroke={done ? "#E8704F" : "currentColor"}
+                stroke={done ? "var(--path)" : "currentColor"}
                 strokeOpacity={done ? 1 : 0.22}
                 strokeWidth={done ? 6 : 5}
                 strokeDasharray={done ? undefined : "2 10"}

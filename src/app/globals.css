@@ -22,6 +22,7 @@
   --coral-soft: #f08a6b;
   --coral-shade: #9b3b1f;
   --coral-rgb: 232 112 79;
+  --path: #e8704f;   /* the finished part of the lesson road on Today */
   --band: #a7b8cb;
   --navy: #2f3e4c;
   --sig: #7e2a14;
@@ -540,6 +541,7 @@ body {
   --coral-soft: #b9a4e2;
   --coral-shade: #3f2c66;
   --coral-rgb: 111 82 166;
+  --path: #b9a4e2;
   --band: #ebdcc7;
   --navy: #173a30;
   --sig: #5a3d8a;
