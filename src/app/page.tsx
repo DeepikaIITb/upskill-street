@@ -96,8 +96,9 @@ export default function Welcome() {
         {t("A few minutes a day. Any lesson, any time. In हिंदी or English.", "रोज़ बस कुछ मिनट. कोई भी पाठ, कभी भी. हिंदी में.")}
       </p>
 
-      {/* which product: for home or for work */}
-      <div role="radiogroup" aria-label={t("Learn AI for", "AI किसके लिए सीखें")} className="mt-4 grid shrink-0 grid-cols-2 gap-2">
+      {/* which product: two big cards, like the "what's your goal" step in most learning apps */}
+      <p className="label mt-5 text-[0.7rem] text-muted">{t("I want to learn AI", "मुझे AI सीखना है")}</p>
+      <div role="radiogroup" aria-label={t("Learn AI for", "AI किसके लिए सीखें")} className="mt-2 grid shrink-0 grid-cols-2 gap-3">
         {TRACKS.map((tk) => {
           const on = tk.id === track;
           return (
@@ -107,28 +108,30 @@ export default function Welcome() {
               role="radio"
               aria-checked={on}
               onClick={() => setTrack(tk.id)}
-              className={`flex items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors ${on ? "border-slate bg-coral/15" : "border-line bg-paper/60"}`}
+              className={`squish relative flex flex-col items-start gap-2 rounded-3xl px-4 pt-4 pb-4 text-left transition-all ${on ? "bg-paper shadow-soft ring-[3px] ring-coral" : "bg-paper/55 ring-1 ring-line"}`}
             >
-              <span aria-hidden className="text-[1.5rem] leading-none">
+              <span aria-hidden className={`grid h-12 w-12 place-items-center rounded-2xl text-[1.6rem] leading-none ${on ? "bg-coral/20" : "bg-beige/80"}`}>
                 {tk.emoji}
               </span>
-              <span className="font-bold leading-tight text-slate">{t.hi ? tk.title.hi : tk.title.en}</span>
+              <span className="text-[1.05rem] leading-tight font-bold text-slate">{t.hi ? tk.title.hi : tk.title.en}</span>
+              <span className="text-[0.8rem] leading-snug text-muted">{t.hi ? tk.line.hi : tk.line.en}</span>
+              {on && (
+                <span aria-hidden className="absolute top-3 right-3 grid h-6 w-6 place-items-center rounded-full bg-coral text-[0.8rem] font-bold text-white">
+                  ✓
+                </span>
+              )}
             </button>
           );
         })}
       </div>
 
-      {/* what there is to learn on this track: one path per topic */}
-      <ul className="rise-in mt-3 flex shrink-0 flex-col gap-2" aria-label={t("Topics", "विषय")}>
+      {/* what's inside: small pills, so the screen stays calm */}
+      <ul className="rise-in mt-4 flex shrink-0 flex-wrap gap-1.5" aria-label={t("Topics", "विषय")}>
         {topicsFor(track).map((tp) => (
-          <li key={tp.id} className="flex items-center gap-3 rounded-2xl border-2 border-line bg-paper/60 px-3 py-2">
-            <span aria-hidden className="text-[1.6rem] leading-none">
-              {tp.emoji}
-            </span>
-            <span className="leading-tight">
-              <span className="block font-bold text-slate">{t.hi ? tp.title.hi : tp.title.en}</span>
-              <span className="text-[0.85rem] text-muted">{t.hi ? tp.line.hi : tp.line.en}</span>
-            </span>
+          <li key={tp.id} className="inline-flex items-center gap-1.5 rounded-full bg-paper/70 px-3 py-1.5 text-[0.85rem] font-bold text-slate ring-1 ring-line">
+            <span aria-hidden className="leading-none">{tp.emoji}</span>
+            {t.hi ? tp.title.hi : tp.title.en}
+            <span className="font-mono text-[0.68rem] font-normal text-muted">{tp.days.length}</span>
           </li>
         ))}
       </ul>

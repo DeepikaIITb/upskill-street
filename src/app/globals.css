@@ -571,3 +571,21 @@ body {
 /* Fizz and the 3D models: the poster's purple drink. Coral turns lilac, dusty blue turns green */
 :root:lang(hi) .fizz-liquid,
 :root:lang(hi) .model3d { filter: hue-rotate(250deg) saturate(1.05); }
+
+/* =====================================================================
+   Path nodes: chunky buttons with a solid bottom edge, like the lesson
+   maps in most learning apps. Pressing one pushes it down onto its edge.
+   ===================================================================== */
+.node { box-shadow: 0 6px 0 rgb(var(--shadow-color) / 0.22); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.node-done, .node-next { box-shadow: 0 6px 0 var(--coral-shade), 0 14px 22px -10px rgb(var(--shadow-color) / 0.5); }
+.node-done:active, .node-next:active { box-shadow: 0 2px 0 var(--coral-shade); }
+.node-locked { box-shadow: 0 6px 0 rgb(var(--shadow-color) / 0.18); }
+.node-next { outline: 4px solid rgb(var(--coral-rgb) / 0.25); outline-offset: 5px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@keyframes node-pulse {
+  0%, 100% { outline-color: rgb(var(--coral-rgb) / 0.35); outline-offset: 4px; }
+  50% { outline-color: rgb(var(--coral-rgb) / 0.1); outline-offset: 9px; }
+}
+.node-next { animation: node-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .node-next { animation: none; } }

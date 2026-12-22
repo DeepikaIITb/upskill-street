@@ -9,7 +9,7 @@ import { FeedbackSheet } from "@/components/FeedbackSheet";
 import { Mission } from "@/components/Mission";
 import { Stage } from "@/components/Model";
 import { Pointer } from "@/components/Pointer";
-import { Screen, TopBar } from "@/components/ui";
+import { ButtonLink, Screen, TopBar } from "@/components/ui";
 import { getDay, TOTAL_DAYS } from "@/lib/course";
 import { learningIndex } from "@/lib/schedule";
 import { currentTopic, feedbackDue, lessonState, nextIn, setTopic, setTrack, trackOf } from "@/lib/progress";
@@ -21,8 +21,6 @@ import { useVoiceLang } from "@/lib/voice";
 /** the path winds left and right like a road (offsets in % of the column width) */
 const WIGGLE = [0, 20, 28, 20, 0, -20, -28, -20];
 const ROW = 118; // px per lesson on the path
-/** topic tabs: one row of up to 3, or two rows of 2 for four (literal classes so Tailwind keeps them) */
-const COLS: Record<number, string> = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-cols-2" };
 
 /**
  * Home: pick a topic, then follow its path. One new lesson opens each day; the hand points at the next one.
@@ -96,13 +94,44 @@ export default function Home() {
         }
       />
 
-      {/* topics: pick what to learn */}
-      <div className="shrink-0">
-        <div className="flex items-baseline justify-between">
-          <p className="label text-muted">{t("What do you want to learn?", "क्या सीखना है?")}</p>
-          {status.streak.count > 0 && <p className="label text-[0.65rem] text-muted">🔥 {t(`${status.streak.count} in a row`, `लगातार ${status.streak.count}`)}</p>}
+      {/* hero card: hello, how far along this path, and one big button to carry on */}
+      <section className="rise-in relative shrink-0 overflow-hidden rounded-[1.75rem] bg-paper px-5 pt-4 pb-5 shadow-soft">
+        <div aria-hidden className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-coral/25 blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-band/30 blur-2xl" />
+        <div className="relative flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[0.95rem] text-muted">{t(`Hi ${name} 👋`, `नमस्ते ${name} 👋`)}</p>
+            <h1 className="headline mt-1 text-[1.75rem] text-slate">
+              <span aria-hidden className="mr-1.5 not-italic">{topic.emoji}</span>
+              {t.hi ? topic.title.hi : topic.title.en}
+            </h1>
+            <p className="mt-1 text-[0.92rem] leading-snug text-muted">{t.hi ? topic.line.hi : topic.line.en}</p>
+          </div>
+          <Ring done={doneIn(topic.days)} total={topic.days.length} label={t("lessons done", "पाठ पूरे")} />
         </div>
-        <div role="tablist" aria-label={t("Topics", "विषय")} className={`mt-2 grid ${COLS[topics.length] ?? "grid-cols-3"} gap-2 pb-1`}>
+        <div className="relative mt-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full bg-beige/70 px-3 py-1 text-[0.82rem] font-bold text-slate">
+            🔥 {t(`${status.streak.count} ${status.streak.count === 1 ? "day" : "days"} in a row`, `लगातार ${status.streak.count} दिन`)}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-beige/70 px-3 py-1 text-[0.82rem] font-bold text-slate">
+            ⏱ {t("5 min a day", "रोज़ 5 मिनट")}
+          </span>
+        </div>
+        {next !== null && nextReady && (
+          <ButtonLink href={`/day/${next}`} className="relative mt-4 min-h-13 text-lg">
+            {store.done[topic.days[0]] ? t("Continue", "आगे बढ़िए") : t("Start lesson 1", "पहला पाठ शुरू करें")} →
+          </ButtonLink>
+        )}
+        {next !== null && !nextReady && (
+          <p className="relative mt-4 rounded-2xl bg-beige/70 px-4 py-3 text-center text-[0.95rem] font-bold text-slate">
+            🌙 {t("Today's lesson is done. The next one opens at 7 am.", "आज का पाठ हो गया. अगला सुबह 7 बजे खुलेगा.")}
+          </p>
+        )}
+      </section>
+
+      {/* topics on this track: a row of pills, like the course switcher in most learning apps */}
+      {topics.length > 1 && (
+        <div role="tablist" aria-label={t("Topics", "विषय")} className="no-scrollbar -mx-6 mt-4 flex shrink-0 gap-2 overflow-x-auto px-6 pb-1">
           {topics.map((tp) => {
             const on = tp.id === topic.id;
             const n = doneIn(tp.days);
@@ -113,27 +142,22 @@ export default function Home() {
                 aria-selected={on}
                 type="button"
                 onClick={() => setTopic(tp.id)}
-                className={`squish flex min-w-0 flex-col items-start gap-1 rounded-2xl border-2 border-slate px-2.5 py-2 text-left ${on ? "bg-slate text-beige shadow-sticker" : "bg-paper text-slate"}`}
+                className={`squish inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[0.92rem] font-bold whitespace-nowrap transition-colors ${on ? "bg-slate text-beige shadow-soft" : "bg-paper/70 text-slate ring-1 ring-line"}`}
               >
-                <span aria-hidden className="text-[1.6rem] leading-none">
-                  {tp.emoji}
-                </span>
-                <span className="leading-tight">
-                  <span className="block text-[0.95rem] leading-tight font-bold">{t.hi ? tp.title.hi : tp.title.en}</span>
-                  <span className={`font-mono text-[0.7rem] ${on ? "opacity-80" : "text-muted"}`}>
-                    {n}/{tp.days.length} {n === tp.days.length ? "✓" : ""}
-                  </span>
+                <span aria-hidden className="text-[1.15rem] leading-none">{tp.emoji}</span>
+                {t.hi ? tp.title.hi : tp.title.en}
+                <span className={`font-mono text-[0.7rem] font-normal ${on ? "opacity-75" : "text-muted"}`}>
+                  {n === tp.days.length ? "✓" : `${n}/${tp.days.length}`}
                 </span>
               </button>
             );
           })}
         </div>
-        <p className="mt-2 text-[0.95rem] text-muted">{t.hi ? topic.line.hi : topic.line.en}</p>
-        {/* the other product, one tap away; progress on both is kept */}
-        <button type="button" onClick={() => setTrack(other.id)} className="mt-1 text-[0.85rem] font-bold text-slate underline underline-offset-4">
-          {other.emoji} {other.id === "work" ? t("Switch to lessons for work", "काम वाले पाठ देखिए") : t("Switch to lessons for home", "घर वाले पाठ देखिए")}
-        </button>
-      </div>
+      )}
+      {/* the other product, one tap away; progress on both is kept */}
+      <button type="button" onClick={() => setTrack(other.id)} className="mt-2 self-start text-[0.85rem] font-bold text-muted underline decoration-line underline-offset-4">
+        {other.emoji} {other.id === "work" ? t("Switch to lessons for work", "काम वाले पाठ देखिए") : t("Switch to lessons for home", "घर वाले पाठ देखिए")} →
+      </button>
 
       {missionDay && (
         <Mission day={getDay(missionDay, t.lang)!} compact className="rise-in mt-3 shrink-0" />
@@ -151,9 +175,8 @@ export default function Home() {
                 d={`M ${a.x} ${a.y} C ${a.x} ${a.y + ROW / 2}, ${p.x} ${p.y - ROW / 2}, ${p.x} ${p.y}`}
                 fill="none"
                 stroke={done ? "var(--path)" : "currentColor"}
-                strokeOpacity={done ? 1 : 0.22}
-                strokeWidth={done ? 6 : 5}
-                strokeDasharray={done ? undefined : "2 10"}
+                strokeOpacity={done ? 1 : 0.14}
+                strokeWidth={10}
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
                 className="text-slate"
@@ -171,21 +194,23 @@ export default function Home() {
             const locked = state === "tomorrow" || state === "later";
             const isNext = d === next && !locked;
             const p = pts[i];
-            const circle = `relative grid h-16 w-16 place-items-center rounded-full font-mono text-[1.15rem] font-bold transition-transform ${
+            const circle = `node relative grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full text-[1.35rem] font-bold transition-transform ${
               done
-                ? "sphere sphere-coral text-white shadow-stamp active:scale-90"
+                ? "node-done bg-coral text-white active:translate-y-1"
                 : isNext
-                  ? "target-glow border-[3px] border-coral bg-paper text-coral-ink shadow-sticker active:scale-90"
-                  : "border-2 border-dashed border-slate/40 bg-paper text-slate/60"
+                  ? "node-next bg-coral text-white active:translate-y-1"
+                  : locked
+                    ? "node-locked bg-paper text-muted"
+                    : "node-open bg-paper text-coral-ink active:translate-y-1"
             }`;
             return (
-              <li key={d} className="absolute flex w-40 -translate-x-1/2 flex-col items-center" style={{ left: `${p.x}%`, top: p.y - 32 }}>
+              <li key={d} className="absolute flex w-40 -translate-x-1/2 flex-col items-center" style={{ left: `${p.x}%`, top: p.y - 36 }}>
                 {locked ? (
                   <span
                     aria-label={`${t(`Lesson ${i + 1}`, `पाठ ${i + 1}`)}: ${lesson.title}. ${state === "tomorrow" ? t("Opens tomorrow", "कल खुलेगा") : t("Locked", "अभी बंद है")}`}
                     className={circle}
                   >
-                    {state === "tomorrow" ? "🌙" : "🔒"}
+                    {state === "tomorrow" ? "🌙" : <LockIcon />}
                   </span>
                 ) : (
                 <Link
@@ -209,7 +234,7 @@ export default function Home() {
                     <span className="absolute -bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-slate" />
                   </span>
                 )}
-                <span className={`mt-1.5 line-clamp-2 text-center text-[0.82rem] leading-tight ${isNext ? "font-bold text-slate" : done ? "text-slate" : "text-muted"}`}>{lesson.title}</span>
+                <span className={`mt-2.5 line-clamp-2 text-center text-[0.82rem] leading-tight ${isNext ? "rounded-xl bg-paper px-2.5 py-1 font-bold text-slate shadow-soft" : done ? "text-slate" : "text-muted"}`}>{lesson.title}</span>
               </li>
             );
           })}
@@ -218,7 +243,7 @@ export default function Home() {
 
       {/* the end of the road */}
       <div className="mt-2 flex shrink-0 flex-col items-center gap-1 text-center">
-        <span aria-hidden className={`grid h-14 w-14 place-items-center rounded-full border-2 border-dashed text-[1.6rem] ${next ? "border-line opacity-60" : "border-coral"}`}>🏆</span>
+        <span aria-hidden className={`node grid h-16 w-16 place-items-center rounded-full text-[1.7rem] ${next ? "node-locked bg-paper opacity-80" : "node-done bg-coral"}`}>🏆</span>
         {topic.id === "ai" && aiFinished ? (
           <Link href="/done" className="label min-h-11 text-coral-deep underline underline-offset-4">
             {t("See what I learned", "देखिए मैंने क्या सीखा")}
@@ -235,5 +260,33 @@ export default function Home() {
       <LangSheet />
       {chosenLang && !fbClosed && feedbackDue(store) && <FeedbackSheet day={feedbackDue(store)!} onClose={() => setFbClosed(true)} />}
     </Screen>
+  );
+}
+
+/** progress ring for the hero card: lessons done out of the path */
+function Ring({ done, total, label }: { done: number; total: number; label: string }) {
+  const r = 26;
+  const c = 2 * Math.PI * r;
+  const frac = total ? done / total : 0;
+  return (
+    <div className="relative grid h-[4.25rem] w-[4.25rem] shrink-0 place-items-center" role="img" aria-label={`${done}/${total} ${label}`}>
+      <svg aria-hidden viewBox="0 0 64 64" className="absolute inset-0 -rotate-90">
+        <circle cx="32" cy="32" r={r} fill="none" stroke="var(--line)" strokeWidth="7" />
+        <circle cx="32" cy="32" r={r} fill="none" stroke="var(--path)" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${c * frac} ${c}`} />
+      </svg>
+      <span aria-hidden className="font-mono text-[0.95rem] leading-none font-bold text-slate">
+        {done}
+        <span className="text-[0.7rem] text-muted">/{total}</span>
+      </span>
+    </div>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="5" y="11" width="14" height="10" rx="2.5" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
   );
 }
