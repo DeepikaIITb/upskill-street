@@ -149,7 +149,8 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
         const chosen = picks[i].map((k) => grp.options[k]);
         return grp.multi ? joinList(chosen, g.practice.join) : (chosen[0] ?? "");
       });
-    return notes.map(strip);
+    // mid-sentence notes start lower case ("for my manager", "asking for feedback"); the middle one starts a sentence
+    return notes.map((n, i) => (i === 1 ? strip(n) : lowerFirst(strip(n))));
   }, [g, picks, notes]);
 
   const prompt = fill(g.practice.template, vals);
