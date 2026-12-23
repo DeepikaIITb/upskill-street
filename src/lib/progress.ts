@@ -237,6 +237,7 @@ export function lessonState(n: number, s: Store = load(), now = Date.now()): "do
 /** Can this person open lesson n? Yes if it exists and is done or open today. */
 export function canOpen(n: number, s: Store = load()): boolean {
   if (!getDay(n)) return false;
+  if (PREVIEW_ONLY && getDay(n)?.guided) return true; // preview: the redesigned lessons open any time
   const st = lessonState(n, s);
   return st === "done" || st === "open";
 }
