@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Day, Guided as G } from "@/lib/course";
 import { buzz } from "@/lib/haptic";
+import { PlayText, Typed, Vanish, useFx, useReducedMotion, useTilt } from "./guided-fx";
 
 /**
  * The guided lesson: one goal, one worked example, practice built from the learner's own life,
@@ -68,9 +69,9 @@ const Icon = {
       <path d="M16 9a3 3 0 010 6M18.5 6.5a7 7 0 010 11" />
     </svg>
   ),
-  check: (size = 16, w = 3) => (
+  check: (size = 16, w = 3, draw = false) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" aria-hidden="true">
-      <path d="M5 12.5l4.5 4.5L19 7.5" />
+      <path d="M5 12.5l4.5 4.5L19 7.5" className={draw ? "g-draw" : undefined} />
     </svg>
   ),
   mic: (
@@ -135,6 +136,12 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
   const [listening, setListening] = useState(false);
   const [canSpeakIn, setCanSpeakIn] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const fx = useFx(reduced);
+  const tilt = useTilt(reduced);
+  const [flipped, setFlipped] = useState(false);
+  const [vagueGone, setVagueGone] = useState(false);
+  const by = lang === "hi" ? "word" : "letter";
 
   useEffect(() => setCanSpeakIn(!!recognizer()), []);
   useEffect(() => {
@@ -224,8 +231,9 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
   const askText = g.example.ask.map((m) => m.t).join("");
 
   return (
-    <div className="g-wrap" lang={lang}>
+    <div className="g-wrap" lang={lang} onPointerDown={(e) => fx.ripple(e.clientX, e.clientY)}>
       <link rel="stylesheet" href={FONTS} precedence="default" />
+      {fx.layer}
       <div className="g-col">
         <div ref={topRef} className="g-top">
           <button type="button" className="g-ib" aria-label={g.ui.close} onClick={onClose}>
@@ -243,7 +251,7 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
               <span className="g-pill g-pill-accent">{tag}</span>
               <span className="g-pill">{lang === "hi" ? `${g.minutes} मिनट` : `${g.minutes} min`}</span>
             </div>
-            <h1 className="g-h1">{day.title}</h1>
+            <PlayText text={day.title} by={by} className="g-h1" />
             <div className="g-tint">
               <p className="g-kicker">{g.objective_label}</p>
               <p className="g-objective">{g.objective}</p>
@@ -261,15 +269,21 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
               <div className="grid grid-cols-2 gap-3">
                 {g.tiles.map((t, i) =>
                   i < g.tiles!.length - 1 ? (
-                    <div key={t} className="g-tile">
+                    <div key={t} className="g-tile" {...tilt}>
                       {FOOD[i % FOOD.length]}
                       <span>{t}</span>
                     </div>
                   ) : (
-                    <div key={t} className="g-tile g-tile-q">
-                      <span className="text-4xl font-bold leading-none" aria-hidden="true">?</span>
-                      <span>{t}</span>
-                    </div>
+                    <button key={t} type="button" className={`g-tile g-tile-q g-flip ${flipped ? "g-flipped" : ""}`} aria-pressed={flipped} onClick={() => setFlipped((f) => !f)}>
+                      <span className="g-face">
+                        <span className="text-4xl font-bold leading-none" aria-hidden="true">?</span>
+                        <span>{t}</span>
+                      </span>
+                      <span className="g-face g-back">
+                        <span className="text-sm font-semibold opacity-80">AI</span>
+                        <span>{g.example.reply[0].replace(/[:：]$/, "")}</span>
+                      </span>
+                    </button>
                   ),
                 )}
               </div>
@@ -287,14 +301,18 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
           <section className="g-screen g-rise">
             <div>
               <p className="g-kicker g-accent-ink">{g.example.kicker}</p>
-              <h2 className="g-h2">{g.example.title}</h2>
+              <PlayText as="h2" text={g.example.title} by={by} className="g-h2" />
             </div>
             {g.example.vague && (
               <div className="g-card">
                 <p className="g-kicker g-muted">{g.example.vague.label}</p>
                 <p className="mt-1 font-semibold">&ldquo;{g.example.vague.prompt}&rdquo;</p>
-                <p className="g-replyline g-muted">&ldquo;{g.example.vague.reply}&rdquo;</p>
-                <p className="mt-1.5 text-sm font-bold g-accent-ink">{g.example.vague.verdict}</p>
+                <div className="g-replyline g-muted">
+                  <Vanish text={`“${g.example.vague.reply}”`} gone={vagueGone} onGone={() => setVagueGone((v) => !v)} />
+                </div>
+                <p className={`mt-1.5 font-bold g-accent-ink ${vagueGone ? "g-verdict-pop" : "text-sm"}`}>
+                  {vagueGone ? g.example.vague.verdict : lang === "hi" ? "जवाब पर टैप कीजिए" : "Tap the reply"}
+                </p>
               </div>
             )}
             {home ? (
@@ -310,13 +328,7 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
                     ),
                   )}
                 </p>
-                <div className="g-bubble-ai">
-                  {g.example.reply.map((l, i) => (
-                    <p key={i} className={i === 0 ? "font-semibold" : ""}>
-                      {l}
-                    </p>
-                  ))}
-                </div>
+                <Typed lines={g.example.reply} boldFirst className="g-bubble-ai" />
               </div>
             ) : (
               <div className="g-card g-card-accent">
@@ -334,7 +346,7 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
                   )}
                   &rdquo;
                 </p>
-                <p className="g-replyline">&ldquo;{g.example.reply.join(" ")}&rdquo;</p>
+                <Typed lines={[`“${g.example.reply.join(" ")}”`]} className="g-replyline" />
               </div>
             )}
             {home ? (
@@ -367,7 +379,7 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
         {screen === 2 && (
           <section className="g-screen g-rise">
             <div>
-              <h2 className="g-h2">{g.practice.title}</h2>
+              <PlayText as="h2" text={g.practice.title} by={by} className="g-h2" />
               <p className="mt-0.5 g-muted">{g.practice.sub}</p>
             </div>
             {g.practice.groups?.map((grp, gi) => (
@@ -378,7 +390,10 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
                   {grp.options.map((o, k) => {
                     const on = picks[gi].includes(k);
                     return (
-                      <button key={o} type="button" aria-pressed={on} className={`g-chip ${on ? "g-on" : ""}`} onClick={() => pick(gi, k)}>
+                      <button key={o} type="button" aria-pressed={on} className={`g-chip ${on ? "g-on" : ""}`} onClick={(e) => {
+                          pick(gi, k);
+                          if (!on) fx.burst(e.currentTarget, "var(--g-accent)");
+                        }}>
                         {on && grp.multi && Icon.check()}
                         {o}
                       </button>
@@ -424,19 +439,13 @@ export function GuidedLesson({ day, lang, tag, onDone, onClose }: Props) {
         {screen === 3 && (
           <section className="g-screen g-rise">
             <div className="flex items-center gap-3">
-              <span className={`g-badge ${complete ? "" : "g-badge-part"}`}>{complete ? Icon.check(26, 2.6) : <span className="text-2xl font-bold">!</span>}</span>
+              <span className={`g-badge ${complete ? "" : "g-badge-part"}`}>{complete ? Icon.check(26, 2.6, true) : <span className="text-2xl font-bold">!</span>}</span>
               <h2 className="g-h2">{complete ? g.feedback.good : g.feedback.partial}</h2>
             </div>
             {reply.length > 0 && (
               <div className="g-card">
                 <p className="g-kicker g-accent-ink">{g.feedback.reply_label}</p>
-                <div className="mt-1 leading-relaxed">
-                  {reply.map((l, i) => (
-                    <p key={i} className={i === 0 && reply.length > 1 ? "font-semibold" : ""}>
-                      {l}
-                    </p>
-                  ))}
-                </div>
+                <Typed lines={reply} boldFirst className="mt-1 leading-relaxed" />
               </div>
             )}
             <div>
