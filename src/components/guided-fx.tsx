@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 
 /**
  * Playful effects for the guided lessons. Each one is touch-first (phones have no hover) and none of them
@@ -135,8 +135,8 @@ export function Vanish({ text, gone, onGone }: { text: string; gone: boolean; on
     <button type="button" className="g-vanish" onClick={onGone} aria-pressed={gone} aria-label={gone ? text : `${text}. Tap to see what's left.`}>
       <span aria-hidden="true">
         {words.map((x, i) => (
+          <Fragment key={i}>
           <span
-            key={i}
             className="g-vword"
             style={
               gone
@@ -144,8 +144,9 @@ export function Vanish({ text, gone, onGone }: { text: string; gone: boolean; on
                 : undefined
             }
           >
-            {x.w}{" "}
-          </span>
+            {x.w}
+          </span>{" "}
+          </Fragment>
         ))}
       </span>
     </button>
