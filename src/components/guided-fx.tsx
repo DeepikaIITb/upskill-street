@@ -93,12 +93,14 @@ export function PlayText({ text, by, as: Tag = "h1", className = "" }: { text: s
 /** AI replies type themselves out, like a real chat. A tap shows the rest at once. Layout never jumps. */
 export function Typed({ lines, boldFirst = false, speed = 16, className = "" }: { lines: string[]; boldFirst?: boolean; speed?: number; className?: string }) {
   const reduced = useReducedMotion();
-  const units = useMemo(() => lines.map(graphemes), [lines]);
+  const key = lines.join("\n"); // a new array with the same words must not restart the typing
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const units = useMemo(() => lines.map(graphemes), [key]);
   const total = units.reduce((n, l) => n + l.length, 0);
   const [n, setN] = useState(0);
   useEffect(() => {
     setN(0);
-  }, [lines]);
+  }, [key]);
   useEffect(() => {
     if (reduced) return setN(total);
     if (n >= total) return;
