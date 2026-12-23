@@ -65,6 +65,64 @@ export type Task =
 
 export type TaskType = Task["type"];
 
+/** A text piece of the worked example's prompt; n marks which of the three parts it shows (1, 2 or 3). */
+export type Mark = { t: string; n?: number };
+
+/**
+ * The guided lesson format (goal, one worked example, build-it-yourself practice, feedback).
+ * Used in place of the story and the task when a day has it. Placeholders {0} {1} {2} stand for
+ * the learner's answer to each practice group or field, in order.
+ */
+export type Guided = {
+  minutes: number;
+  objective_label: string;
+  objective: string;
+  /** home: what's in the kitchen, shown as tiles; the last one is the question tile */
+  tiles?: string[];
+  /** work: the situation the lesson starts from */
+  scene?: { label: string; text: string };
+  example: {
+    kicker: string;
+    title: string;
+    vague?: { label: string; prompt: string; reply: string; verdict: string };
+    label?: string;
+    ask: Mark[];
+    reply: string[];
+    parts: string[];
+  };
+  practice: {
+    title: string;
+    sub: string;
+    /** home: tap chips; the first group may take several */
+    groups?: { label: string; options: string[]; multi?: boolean }[];
+    /** work: type short notes */
+    fields?: { label: string; placeholder: string }[];
+    template: string;
+    /** how several picks are joined: [", ", " and "] */
+    join?: string[];
+    preview_label: string;
+    tip?: string;
+    cta: string;
+  };
+  feedback: {
+    good: string;
+    partial: string;
+    reply_label: string;
+    /** home: a reply per dish; the first whose items are all picked wins. lines use {1} {2} */
+    replies?: { when: number[]; lines: string[] }[];
+    reply_fallback?: string[];
+    /** work: the draft built from the notes; {name} is the reader's name */
+    draft?: string;
+    checks_label: string;
+    checks: string[];
+    missing: string;
+    tip?: { label: string; text: string };
+    template?: { label: string; text: string };
+    done: string;
+  };
+  ui: { start: string; next: string; close: string; listen: string; listen_again: string; copy: string; copied: string; voice?: string };
+};
+
 export type Day = {
   day: number;
   title: string;
@@ -84,6 +142,8 @@ export type Day = {
   explanation: string;
   fizz_line: string;
   target?: Target;
+  /** the newer guided lesson layout; when set it replaces the story and the task */
+  guided?: Guided;
 };
 
 export type Course = {

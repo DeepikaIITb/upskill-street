@@ -3,6 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FizzSays } from "@/components/Fizz";
+import { GuidedLesson } from "@/components/Guided";
 import { StoryPlayer, VideoPlayer } from "@/components/know/Know";
 import { PromptDemo } from "@/components/know/PromptDemo";
 import { Pointer } from "@/components/Pointer";
@@ -163,6 +164,10 @@ export default function DayPage() {
     ) : (
       <Stage model="target" kicker={t(`Lesson ${lp.pos} · your turn`, `पाठ ${lp.pos} · आपकी बारी`)} title={t("One quick task.", "एक छोटा सा टास्क.")} note={t("No wrong way to try. Fizz has your back.", "ट्राई करने का कोई ग़लत तरीक़ा नहीं. फ़िज़ आपके साथ है.")} />
     );
+
+  // the guided layout replaces the story and the task; the mission and the result stay as they are
+  if (day.guided && (step === "know" || step === "do" || step === "followup"))
+    return <GuidedLesson key={`${day.day}-${t.lang}`} day={day} lang={t.lang} tag={lessonLabel} onDone={(a) => finish(a)} onClose={() => router.push("/today")} />;
 
   return (
     <Screen stage={stage}>
