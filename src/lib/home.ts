@@ -88,7 +88,7 @@ export const HOME: { en: Day; hi: unknown }[] = [
           tip: { label: "Next time, add this too", text: "What your family likes, such as \"no garlic\" or \"less oil\"." },
           done: "Finish the lesson",
         },
-        ui: { start: "Start", next: "Got it, next", close: "Close lesson", listen: "Listen", listen_again: "Listen again", copy: "Copy", copied: "Copied", voice: "Say it out loud" },
+        ui: { start: "Start", next: "Got it, next", close: "Close lesson", listen: "Listen", listen_again: "Listen again", copy: "Copy my question", copied: "Copied", voice: "Say it out loud" },
       },
       target: {
         title: "Ask AI what to cook tonight",
@@ -170,7 +170,7 @@ export const HOME: { en: Day; hi: unknown }[] = [
           tip: { label: "अगली बार यह भी जोड़ें", text: "अपनी पसंद, जैसे \"बिना लहसुन\" या \"कम तेल में\"।" },
           done: "पाठ पूरा करें",
         },
-        ui: { start: "शुरू करें", next: "समझ गई, आगे", close: "पाठ बंद करें", listen: "सुनें", listen_again: "फिर से सुनें", copy: "कॉपी करें", copied: "कॉपी हो गया", voice: "बोलकर बताएँ" },
+        ui: { start: "शुरू करें", next: "समझ गई, आगे", close: "पाठ बंद करें", listen: "सुनें", listen_again: "फिर से सुनें", copy: "अपना सवाल कॉपी करें", copied: "कॉपी हो गया", voice: "बोलकर बताएँ" },
       },
       target: {
         title: "AI से पूछिए आज क्या बनाएँ",
